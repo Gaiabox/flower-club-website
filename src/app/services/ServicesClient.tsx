@@ -22,6 +22,13 @@ export default function ServicesClient() {
             forward. Choose the support you need for a single project or an
             ongoing partnership.
           </p>
+          <p className="text-navy/85 text-lg max-w-3xl leading-relaxed mt-6">
+            Led by a founder who has worked on major brands and puts AI to work
+            every day.{" "}
+            <Link href="/about" className="underline underline-offset-4">
+              Meet James →
+            </Link>
+          </p>
         </header>
         <nav
           aria-label="Service categories"

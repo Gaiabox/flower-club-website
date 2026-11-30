@@ -17,6 +17,35 @@ const workflows = [
     body: "Connect repetitive tasks across your tools and define how exceptions are identified and handled.",
   },
 ];
+const examples = [
+  {
+    label: "AI workflows",
+    title: "Gaia",
+    body: "Marketing, design, web, and reporting were rebuilt around AI. Campaign development went from six hours to under one, and the team produces more than 30 deliverables a week. A person still approves the brand, voice, and messaging.",
+    href: "/about",
+    link: "Read the story",
+  },
+  {
+    label: "Connected workflow",
+    title: "RSK Automotive",
+    body: "A customer requests a car online. The owner reviews the details and price, then approves or declines. Approval sends the details to a DocuSign agreement, where license photos are collected. The workflow has been tested through “Agreement sent” with DocuSign’s test account, and the paid account is being connected.",
+    href: "/work/rsk-automotive",
+    link: "Read the case study",
+  },
+  {
+    label: "Connected workflow",
+    title: "Fire & Ash affiliates",
+    body: "A new affiliate applies online and signs through DocuSign. Once the record is marked signed, a scheduled automation creates a unique code, emails the code and referral link, and marks the affiliate active. A founder doesn’t need to create the code or send the email.",
+    href: "/work/fire-and-ash-cigar-carts#case-study",
+    link: "Read the case study",
+  },
+];
+const ownWork = [
+  ["Marketing", "Research, content, and video editing"],
+  ["Meetings", "Reviewing notes, finding next steps, and adding tasks to the calendar"],
+  ["Admin", "Calendars, bookkeeping support, and everyday organization"],
+  ["Building", "Websites, apps, and automations"],
+];
 export default function DigitalEmployeesClient() {
   return (
     <div className="bg-cream pt-36 pb-24">
@@ -68,6 +97,59 @@ export default function DigitalEmployeesClient() {
               See what we built →
             </Link>
           </div>
+        </section>
+        <section className="mb-20">
+          <h2 className="text-display-sm text-navy font-bold mb-6">
+            See it at work.
+          </h2>
+          <p className="text-navy/85 text-lg max-w-3xl mb-10">
+            Not every job needs AI while it runs. Sometimes a simple automation
+            is the better answer. Here are examples of both.
+          </p>
+          <div className="grid lg:grid-cols-3 gap-10">
+            {examples.map((item) => (
+              <div key={item.title} className="border-t-2 border-red pt-6">
+                <p className="label mb-3">{item.label}</p>
+                <h3 className="text-navy font-bold text-2xl mb-4">{item.title}</h3>
+                <p className="text-navy/85 leading-relaxed mb-5">{item.body}</p>
+                <Link href={item.href} className="text-navy font-semibold underline underline-offset-4">
+                  {item.link} →
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="bg-navy p-8 md:p-12 mb-20">
+          <h2 className="text-display-sm text-cream font-bold mb-6">
+            We use it in our own work.
+          </h2>
+          <p className="text-cream/85 text-lg leading-relaxed max-w-3xl mb-8">
+            We test AI on real work before we recommend it. James has used it
+            for:
+          </p>
+          <dl className="grid md:grid-cols-2 gap-x-12 gap-y-6">
+            {ownWork.map(([title, detail]) => (
+              <div key={title} className="border-t border-cream/20 pt-4">
+                <dt className="text-cream font-bold text-xl mb-1">{title}</dt>
+                <dd className="text-cream/85">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-cream/85 mt-8 max-w-3xl">
+            Using these tools on real work shows us where they save effort and
+            where a person needs to step in.
+          </p>
+        </section>
+        <section className="grid md:grid-cols-2 gap-12 mb-20">
+          <h2 className="text-display-sm text-navy font-bold">
+            You should know how it works.
+          </h2>
+          <p className="text-navy/85 text-lg leading-relaxed">
+            We start with how you work today. We build around it, show your team
+            how to use it, and make clear when a person should step in. You
+            don’t need a technical background. You need to know what’s slowing
+            you down.
+          </p>
         </section>
         <section className="mb-20">
           <h2 className="text-display-sm text-navy font-bold mb-6">

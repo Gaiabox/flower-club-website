@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import HeroVideo from "@/components/HeroVideo";
 import FlowerWatermark from "@/components/FlowerWatermark";
@@ -72,7 +73,52 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      <section id="after-selected-work" className="bg-cream py-20 md:py-28">
+      <section id="after-selected-work" className="bg-navy-dark py-20 md:py-28">
+        <div className="section-padding max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-center">
+          <div className="relative aspect-[12/11] overflow-hidden order-last lg:order-first">
+            <Image
+              src="/assets/images/james-highsmith.jpg"
+              alt="James Highsmith, founder of The Flower Club"
+              fill
+              sizes="(max-width: 1023px) 100vw, 500px"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <p className="label-light mb-4">Why The Flower Club</p>
+            <h2 className="text-display-md text-cream font-bold mb-8">
+              You don’t need a bigger team to run like one.
+            </h2>
+            <div className="space-y-5 text-cream/85 text-lg leading-relaxed">
+              <p>
+                You didn’t start your business to chase paperwork, copy
+                information between apps, or wonder who still needs a call back.
+                But that work has to get done, and hiring for all of it takes
+                money.
+              </p>
+              <p>
+                Our founder, James Highsmith, faced the same problem at Gaia, a
+                technology startup. James rebuilt its marketing, design, web,
+                and reporting work around AI. Developing a campaign went from
+                six hours to less than one.
+              </p>
+              <p>
+                Now we bring that experience to other businesses. We make the
+                brand people choose, build the website that brings them in, and
+                set up the systems that keep work moving. We use AI where it
+                helps. People still make the decisions that matter.
+              </p>
+            </div>
+            <Link
+              href="/about"
+              className="inline-block text-cream underline underline-offset-4 mt-8"
+            >
+              Meet James →
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section className="bg-cream py-20 md:py-28">
         <div className="relative z-10 section-padding max-w-7xl mx-auto">
           <p className="label mb-4">What Do You Need To Move Forward?</p>
           <h2 className="text-display-md text-navy font-bold mb-12">
@@ -137,8 +183,9 @@ export default function Home() {
               work together.
             </p>
             <p className="mt-5">
-              Founder James Highsmith brings experience in brand marketing at
-              Maker’s Mark and stays involved in creative direction and review.
+              Founder James Highsmith brings brand marketing experience from
+              Beam Suntory, including work on Maker’s Mark, and stays involved
+              in creative direction and review.
               You work with the team making the work.
             </p>
             <Link

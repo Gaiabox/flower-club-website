@@ -4,6 +4,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { websites } from "@/lib/portfolio";
 import { buildMeta } from "@/lib/seo";
+import { CASE_STUDIES } from "@/lib/case-studies";
+import CaseStudyDetail from "@/components/CaseStudyDetail";
 const details: Record<
   string,
   { context: string; approach: string; delivery: string[] }
@@ -45,6 +47,19 @@ const details: Record<
       "Event photography gallery and local SEO foundations",
     ],
   },
+  "rsk-automotive": {
+    context:
+      "Customers need to choose a car, share their dates, and know what happens next. The owner needs to review each request before making a commitment, then send the paperwork and keep the listings current.",
+    approach:
+      "We designed and built a mobile-first rental website with a private approval step behind it. The owner reviews the request and price, and approval sends the details to a DocuSign agreement. The workflow has been tested with DocuSign's test account, and the paid account is being connected.",
+    delivery: [
+      "Website design and development",
+      "Mobile-first rental request flow",
+      "Owner approval system",
+      "DocuSign agreement connection, in test mode",
+      "Content editing without code, plus a plain-language guide",
+    ],
+  },
 };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -67,6 +82,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = websites.find((site) => site.slug === params.slug);
   if (!project) notFound();
   const detail = details[project.slug];
+  const study = CASE_STUDIES[project.slug];
   return (
     <div className="bg-navy-dark text-cream pt-36 pb-24">
       <div className="section-padding max-w-6xl mx-auto">
@@ -113,6 +129,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
         {project.slug === "fire-and-ash-cigar-carts" && <section className="py-12 border-b border-cream/20"><h2 className="text-3xl font-bold mb-5">From product choices to a sales conversation.</h2><p className="text-lg text-cream/90 max-w-3xl leading-relaxed">The configurator collects the buyer’s choices before the team follows up. The HubSpot connection brings that inquiry into the sales workflow. Our broader work also includes affiliate signup and agreement workflows, connecting the public experience with the operations behind it.</p><p className="text-lg text-cream/90 max-w-3xl mt-5">This case study describes delivered functionality. Revenue gains, hours saved, and conversion improvements have not been measured here.</p><Link href="/services/business-systems" className="inline-block underline mt-6">Explore business systems →</Link></section>}
+        {study && <CaseStudyDetail study={study} />}
         <section className="py-16">
           <h2 className="text-display-sm font-bold mb-6">
             Explore the finished site.
