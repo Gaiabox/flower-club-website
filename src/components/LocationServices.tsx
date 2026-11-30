@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { services } from "@/lib/portfolio";
+import CaseStudyLinks from "@/components/CaseStudyLinks";
+import { services, websites } from "@/lib/portfolio";
 import type { LocationEvent } from "@/lib/locations";
 export default function LocationServices({
   city,
@@ -70,6 +71,12 @@ export default function LocationServices({
           >
             View our work →
           </Link>
+          <CaseStudyLinks
+            slugs={websites.map((site) => site.slug)}
+            dark
+            label="Website case studies"
+            className="mt-10"
+          />
         </section>
         <section className="mb-20">
           <h2 className="text-display-sm font-bold mb-10">

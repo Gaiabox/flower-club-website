@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { websites } from "@/lib/portfolio";
 import { buildMeta } from "@/lib/seo";
 import { CASE_STUDIES } from "@/lib/case-studies";
+import CaseStudyLinks from "@/components/CaseStudyLinks";
 import CaseStudyDetail from "@/components/CaseStudyDetail";
 const details: Record<
   string,
@@ -119,6 +120,12 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </section>
+        <CaseStudyLinks
+          slugs={websites.filter((site) => site.slug !== project.slug).map((site) => site.slug)}
+          dark
+          label="More case studies"
+          className="border-t border-cream/20 py-12"
+        />
         <section className="border-t border-cream/20 pt-12">
           <h2 className="text-display-sm font-bold mb-6">
             Let&apos;s build your website.

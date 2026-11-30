@@ -89,8 +89,7 @@ export default function DigitalEmployeesClient() {
             <p className="text-cream/80 leading-relaxed mb-6">
               We built a product configurator that sends a visitor’s choices
               into HubSpot with their inquiry. It gives the sales conversation a
-              starting point. This is a connected website workflow, not a claim
-              of an AI deployment or measured time savings.
+              starting point.
             </p>
             <Link
               href="/work/fire-and-ash-cigar-carts"

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import CaseStudyLinks from "@/components/CaseStudyLinks";
 import HeroVideo from "@/components/HeroVideo";
 import FlowerWatermark from "@/components/FlowerWatermark";
 import HomeStatement from "@/components/HomeStatement";
@@ -113,6 +114,12 @@ export default function Home() {
             >
               Meet James →
             </Link>
+            <CaseStudyLinks
+              slugs={["rsk-automotive"]}
+              dark
+              label="See a connected system"
+              className="mt-8"
+            />
           </div>
         </div>
       </section>

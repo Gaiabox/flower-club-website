@@ -19,6 +19,8 @@ export type Guide = {
   blocks: GuideBlock[];
   proof: string;
   links: [href: string, label: string][];
+  /** Project pages that back up this guide. */
+  caseStudies?: string[];
 };
 
 const CONTACT: [string, string] = ["/contact", "Tell Us About Your Project"];
@@ -26,6 +28,7 @@ const CONTACT: [string, string] = ["/contact", "Tell Us About Your Project"];
 export const GUIDES: Guide[] = [
   {
     slug: "website-cost-small-business",
+    caseStudies: ["jade-lilly", "fire-and-ash-cigar-carts"],
     question: "How much does a website cost for a small business?",
     metaTitle: "How Much Does a Small Business Website Cost?",
     metaDescription:
@@ -102,6 +105,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-long-to-build-a-website",
+    caseStudies: ["fire-and-ash-cigar-carts", "rsk-automotive"],
     question: "How long does it take to build a website?",
     metaTitle: "How Long Does It Take to Build a Website?",
     metaDescription: "The stages of a website project, what really slows them down, and how to keep yours moving.",
@@ -143,6 +147,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "custom-website-vs-template",
+    caseStudies: ["fire-and-ash-events", "rsk-automotive"],
     question: "Custom website vs template: which is right for you?",
     metaTitle: "Custom Website vs Template: How to Choose",
     metaDescription: "A plain comparison of custom and template websites, and the situations where each makes sense.",
@@ -221,6 +226,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-choose-a-branding-agency",
+    caseStudies: ["jade-lilly", "fire-and-ash-cigar-carts", "fire-and-ash-events"],
     question: "How to choose a branding or web design agency",
     metaTitle: "How to Choose a Branding or Web Design Agency",
     metaDescription:
@@ -264,6 +270,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "connect-website-form-to-hubspot",
+    caseStudies: ["fire-and-ash-cigar-carts"],
     question: "How to connect a website form to HubSpot",
     metaTitle: "How to Connect a Website Form to HubSpot",
     metaDescription: "Three ways to send website form submissions into HubSpot, and what to check so nothing gets lost.",
@@ -291,7 +298,7 @@ export const GUIDES: Guide[] = [
       },
     ],
     proof:
-      "On Fire & Ash Cigar Carts, we built a product configurator that sends a visitor's choices into HubSpot with their inquiry. It gives the sales conversation a starting point. This is a connected website workflow, not a claim of measured time savings.",
+      "On Fire & Ash Cigar Carts, we built a product configurator that sends a visitor's choices into HubSpot with their inquiry. It gives the sales conversation a starting point.",
     links: [["/services/digital-employees", "How we handle business workflows"], CONTACT],
   },
   {
