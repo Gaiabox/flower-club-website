@@ -1,6 +1,6 @@
 
 import { websites, projects } from "@/lib/portfolio";
-import { SITE, SERVICES_SEO, CITIES } from "@/lib/seo";
+import { SITE, SERVICES_SEO, CITIES, FOUNDER } from "@/lib/seo";
 
 /**
  * JsonLd, Invisible structured data for search engines + LLMs.
@@ -168,6 +168,35 @@ export function WorkSchema() {
               : `${SITE.url}/work#${project.tier === 2 ? "brand-identity" : "content-experiences"}`,
         })),
         provider: { "@id": `${SITE.url}/#organization` },
+      }}
+    />
+  );
+}
+
+/** Founder profile, on the About page */
+export function FounderSchema() {
+  return (
+    <Script
+      id="ld-founder"
+      data={{
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: `${SITE.url}/about`,
+        mainEntity: {
+          "@type": "Person",
+          "@id": `${SITE.url}/about#james-highsmith`,
+          name: FOUNDER.name,
+          jobTitle: "Founder",
+          url: `${SITE.url}/about`,
+          image: `${SITE.url}/assets/images/james-highsmith.jpg`,
+          sameAs: [FOUNDER.linkedin],
+          worksFor: { "@id": `${SITE.url}/#organization` },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "Florida A&M University",
+          },
+          award: "Global Brand Icon Award, Courvoisier / Beam Suntory",
+        },
       }}
     />
   );

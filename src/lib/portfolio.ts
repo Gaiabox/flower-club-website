@@ -289,4 +289,15 @@ export const websites: WebsiteProject[] = [
     image: "/assets/images/fire-ash-events.jpg",
     alt: "Fire and Ash Events website home page showing a dark cinematic hero of a mobile cigar lounge with the headline The night slows down when the torch lights",
   },
+  {
+    slug: "rsk-automotive",
+    client: "RSK Automotive",
+    title: "A rental request, one owner decision, and a connected agreement",
+    description:
+      "A website and approval system for a small North Carolina car rental business. Customers request a car, the owner approves or declines, and approval triggers the agreement. Designed, coded, and built with AI development tools, with content the owner can update without code.",
+    tags: ["Website design & development", "Owner approval workflow", "AI-assisted build"],
+    url: "https://rskrentals.com",
+    image: "/assets/images/rsk-automotive.jpg",
+    alt: "RSK Automotive website home page showing a car at dusk with the headline The right car for every drive and a rental date form",
+  },
 ];

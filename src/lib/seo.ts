@@ -107,3 +107,8 @@ export function buildMeta({
     },
   };
 }
+
+export const FOUNDER = {
+  name: "James Highsmith",
+  linkedin: "https://www.linkedin.com/in/james-highsmith-50340b67",
+};

@@ -3,6 +3,7 @@ import Image from "next/image";
 import SketchDecor from "@/components/SketchDecor";
 import BrandFilm from "@/components/BrandFilm";
 import Link from "next/link";
+import CaseStudyLinks from "@/components/CaseStudyLinks";
 import { services } from "@/lib/portfolio";
 
 export default function ServicesClient() {
@@ -21,6 +22,13 @@ export default function ServicesClient() {
             Content, experiences, and business automation help carry that work
             forward. Choose the support you need for a single project or an
             ongoing partnership.
+          </p>
+          <p className="text-navy/85 text-lg max-w-3xl leading-relaxed mt-6">
+            Led by a founder who has worked on major brands and puts AI to work
+            every day.{" "}
+            <Link href="/about" className="underline underline-offset-4">
+              Meet James →
+            </Link>
           </p>
         </header>
         <nav
@@ -107,6 +115,19 @@ export default function ServicesClient() {
                 <p className="text-navy/80 leading-relaxed mb-6 border-l-2 border-red pl-5">
                   For Fire &amp; Ash, our work extends beyond the website: a custom cart configurator, HubSpot-connected inquiry capture, and affiliate signup and agreement workflows. We build the customer experience and the operations behind it.
                 </p>
+              )}
+              {service.id === "business-automation" && (
+                <CaseStudyLinks
+                  slugs={["fire-and-ash-cigar-carts", "rsk-automotive"]}
+                  className="mb-8"
+                />
+              )}
+              {service.id === "websites" && (
+                <CaseStudyLinks
+                  slugs={["fire-and-ash-cigar-carts", "fire-and-ash-events", "rsk-automotive"]}
+                  label="More website case studies"
+                  className="mb-8"
+                />
               )}
               <p className="label mb-3">Scope can include</p>
               <ul className="space-y-2 text-navy/85 mb-7">

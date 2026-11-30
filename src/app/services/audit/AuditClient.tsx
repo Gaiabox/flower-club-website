@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CaseStudyLinks from "@/components/CaseStudyLinks";
 import { auditFaq } from "./faq";
 const steps = [
   {
@@ -91,6 +92,10 @@ export default function AuditClient() {
             ))}
           </ul>
         </section>
+        <CaseStudyLinks
+          slugs={["fire-and-ash-cigar-carts", "rsk-automotive"]}
+          className="mb-20"
+        />
         <section className="max-w-4xl mb-16">
           <h2 className="text-display-sm text-navy font-bold mb-8">
             Before we begin.

@@ -26,6 +26,7 @@ export default function Navigation() {
     "/services/digital-employees",
     "/services/audit",
     "/contact",
+    "/about",
     "/services/brand-identity",
     "/services/business-systems",
     "/services/charlotte/business-automation",
@@ -42,6 +43,7 @@ export default function Navigation() {
     { href: "/services", label: "Services" },
     { href: "/services/web-design", label: "Web Design" },
     { href: "/services/digital-employees", label: "AI Systems" },
+    { href: "/about", label: "About" },
   ];
 
   return (
@@ -50,14 +52,16 @@ export default function Navigation() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? "bg-navy-dark/95 backdrop-blur-md py-4"
-            : isLightPage
+            : mobileOpen
+              ? "bg-navy-dark py-6"
+              : isLightPage
               ? "bg-cream/95 backdrop-blur-sm py-6 border-b border-navy/10"
               : "bg-transparent py-6"
         }`}
       >
         <div className="section-padding flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="relative z-50">
+          <Link href="/" className="relative z-50 shrink-0 whitespace-nowrap">
             <span
               className={`text-xl ${!scrolled && isLightPage && !mobileOpen ? "text-navy" : "text-cream"}`}
             >
@@ -66,12 +70,12 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-5 xl:gap-8">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-5 min-[1400px]:gap-8 whitespace-nowrap">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`nav-link ${
+                className={`nav-link max-xl:!text-[11px] max-xl:!tracking-normal ${
                   !scrolled && isLightPage
                     ? "!text-navy hover:!text-red"
                     : pathname === link.href
@@ -84,7 +88,7 @@ export default function Navigation() {
             ))}
             <Link
               href="/contact"
-              className={`!py-3 !px-6 !text-xs ${!scrolled && isLightPage ? "border border-navy text-navy font-bold uppercase tracking-widest text-xs px-6 py-3 hover:bg-navy hover:text-cream transition-colors" : "btn-primary"}`}
+              className={`!py-3 !px-6 max-xl:!px-4 !text-xs ${!scrolled && isLightPage ? "border border-navy text-navy font-bold uppercase tracking-widest text-xs px-6 py-3 hover:bg-navy hover:text-cream transition-colors" : "btn-primary"}`}
             >
               Start a Project
             </Link>

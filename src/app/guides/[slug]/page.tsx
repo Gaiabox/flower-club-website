@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseStudyLinks from "@/components/CaseStudyLinks";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { GUIDES, getGuide, type ListItem } from "@/lib/guides";
 import { SITE, buildMeta } from "@/lib/seo";
@@ -116,6 +117,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
         <section className="bg-navy text-cream p-8 md:p-12 my-10">
           <p className="label-light mb-4">From our work</p>
           <p className="text-lg text-cream/90 leading-relaxed mb-8">{g.proof}</p>
+          {g.caseStudies && (
+            <CaseStudyLinks slugs={g.caseStudies} dark className="mb-8" />
+          )}
           <div className="flex flex-wrap gap-x-8 gap-y-4 items-center">
             {g.links.map(([href, label]) =>
               href === "/contact" ? (

@@ -45,9 +45,7 @@ export default function WebDesignPage() {
             our website projects, not template examples.
           </p>
           <div className="grid md:grid-cols-2 gap-12">
-            {websites
-              .filter((site) => site.slug !== "fire-and-ash-events")
-              .map((site) => (
+            {websites.map((site) => (
                 <SiteShowcase
                   key={site.slug}
                   {...site}
