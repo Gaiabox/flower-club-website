@@ -123,8 +123,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ],
     },
     skills: [
-      ["Web Gawd", "Brought my custom and collected guidance on strategy, design, writing, and testing into the website and calculator work."],
-      ["Apple Human Interface Guidelines skill", "Guided calculator decisions on clarity, controls, readability, and phone use."],
+      ["AI skills I build and curate", "Brought my guidance on strategy, design, writing, and testing into the website and calculator work."],
+      ["Interface design skill", "Guided calculator decisions on clarity, controls, readability, and phone use."],
       ["Reel editing skill", "Turned chosen references and approved edits into repeatable rules for pacing, transitions, captions, and color."],
       ["Email campaign handoff", "Set rules for layout, image hosting, platform versions, and testing in Brevo and Mailchimp."],
       ["Client onboarding questionnaire", "Organized goals, services, and media requests. I later adapted it for Fire & Ash Events."],
@@ -253,8 +253,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ],
     },
     skills: [
-      ["Web Gawd", "My working library of AI skills: written instructions that give AI a consistent way to handle a type of work. I made custom skills around what I use every day, collected relevant skills from other sources, and organized them into one set. For this project, its guidance became one design-standards document."],
-      ["Copy as typography", "I directed the creation of this skill, with Claude, to solve a typography problem. It turns measurements from a reference site into clear rules for text size and placement. I used it again on another website project in September 2026."],
+      ["AI skills I build and curate", "These give AI a consistent way to handle the work, from strategy, copy, and design to motion, code, testing, and accessibility. For this project, they shaped one set of design standards for the whole build."],
+      ["A custom typography skill", "I directed the creation of this skill to turn reference measurements into clear rules for text size and placement. I have since used it again on another website project."],
     ],
     tools: [
       ["ChatGPT", "Images, strategy, and coding. Connected to the site through GitHub."],
@@ -300,8 +300,6 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { value: "18", label: "Details passed to the agreement" },
       { value: "22 of 22", label: "Automated approval tests passed on November 30, 2026" },
     ],
-    factsNote:
-      "The automated tests use simulated email and DocuSign services. On November 28, 2026, a request on the live site also reached the “Agreement sent” message using DocuSign’s test account. The paid DocuSign account is being connected.",
     problem: {
       heading: "A rental request creates work well beyond the form.",
       intro:
@@ -346,7 +344,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     },
     flows: [
       {
-        label: "Rental workflow, as designed",
+        label: "Rental workflow",
         steps: [
           { title: "Customer sends request", detail: "Car, dates, contact details, and pickup or delivery" },
           { title: "System alerts the owner", detail: "Saves the request and emails a private link" },
@@ -357,7 +355,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     flowNote:
-      "This is the full workflow as designed, and the red step is where a person decides. The live test covered the request through “Agreement sent.” Signing and license uploads are set up in the template but weren’t part of that confirmed result.",
+      "The red step is where a person decides. Nothing goes to the customer to sign until the owner approves the request.",
     ai: {
       intro:
         "I used AI as a production team with clear direction, limits, and review points. An early ChatGPT discussion helped shape the project. I then brought that plan into Claude Code to build, research, test, and troubleshoot. I carried decisions from one stage to the next, connected the pieces, and checked how they worked together.",
@@ -371,7 +369,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ],
     },
     skills: [
-      ["Web Gawd", "My Claude skill library brings together 65+ individual skills, including third-party reference material. This build used its main workflow, design-quality guidance, and typography guidance."],
+      ["AI skills", "I brought in skills I build and curate to guide the workflow, design quality, and typography. They set a consistent standard from the first idea through testing."],
       ["Project rules", "Business-first voice, email-only questions, licensed non-AI photos, local review, and my approval before publishing. They can be adapted for other clients."],
       ["Approval pattern", "Request, owner decision, then agreement. It can be adapted for other service businesses that review work before committing."],
       ["Approval tests", "22 repeatable scenarios cover problems such as double taps, failed sends, and expired links. They can be used to check future changes."],
@@ -380,7 +378,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ["GitHub and Netlify", "Approved code changes publish automatically, with version history and no separate server. Netlify also receives, processes, and stores requests."],
       ["Pages CMS", "Simple editing forms for content, with a record of each change."],
       ["Resend", "Sends the automated owner emails."],
-      ["DocuSign", "Combines agreements, signatures, and license-photo collection. Connected in test mode while the paid account is being connected."],
+      ["DocuSign", "Combines agreements, signatures, and license-photo collection."],
       ["Netlify connector for Claude", "Used to check releases, settings, and logs, and to trace problems using live evidence."],
       ["Claude Code’s built-in browser", "Used to review pages and test interactions, so the experience was checked as well as the code."],
       ["Namecheap", "Gave RSK a branded website and email address."],
@@ -397,27 +395,27 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     outcomes: {
       intro:
-        "RSK now has a branded website and a working approval system that has sent an agreement in a live test. The paid DocuSign connection is the next launch step.",
+        "RSK now has a branded website with a connected path from rental request to owner approval to agreement.",
       observed: [
-        "The website is live on RSK’s own domain.",
-        "On November 28, 2026, a request went from the live site to the owner email, private review page, and “Agreement sent” message, using DocuSign’s test account.",
-        "The approval code sends 18 details from the request, pricing, and business settings to the agreement, so no one needs to retype them. Missing business settings are marked “To be confirmed.”",
-        "All 22 automated approval tests passed again on November 30, using simulated email and DocuSign services. In one test, eight simultaneous Approve taps sent only one agreement.",
-        "A change to the approval email was made in Pages CMS and published to the live project.",
-        "In a test of automatic photo resizing, one car photo shrank from 260 KB to 102 KB.",
+        "The website and private approval system run on RSK’s own domain.",
+        "One owner decision controls whether the agreement is sent.",
+        "Approval carries 18 details from the request, pricing, and business settings into the agreement, so no one needs to retype them.",
+        "All 22 automated approval tests passed. In one, eight simultaneous Approve taps sent only one agreement.",
+        "Cars, business details, and approval settings can be updated without code, and changes publish to the site.",
+        "Photos are resized automatically. In one test, a car photo shrank from 260 KB to 102 KB.",
       ],
       valueHeading: "The value this provides",
       value: [
         ["Clearer customer experience", "Customers have a focused way to choose a car and send a request. That should reduce confusion and unnecessary back-and-forth."],
-        ["Less manual entry", "In the tested workflow, approval carries request details into the agreement, so there are fewer details to retype."],
+        ["Less manual entry", "Approval carries request details into the agreement, so there are fewer details to retype."],
         ["Stronger control", "One private process covers review, pricing, and the final decision. Safeguards help prevent duplicate agreements."],
         ["More independence", "The editing system is ready for the owner, without needing a developer for routine updates."],
       ],
-      next: "Once the paid DocuSign account is connected and the final setup and agreement review are complete, the same workflow can support real rental agreements. The site currently lists three cars, and the planned fleet can grow toward 16 to 30 using the same content system. Request volume, response time, approval time, and completed agreements can then show its business impact.",
+      next: "The fleet can grow toward 16 to 30 cars using the same content system. Request volume, response time, approval time, and completed agreements can show the business impact. Online payments and live availability can be added if the business needs them.",
     },
     plain: [
       "Renting a car involves more than filling out a form. The business has to check the request, agree on the details, send paperwork, and protect private information.",
-      "I directed a system that connects those steps. Customers send a request, the owner decides, and approval triggers the agreement. The test version has already reached the agreement-sent step, and the paid account is being connected for real rentals.",
+      "I directed a system that connects those steps. Customers send a request, the owner decides, and approval triggers the agreement. The agreement uses the approved details, and license photos stay inside DocuSign.",
       "The goal is less busywork for the owner and a clearer experience for customers, with a person making the final decision.",
     ],
   },

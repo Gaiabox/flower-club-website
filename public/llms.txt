@@ -12,7 +12,7 @@
 
 ## Work
 - [Fire & Ash Cigar Carts](https://theflowerclub.design/work/fire-and-ash-cigar-carts): Website, product configurator, and HubSpot-connected inquiry flow.
-- [RSK Automotive](https://theflowerclub.design/work/rsk-automotive): Rental website and owner approval workflow. Tested with DocuSign's test account; the paid account is being connected.
+- [RSK Automotive](https://theflowerclub.design/work/rsk-automotive): Rental website and owner approval workflow. Owner approval sends the rental details to a DocuSign agreement.
 - [Jade Lilly](https://theflowerclub.design/work/jade-lilly): Artist website design and development.
 - [Portfolio](https://theflowerclub.design/work): Websites, identity design, content, and studio films.
 

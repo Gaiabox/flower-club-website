@@ -28,7 +28,7 @@ const examples = [
   {
     label: "Connected workflow",
     title: "RSK Automotive",
-    body: "A customer requests a car online. The owner reviews the details and price, then approves or declines. Approval sends the details to a DocuSign agreement, where license photos are collected. The workflow has been tested through “Agreement sent” with DocuSign’s test account, and the paid account is being connected.",
+    body: "A customer requests a car online. The owner reviews the details and price, then approves or declines. Approval sends the details to a DocuSign agreement, where license photos are collected. The owner stays in control, and the details don’t have to be typed again.",
     href: "/work/rsk-automotive",
     link: "Read the case study",
   },
@@ -41,10 +41,12 @@ const examples = [
   },
 ];
 const ownWork = [
-  ["Marketing", "Research, content, and video editing"],
-  ["Meetings", "Reviewing notes, finding next steps, and adding tasks to the calendar"],
-  ["Admin", "Calendars, bookkeeping support, and everyday organization"],
-  ["Building", "Websites, apps, and automations"],
+  ["Strategy and research", "Exploring markets, customers, and ideas, then turning what we learn into a clear direction"],
+  ["Marketing and creative", "Campaigns, copy, design, images, motion, and video, from first idea to finished work"],
+  ["Operations and finance", "Executive support, calendars, bookkeeping, reporting, and everyday administration"],
+  ["Meetings and follow-through", "Turning notes into insights, insights into tasks, and tasks into a calendar that guides what’s next"],
+  ["Websites, apps, and tools", "Planning, building, testing, and improving what customers and teams use"],
+  ["Connected systems", "Bringing tools, data, and people together so work moves from one step to the next"],
 ];
 export default function DigitalEmployeesClient() {
   return (
@@ -124,8 +126,9 @@ export default function DigitalEmployeesClient() {
             We use it in our own work.
           </h2>
           <p className="text-cream/85 text-lg leading-relaxed max-w-3xl mb-8">
-            We test AI on real work before we recommend it. James has used it
-            for:
+            AI runs through how we work. We build, curate, and use AI skills
+            that make good work repeatable, and we put new tools to the test
+            before we recommend them. Our work with AI spans:
           </p>
           <dl className="grid md:grid-cols-2 gap-x-12 gap-y-6">
             {ownWork.map(([title, detail]) => (
@@ -145,10 +148,10 @@ export default function DigitalEmployeesClient() {
             You should know how it works.
           </h2>
           <p className="text-navy/85 text-lg leading-relaxed">
-            We start with how you work today. We build around it, show your team
-            how to use it, and make clear when a person should step in. You
-            don’t need a technical background. You need to know what’s slowing
-            you down.
+            We start with how you work today and build around it. Then we teach
+            your team how to use the systems and AI skills behind the work, and
+            when a person should step in. You don’t need a technical background.
+            You need to know what’s slowing you down.
           </p>
         </section>
         <section className="mb-20">

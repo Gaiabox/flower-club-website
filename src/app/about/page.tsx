@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMeta({
 const results = [
   ["6 hours to under 1", "Campaign development time"],
   ["30+", "Deliverables produced each week"],
-  ["13 people", "Operating without dedicated marketing headcount"],
+  ["4 functions", "Marketing, design, web, and reporting rebuilt around AI"],
 ];
 
 const caseStudies = [
@@ -24,10 +24,13 @@ const caseStudies = [
   ["Jade Lilly", "A digital world that matches the scale of the art.", "/work/jade-lilly"],
 ];
 
-const tools = [
-  ["AI and creative", "ChatGPT, Codex, Claude, Gemini, Grok, Muse, Higgsfield, and DaVinci Resolve. I also use MCP, which lets AI work with other tools."],
-  ["Business systems", "HubSpot, Salesforce, DocuSign, Netlify, GitHub, Pages CMS, Resend, Brevo, Mailchimp, ManyChat, and Google Analytics."],
-  ["Web Gawd, my AI skill library", "65+ skills in one working library. Some I made around what I use every day. Others I collected from outside sources. They give AI a consistent way to handle strategy, copy, design, code, testing, and media."],
+const capabilities = [
+  ["AI strategy and implementation", "I find where AI can make a real difference, choose the right approach, and put it to work inside the business. I work every day across ChatGPT, Codex, Claude, Gemini, and other leading and emerging tools."],
+  ["AI skills and client training", "I build, curate, and use AI skills that make good work repeatable. Then I teach clients how to use them, so the know-how stays with their team."],
+  ["Connected systems and automation", "I connect the tools a business depends on, from inquiries, CRM, and follow-up to approvals, agreements, scheduling, and reporting. APIs, MCP, and custom automations keep information moving."],
+  ["Websites, apps, and custom tools", "I take ideas from concept to launch: websites, apps, configurators, calculators, and internal tools. Each one is shaped around the people who will use it."],
+  ["Brand, creative, and content", "I bring brand direction, copy, design, images, motion, and video together. AI opens up more ideas and more ways to produce them. Human taste guides every choice."],
+  ["Marketing and growth", "I connect strategy, campaigns, email, text messaging, social, paid media, live experiences, and analytics. What we learn from one campaign can make the next one stronger."],
 ];
 
 export default function AboutPage() {
@@ -158,8 +161,8 @@ export default function AboutPage() {
           </dl>
           <p className="text-cream/85 text-lg leading-relaxed max-w-3xl mt-14">
             Gaia is backed by Techstars. Its partners include the City of Los
-            Angeles, the State of Maryland, Georgia Tech, and the University of
-            Alabama.
+            Angeles, the State of Maryland, Georgia Tech, the University of Alabama, and other research
+              institutions.
           </p>
         </div>
       </section>
@@ -170,7 +173,7 @@ export default function AboutPage() {
             <h2 className="text-display-sm font-bold">Now I build it for other businesses.</h2>
             <div className="space-y-5 text-lg text-navy/85 leading-relaxed">
               <p>
-                I’ve helped country club owners, custom golf cart
+                I’ve helped people across industries, including country club owners, custom golf cart
                 manufacturers, rental car companies, art galleries, museums,
                 athletes, hair companies, promotional companies, universities,
                 and startups.
@@ -220,9 +223,9 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="border-t border-navy/20 pt-10">
-            <h2 className="text-display-sm font-bold mb-8">What I work with.</h2>
-            <dl className="grid md:grid-cols-3 gap-10">
-              {tools.map(([title, detail]) => (
+            <h2 className="text-display-sm font-bold mb-8">What I bring to the work.</h2>
+            <dl className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {capabilities.map(([title, detail]) => (
                 <div key={title}>
                   <dt className="text-xl font-bold mb-3">{title}</dt>
                   <dd className="text-navy/85 leading-relaxed">{detail}</dd>
@@ -230,8 +233,9 @@ export default function AboutPage() {
               ))}
             </dl>
             <p className="text-lg text-navy/85 leading-relaxed max-w-3xl mt-10">
-              I use AI every day, and I’m still testing what’s new. The
-              right tool depends on the job.
+              New tools come out all the time. I test them, connect them, and
+              build what’s missing. The goal stays the same: make something
+              useful that people can run.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 md:gap-16 border-t border-navy/20 pt-10">

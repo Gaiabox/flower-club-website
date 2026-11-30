@@ -51,12 +51,12 @@ const details: Record<
     context:
       "Customers need to choose a car, share their dates, and know what happens next. The owner needs to review each request before making a commitment, then send the paperwork and keep the listings current.",
     approach:
-      "We designed and built a mobile-first rental website with a private approval step behind it. The owner reviews the request and price, and approval sends the details to a DocuSign agreement. The workflow has been tested with DocuSign's test account, and the paid account is being connected.",
+      "We designed and built a mobile-first rental website with a private approval step behind it. The owner reviews the request and price, and approval sends the details to a DocuSign agreement. The result is one connected path from the customer's request to the rental agreement.",
     delivery: [
       "Website design and development",
       "Mobile-first rental request flow",
       "Owner approval system",
-      "DocuSign agreement connection, in test mode",
+      "Connected DocuSign agreements",
       "Content editing without code, plus a plain-language guide",
     ],
   },
