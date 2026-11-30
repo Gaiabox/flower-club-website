@@ -8,33 +8,8 @@ import { CASE_STUDIES } from "@/lib/case-studies";
 import CaseStudyDetail from "@/components/CaseStudyDetail";
 const details: Record<
   string,
-  { context: string; approach: string; delivery: string[] }
+  { context: string; approach: string; delivery: string[] } | undefined
 > = {
-  "jade-lilly": {
-    context:
-      "Jade Lilly works across photography, textile installations, and immersive experiences. The website brings those practices together so a visitor can explore her world and find the right way to work with her.",
-    approach:
-      "We designed and built the digital experience around her creative world: a yarn-island introduction, image-rich project galleries, service pathways, and a direct project inquiry. Strings Attached has its own place within the wider site.",
-    delivery: [
-      "Website design and development",
-      "Creative direction and motion",
-      "Project and experience galleries",
-      "Service pathways and project inquiry",
-    ],
-  },
-  "fire-and-ash-cigar-carts": {
-    context:
-      "A custom cigar humidor cart involves choices that are hard to capture in a generic contact form. The website lets clubs and operators explore the product before sharing the configuration they have in mind.",
-    approach:
-      "A seven-hole, golf-inspired configurator carries the visitor through their choices. The inquiry connects to HubSpot, bringing those details into the next sales conversation. Product storytelling and golf imagery give the rest of the site a consistent direction.",
-    delivery: [
-      "Custom website design and development",
-      "Golf-inspired product configurator",
-      "Inquiry flow connected to HubSpot",
-      "Affiliate signup and agreement workflows",
-      "Responsive layouts and product storytelling",
-    ],
-  },
   "fire-and-ash-events": {
     context:
       "People planning an event need to understand the experience, the pricing, and whether the service fits their occasion. The website brings those details together before asking for an inquiry.",
@@ -45,19 +20,6 @@ const details: Record<
       "Published pricing and service information",
       "Five-step event inquiry survey",
       "Event photography gallery and local SEO foundations",
-    ],
-  },
-  "rsk-automotive": {
-    context:
-      "Customers need to choose a car, share their dates, and know what happens next. The owner needs to review each request before making a commitment, then send the paperwork and keep the listings current.",
-    approach:
-      "We designed and built a mobile-first rental website with a private approval step behind it. The owner reviews the request and price, and approval sends the details to a DocuSign agreement. The result is one connected path from the customer's request to the rental agreement.",
-    delivery: [
-      "Website design and development",
-      "Mobile-first rental request flow",
-      "Owner approval system",
-      "Connected DocuSign agreements",
-      "Content editing without code, plus a plain-language guide",
     ],
   },
 };
@@ -98,6 +60,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <p className="text-cream/80 text-2xl leading-relaxed max-w-3xl">
             {project.title}
           </p>
+          <p className="text-cream font-semibold text-lg mt-6">
+            Designed, coded, and built by James Highsmith, founder of The Flower
+            Club.
+          </p>
         </header>
         <div className="relative aspect-[16/10] overflow-hidden border border-cream/20">
           <Image
@@ -109,6 +75,11 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             className="object-cover object-top"
           />
         </div>
+        {study ? (
+          <CaseStudyDetail study={study} />
+        ) : (
+          detail && (
+            <>
         <section className="grid md:grid-cols-2 gap-12 py-16 border-b border-cream/20">
           <h2 className="text-display-sm font-bold">The visitor journey.</h2>
           <p className="text-cream/85 text-lg leading-relaxed">
@@ -128,8 +99,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             </ul>
           </div>
         </section>
-        {project.slug === "fire-and-ash-cigar-carts" && <section className="py-12 border-b border-cream/20"><h2 className="text-3xl font-bold mb-5">From product choices to a sales conversation.</h2><p className="text-lg text-cream/90 max-w-3xl leading-relaxed">The configurator collects the buyer’s choices before the team follows up. The HubSpot connection brings that inquiry into the sales workflow. Our broader work also includes affiliate signup and agreement workflows, connecting the public experience with the operations behind it.</p><p className="text-lg text-cream/90 max-w-3xl mt-5">This case study describes delivered functionality. Revenue gains, hours saved, and conversion improvements have not been measured here.</p><Link href="/services/business-systems" className="inline-block underline mt-6">Explore business systems →</Link></section>}
-        {study && <CaseStudyDetail study={study} />}
+            </>
+          )
+        )}
         <section className="py-16">
           <h2 className="text-display-sm font-bold mb-6">
             Explore the finished site.

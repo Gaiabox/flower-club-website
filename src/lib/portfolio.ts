@@ -294,7 +294,7 @@ export const websites: WebsiteProject[] = [
     client: "RSK Automotive",
     title: "A rental request, one owner decision, and a connected agreement",
     description:
-      "A website and approval system for a small North Carolina car rental business. Customers request a car, the owner approves or declines, and approval triggers the agreement. Built with AI under human direction, with content the owner can update without code.",
+      "A website and approval system for a small North Carolina car rental business. Customers request a car, the owner approves or declines, and approval triggers the agreement. Designed, coded, and built with AI development tools, with content the owner can update without code.",
     tags: ["Website design & development", "Owner approval workflow", "AI-assisted build"],
     url: "https://rskrentals.com",
     image: "/assets/images/rsk-automotive.jpg",

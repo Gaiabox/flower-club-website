@@ -138,10 +138,6 @@ export default function DigitalEmployeesClient() {
               </div>
             ))}
           </dl>
-          <p className="text-cream/85 mt-8 max-w-3xl">
-            Using these tools on real work shows us where they save effort and
-            where a person needs to step in.
-          </p>
         </section>
         <section className="grid md:grid-cols-2 gap-12 mb-20">
           <h2 className="text-display-sm text-navy font-bold">
@@ -149,9 +145,8 @@ export default function DigitalEmployeesClient() {
           </h2>
           <p className="text-navy/85 text-lg leading-relaxed">
             We start with how you work today and build around it. Then we teach
-            your team how to use the systems and AI skills behind the work, and
-            when a person should step in. You don’t need a technical background.
-            You need to know what’s slowing you down.
+            your team how to use the systems and AI skills behind the work.
+            You don’t need a technical background. You need to know what’s slowing you down.
           </p>
         </section>
         <section className="mb-20">

@@ -103,10 +103,8 @@ export default function Home() {
                 six hours to less than one.
               </p>
               <p>
-                Now we bring that experience to other businesses. We make the
-                brand people choose, build the website that brings them in, and
-                set up the systems that keep work moving. We use AI where it
-                helps. People still make the decisions that matter.
+                Now we bring that experience to other businesses. We use AI where
+                it helps, and people still make the decisions that matter.
               </p>
             </div>
             <Link

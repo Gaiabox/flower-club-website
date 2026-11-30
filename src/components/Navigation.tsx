@@ -52,7 +52,9 @@ export default function Navigation() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? "bg-navy-dark/95 backdrop-blur-md py-4"
-            : isLightPage
+            : mobileOpen
+              ? "bg-navy-dark py-6"
+              : isLightPage
               ? "bg-cream/95 backdrop-blur-sm py-6 border-b border-navy/10"
               : "bg-transparent py-6"
         }`}

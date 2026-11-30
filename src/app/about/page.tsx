@@ -15,7 +15,6 @@ export const metadata: Metadata = buildMeta({
 const results = [
   ["6 hours to under 1", "Campaign development time"],
   ["30+", "Deliverables produced each week"],
-  ["4 functions", "Marketing, design, web, and reporting rebuilt around AI"],
 ];
 
 const caseStudies = [
@@ -28,9 +27,9 @@ const capabilities = [
   ["AI strategy and implementation", "I find where AI can make a real difference, choose the right approach, and put it to work inside the business. I work every day across ChatGPT, Codex, Claude, Gemini, and other leading and emerging tools."],
   ["AI skills and client training", "I build, curate, and use AI skills that make good work repeatable. Then I teach clients how to use them, so the know-how stays with their team."],
   ["Connected systems and automation", "I connect the tools a business depends on, from inquiries, CRM, and follow-up to approvals, agreements, scheduling, and reporting. APIs, MCP, and custom automations keep information moving."],
-  ["Websites, apps, and custom tools", "I take ideas from concept to launch: websites, apps, configurators, calculators, and internal tools. Each one is shaped around the people who will use it."],
-  ["Brand, creative, and content", "I bring brand direction, copy, design, images, motion, and video together. AI opens up more ideas and more ways to produce them. Human taste guides every choice."],
-  ["Marketing and growth", "I connect strategy, campaigns, email, text messaging, social, paid media, live experiences, and analytics. What we learn from one campaign can make the next one stronger."],
+  ["Websites, apps, and custom tools", "I design, code, and build ideas from concept to launch: websites, apps, configurators, calculators, and internal tools. Each one is shaped around the people who will use it."],
+  ["Brand, creative, and content", "I bring brand direction, copy, design, images, motion, and video together. AI opens up more ideas and more ways to produce them."],
+  ["Marketing and growth", "I connect strategy, SEO, AI search optimization, campaigns, email, text messaging, social, paid media, live experiences, and analytics. What we learn from one campaign can make the next one stronger."],
 ];
 
 export default function AboutPage() {
@@ -151,7 +150,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <dl className="grid sm:grid-cols-3 gap-8">
+          <dl className="grid sm:grid-cols-2 gap-8">
             {results.map(([value, label]) => (
               <div key={label} className="flex flex-col-reverse justify-end border-t-2 border-red pt-5">
                 <dt className="text-cream/85 mt-3">{label}</dt>
@@ -212,9 +211,6 @@ export default function AboutPage() {
             <div className="space-y-5 text-lg text-navy/85 leading-relaxed">
               <p>
                 I think about the brand, the customer, and the system together.
-                One day that might mean creative direction or editing a marketing
-                video. The next, it might mean building an app or automating a
-                signup.
               </p>
               <p>
                 AI can help with all of it. It can’t replace taste,
@@ -232,11 +228,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-            <p className="text-lg text-navy/85 leading-relaxed max-w-3xl mt-10">
-              New tools come out all the time. I test them, connect them, and
-              build what’s missing. The goal stays the same: make something
-              useful that people can run.
-            </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 md:gap-16 border-t border-navy/20 pt-10">
             <h2 className="text-display-sm font-bold">Education and recognition.</h2>
