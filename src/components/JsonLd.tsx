@@ -36,32 +36,29 @@ export function OrgSchema() {
           addressRegion: SITE.location.state,
           addressCountry: SITE.location.country,
         },
-        areaServed: CITIES.map((c) => ({
-          "@type": "City",
-          name: c.name,
-          containedInPlace: {
-            "@type": "State",
-            name:
-              c.state === "NC"
-                ? "North Carolina"
-                : c.state === "FL"
-                  ? "Florida"
-                  : c.state === "NY"
-                    ? "New York"
-                    : "California",
-          },
-        })),
-        serviceArea: {
-          "@type": "GeoCircle",
-          description:
-            "Nationwide, primary markets: Charlotte NC, Miami FL, New York NY, Los Angeles CA",
-        },
+        areaServed: [
+          { "@type": "Country", name: "United States" },
+          ...CITIES.map((c) => ({
+            "@type": "City",
+            name: c.name,
+            containedInPlace: {
+              "@type": "State",
+              name:
+                c.state === "NC"
+                  ? "North Carolina"
+                  : c.state === "FL"
+                    ? "Florida"
+                    : c.state === "NY"
+                      ? "New York"
+                      : "California",
+            },
+          })),
+        ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Creative Agency Services",
-          itemListElement: SERVICES_SEO.map((s, i) => ({
+          itemListElement: SERVICES_SEO.map((s) => ({
             "@type": "Offer",
-            position: i + 1,
             itemOffered: {
               "@type": "Service",
               name: s.name,
@@ -144,7 +141,6 @@ export function ServicesSchema() {
               "@type": "Audience",
               audienceType: "Businesses, founders, and creative brands",
             },
-            keywords: service.keywords.join(", "),
           }}
         />
       ))}
@@ -173,7 +169,6 @@ export function WorkSchema() {
               ? `${SITE.url}/work/${project.slug}`
               : `${SITE.url}/work#${project.tier === 2 ? "brand-identity" : "content-experiences"}`,
         })),
-        provider: { "@id": `${SITE.url}/#organization` },
       }}
     />
   );

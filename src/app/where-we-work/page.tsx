@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
-  title: "Where We Work: New York, Florida, Atlanta, Los Angeles, Charlotte",
+  title: "Where We Work: Charlotte & Nationwide",
   description:
     "Based in Charlotte and working nationwide, with events in New York and Florida, plus planning and production in Atlanta and Los Angeles.",
   path: "/where-we-work",

@@ -17,11 +17,11 @@ export const imageMap: Record<string, string> = {
   // Creative / Design Range
   "jase-candy-land": "/assets/images/jase-candy-land.png",
   "cash-junkies": "/assets/images/cash-junkies-new.png",
-  "db4d": "/assets/images/db4d.png",
+  "db4d": "/assets/images/db4d.webp",
   "kannagruv": "/assets/images/kannagruv-v2.png",
   // Industry Range
   "smiths-law": "/assets/images/hbcu-famu.jpg",
-  "bean-locks": "/assets/images/bean-locks.png",
+  "bean-locks": "/assets/images/bean-locks.jpg",
   "kens-computer-solutions": "/assets/images/kens-computer-solutions.jpg",
   "pesowes": "/assets/images/pesowes.jpg",
   "makers-mark-handcrafted": "/assets/images/makers-mark-handcrafted.jpg",

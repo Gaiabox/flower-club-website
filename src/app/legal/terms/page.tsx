@@ -4,7 +4,7 @@ import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
   title: "Website Terms",
   description:
-    "Terms for using The Flower Club website and understanding its portfolio and service information.",
+    "Read The Flower Club’s website terms, covering project agreements, pricing, portfolio work and credits, AI and automation, acceptable use, and legal limits.",
   path: "/legal/terms",
 });
 export default function TermsPage() {

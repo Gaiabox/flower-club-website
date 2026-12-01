@@ -26,7 +26,7 @@ export default function SelectedWork() {
         <Link href="/work#brand-identity">
           <div className="relative aspect-[4/3] bg-cream">
             <Image
-              src="/assets/images/bean-locks.png"
+              src="/assets/images/bean-locks.jpg"
               alt="Bean Locks logo design"
               fill
               sizes="(max-width: 640px) 100vw, 30vw"
