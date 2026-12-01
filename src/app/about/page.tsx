@@ -23,6 +23,15 @@ const caseStudies = [
   ["Jade Lilly", "A digital world that matches the scale of the art.", "/work/jade-lilly"],
 ];
 
+const process = [
+  ["Find the reference.", "I look for work that sets the bar, then study what makes it work. For video, that can mean going frame by frame."],
+  ["Plan the story.", "I work out what people should see, feel, and do. Then I plan the shots, camera, lens, color, emotion, and sound to set the mood."],
+  ["Choose where AI belongs.", "It might help with planning, supporting images, motion, editing, or code. When people need to see the real product, person, or craft, I use the real thing."],
+  ["Direct every version.", "I compare options, change the details, and remake what isn’t working. If the whole direction is wrong, I start over."],
+  ["Finish it by hand.", "I refine the pacing, type, color, sound, layout, and code until everything feels connected."],
+  ["Make it repeatable.", "I turn what works into AI skills. I also consult on creative AI and teach clients how to use the tools and troubleshoot."],
+];
+
 const capabilities = [
   ["Strategy and research", "I use AI to study customers, markets, competitors, and ideas. Then I turn what I learn into positioning, plans, and outreach."],
   ["Social media and video", "I plan the story, write the scripts, edit video, and create social content. I connect AI to professional editing software, then shape the pace, sound, captions, color, and feel."],
@@ -225,18 +234,41 @@ export default function AboutPage() {
                 behind a website. I see how it all connects.
               </p>
               <p>
-                I don’t stop at AI’s first answer. I search for great
-                examples, study what makes them work, and use that to push my
-                own ideas further. Then I change the details, test the work, and
-                keep going until it feels right.
-              </p>
-              <p>
                 I’m in the code, too. I use Codex, ChatGPT, and Claude to build,
                 solve problems, and test, and I make changes in the code
                 myself. AI gives me more range. It can’t replace taste,
                 judgment, or knowing your customer.
               </p>
             </div>
+          </div>
+          <div className="border-t border-navy/20 pt-10">
+            <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12">
+              <h2 className="text-display-sm font-bold">
+                I direct the work from the first reference to the final detail.
+              </h2>
+              <div className="space-y-5 text-lg text-navy/85 leading-relaxed">
+                <p>
+                  You can use the same AI tools I use. You can’t download my
+                  experience. More than 15 years in marketing and sales built
+                  the taste, skill, and judgment I bring to every project. My
+                  experience leads, and the tools follow.
+                </p>
+                <Link
+                  href="/services/ai-video-creative"
+                  className="inline-block font-semibold underline underline-offset-4"
+                >
+                  AI video &amp; creative direction →
+                </Link>
+              </div>
+            </div>
+            <ol className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+              {process.map(([title, detail]) => (
+                <li key={title}>
+                  <h3 className="text-xl font-bold mb-3">{title}</h3>
+                  <p className="text-navy/85 leading-relaxed">{detail}</p>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="border-t border-navy/20 pt-10">
             <h2 className="text-display-sm font-bold mb-8">What I bring to the work.</h2>

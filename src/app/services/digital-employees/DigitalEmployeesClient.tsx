@@ -229,6 +229,14 @@ export default function DigitalEmployeesClient() {
             >
               Marketing &amp; Search
             </Link>
+            . For AI commercials, characters, campaign visuals, and voiceovers,
+            see{" "}
+            <Link
+              href="/services/ai-video-creative"
+              className="underline underline-offset-4"
+            >
+              AI Video &amp; Creative Direction
+            </Link>
             . For graphics, animation, brand films, and motion design, see{" "}
             <Link
               href="/services#content-experiences"

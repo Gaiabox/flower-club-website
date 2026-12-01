@@ -5,6 +5,7 @@
 ## Services
 - [Web design](https://theflowerclub.design/services/web-design): Website strategy, design, development, and inquiry flows.
 - [Brand identity](https://theflowerclub.design/services/brand-identity): Positioning, visual identity, and brand assets.
+- [AI video and creative direction](https://theflowerclub.design/services/ai-video-creative): AI commercials, AI-enhanced footage, characters, campaign visuals, voiceovers, shoot planning, and creative AI consulting.
 - [Business systems](https://theflowerclub.design/services/business-systems): Custom databases, CRM connections, internal tools, and workflow automation.
 - [AI automation in Charlotte](https://theflowerclub.design/services/charlotte/business-automation): Local service information and project examples.
 - [Marketing and search](https://theflowerclub.design/services#marketing-search): Strategy, outreach, social media, video editing, email, SEO, and AI search optimization.

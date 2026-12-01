@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...[
       "/services/web-design",
       "/services/brand-identity",
+      "/services/ai-video-creative",
       "/services/business-systems",
       "/services/charlotte/business-automation",
       "/about",

@@ -632,6 +632,11 @@ export default function MobileWorkGallery({
             onOpen={open}
           />
           <p className="mobile-work-legal">
+            <Link href="/services/ai-video-creative" className="underline underline-offset-4">
+              AI video &amp; creative direction →
+            </Link>
+          </p>
+          <p className="mobile-work-legal">
             Client names and marks belong to their respective owners. Project
             descriptions identify the scope shown. In-house studies are labeled
             separately.
