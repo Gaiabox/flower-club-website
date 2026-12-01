@@ -10,6 +10,7 @@ import { SERVICES as projectTypes, BUDGETS as budgetRanges } from "@/lib/inquiry
 const inquiryTypes: Record<string, string> = {
   brand: "Brand Identity",
   website: "Website",
+  marketing: "Marketing & Search",
   content: "Content & Experiences",
   automation: "Business Automation",
   audit: "Automation Audit",

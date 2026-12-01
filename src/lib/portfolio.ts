@@ -184,13 +184,29 @@ export const services = [
     inquiry: "website",
   },
   {
+    id: "marketing-search",
+    title: "Marketing & Search",
+    headline: "Give people a reason to find you, follow you, and come back.",
+    description:
+      "We turn strategy into marketing people see every week. Social, video, email, graphics, outreach, SEO, and AI search optimization all work from the same idea. AI runs through the process, and human taste shapes what goes out.",
+    deliverables: [
+      "Marketing strategy, research, and outreach",
+      "Social media marketing and ongoing video editing",
+      "Email campaigns and custom Mailchimp and Brevo templates",
+      "SEO and AI search optimization",
+    ],
+    example: "See the Fire & Ash marketing",
+    proofHref: "/work/fire-and-ash-cigar-carts",
+    inquiry: "marketing",
+  },
+  {
     id: "content-experiences",
     title: "Content & Experiences",
     headline: "Bring your brand into the places people see and experience it.",
     description:
-      "From campaign graphics and video to animation and live activations, we carry your identity into the work your audience encounters. Creative direction guides the idea, the production, and the finished assets.",
+      "From flyers, posters, and campaign graphics to video, animation, and live activations, we carry your identity into the work your audience encounters. Creative direction guides the idea, the production, and the finished assets.",
     deliverables: [
-      "Campaign and social content",
+      "Campaign graphics, flyers, and posters",
       "Video production and photography",
       "Motion design and AI-assisted animation",
       "Event creative and brand activations",
@@ -204,7 +220,7 @@ export const services = [
     title: "Business Automation",
     headline: "Your website is the front door. We build what happens behind it.",
     description:
-      "We build custom databases, connect your CRM, automate follow-up, and create the tools your team needs to run the business. From customer intake to affiliate onboarding and reporting, we turn disconnected steps into a working system, with AI where it adds value and people in control.",
+      "We build custom databases, connect your CRM, automate follow-up, and create the tools your team needs to run the business. From customer intake to affiliate onboarding and reporting, we turn disconnected steps into a working system. We build it with AI, keep people in control, and teach your team to use it and troubleshoot it.",
     deliverables: [
       "Custom databases, dashboards, and internal tools",
       "Lead capture, CRM integration, and automated follow-up",
@@ -237,6 +253,8 @@ export const projectSteps = [
 
 export interface WebsiteProject {
   slug: string;
+  /** Label for projects that go beyond the website. */
+  discipline?: string;
   client: string;
   title: string;
   description: string;
@@ -250,6 +268,7 @@ export interface WebsiteProject {
 export const websites: WebsiteProject[] = [
   {
     slug: "jade-lilly",
+    discipline: "Strategy, creative direction & website",
     client: "Jade Lilly",
     title: "A digital world for an experiential artist",
     description:
@@ -265,14 +284,16 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "fire-and-ash-cigar-carts",
+    discipline: "Strategy, marketing, website & systems",
     client: "Fire & Ash Cigar Carts",
-    title: "A custom cart, configured before the first conversation",
+    title: "The strategy, marketing, website, and systems behind a custom cart",
     description:
-      "An eight-page website that helps golf clubs and operators explore custom cigar humidor carts. A golf-inspired configurator collects their choices and sends the inquiry to HubSpot, giving the sales team context for the next conversation.",
+      "Strategy, social media marketing, weekly video editing, email, SEO, and AI search, all connected to a custom website. A golf-inspired configurator sends each buyer’s choices to HubSpot, giving the sales team context for the next conversation.",
     tags: [
-      "Website design & development",
-      "Product configurator",
-      "CRM integration",
+      "Strategy & social media",
+      "Video & email",
+      "SEO & AI search",
+      "Website & CRM systems",
     ],
     url: "https://fireandashcigarcarts.com",
     image: "/assets/images/fire-ash-cigar-carts.jpg",
@@ -291,6 +312,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "rsk-automotive",
+    discipline: "Strategy, website & business systems",
     client: "RSK Automotive",
     title: "A rental request, one owner decision, and a connected agreement",
     description:

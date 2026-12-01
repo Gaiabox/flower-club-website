@@ -11,14 +11,14 @@ import { SITE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
-    default: "Brand & Digital Design, Websites & AI Systems | The Flower Club",
+    default: "Strategy, Brand, Websites, Marketing & AI | The Flower Club",
     template: "%s | The Flower Club",
   },
   description: SITE.description,
   metadataBase: new URL(SITE.url),
   alternates: { canonical: SITE.url },
   openGraph: {
-    title: "Brand & Digital Design, Websites & AI Systems | The Flower Club",
+    title: "Strategy, Brand, Websites, Marketing & AI | The Flower Club",
     description: SITE.description,
     url: SITE.url,
     siteName: SITE.name,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brand & Digital Design, Websites & AI Systems | The Flower Club",
+    title: "Strategy, Brand, Websites, Marketing & AI | The Flower Club",
     description: SITE.description,
     images: [`${SITE.url}/og-card.jpg`],
   },

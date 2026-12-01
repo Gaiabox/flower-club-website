@@ -24,8 +24,9 @@ export default function WorkClient() {
             The idea, brought to life.
           </h1>
           <p className="text-cream/85 text-xl max-w-2xl leading-relaxed">
-            Explore websites, brand identities, content, and experiences. Each
-            project shows a different part of what we can build with you.
+            Explore websites, marketing, brand identities, content, and
+            experiences. AI runs through our current work, guided by taste,
+            strategy, and hands-on skill.
           </p>
         </header>
         <nav

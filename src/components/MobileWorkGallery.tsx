@@ -23,7 +23,7 @@ type Entry = {
 const siteEntries: Entry[] = websites.map((s) => ({
   id: s.slug,
   title: s.client,
-  category: "Website design & development",
+  category: s.discipline ?? "Website design & development",
   description: s.description,
   image: s.image,
   tone: "site",
@@ -597,8 +597,9 @@ export default function MobileWorkGallery({
               brought to <em>life.</em>
             </h1>
             <p>
-              Explore websites, brand identities, content, and experiences. Each
-              project shows a different part of what we can build with you.
+              Explore websites, marketing, brand identities, content, and
+            experiences. AI runs through our current work, guided by taste,
+            strategy, and hands-on skill.
             </p>
           </header>
           <nav className="mobile-category-nav" aria-label="Work categories">

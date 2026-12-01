@@ -8,7 +8,7 @@ import { buildMeta, FOUNDER } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
   title: "About James Highsmith, Founder",
   description:
-    "James Highsmith brings big-brand marketing experience and hands-on AI systems to growing businesses. Meet the founder of The Flower Club in Charlotte, NC.",
+    "James Highsmith brings big-brand experience, creative taste, and AI to strategy, marketing, video, websites, and systems. Meet the founder of The Flower Club in Charlotte, NC.",
   path: "/about",
 });
 
@@ -18,18 +18,21 @@ const results = [
 ];
 
 const caseStudies = [
-  ["Fire & Ash Cigar Carts", "From a one-page website to a connected sales system.", "/work/fire-and-ash-cigar-carts"],
+  ["Fire & Ash Cigar Carts", "Strategy, social, weekly video, email, search, a website, and the systems behind it.", "/work/fire-and-ash-cigar-carts"],
   ["RSK Automotive", "From rental request to agreement with one owner decision.", "/work/rsk-automotive"],
   ["Jade Lilly", "A digital world that matches the scale of the art.", "/work/jade-lilly"],
 ];
 
 const capabilities = [
-  ["AI strategy and implementation", "I find where AI can make a real difference, choose the right approach, and put it to work inside the business. I work every day across ChatGPT, Codex, Claude, Gemini, and other leading and emerging tools."],
-  ["AI skills and client training", "I build, curate, and use AI skills that make good work repeatable. Then I teach clients how to use them, so the know-how stays with their team."],
-  ["Connected systems and automation", "I connect the tools a business depends on, from inquiries, CRM, and follow-up to approvals, agreements, scheduling, and reporting. APIs, MCP, and custom automations keep information moving."],
-  ["Websites, apps, and custom tools", "I design, code, and build ideas from concept to launch: websites, apps, configurators, calculators, and internal tools. Each one is shaped around the people who will use it."],
-  ["Brand, creative, and content", "I bring brand direction, copy, design, images, motion, and video together. AI opens up more ideas and more ways to produce them."],
-  ["Marketing and growth", "I connect strategy, SEO, AI search optimization, campaigns, email, text messaging, social, paid media, live experiences, and analytics. What we learn from one campaign can make the next one stronger."],
+  ["Strategy and research", "I use AI to study customers, markets, competitors, and ideas. Then I turn what I learn into positioning, plans, and outreach."],
+  ["Social media and video", "I plan the story, write the scripts, edit video, and create social content. I connect AI to professional editing software, then shape the pace, sound, captions, color, and feel."],
+  ["Brand and graphic design", "I create identities, campaign graphics, flyers, posters, images, and motion. AI helps me explore more ideas. My eye for detail decides what makes the cut."],
+  ["Email and campaigns", "I plan campaigns, write the copy, and build custom Mailchimp and Brevo templates. Each one is made for its platform and the people receiving it."],
+  ["SEO and AI search", "I bring strategy, content, page structure, and technical details together to help search engines and AI tools understand a business."],
+  ["Websites, apps, and tools", "I design, code, and build websites, apps, configurators, calculators, and internal tools, from the first idea through testing and launch."],
+  ["Business systems", "I connect inquiries, customer records, follow-up, approvals, agreements, scheduling, and reporting. APIs, MCP, and custom code keep the work moving."],
+  ["AI skills and workflows", "I build, curate, and use AI skills that bring my standards to every part of the work. They make a strong process easier to repeat and improve."],
+  ["Training and troubleshooting", "I show clients what each tool does, how it fits into their work, and what to do when something goes wrong."],
 ];
 
 export default function AboutPage() {
@@ -50,8 +53,9 @@ export default function AboutPage() {
                 venues to national brands to a technology startup.
               </p>
               <p>
-                I bring both sides to your business: how to get people to choose
-                you, and how to handle the work once they do.
+                Today, AI runs through all of my work, from the first research to
+                the final line of code. My taste, experience, and skills decide
+                what’s worth making.
               </p>
             </div>
             <div className="flex flex-wrap gap-x-8 gap-y-4 mt-9 font-semibold">
@@ -116,9 +120,10 @@ export default function AboutPage() {
                 buyers to learn what their businesses needed.
               </p>
               <p>
-                I bring the same approach to AI. Start with the work someone
-                already does. Explain the tool in plain language. Then use it on
-                something real.
+                I do the same with my clients. I teach them how to use the
+                systems I build, work with the tools I introduce, and
+                troubleshoot. We start with the work they already do, so the
+                training is useful from the start.
               </p>
             </div>
           </div>
@@ -178,17 +183,22 @@ export default function AboutPage() {
                 and startups.
               </p>
               <p>
-                The businesses are different, but many of the problems are
-                familiar. Information gets stuck. Follow-up depends on someone
-                remembering. Work that should be simple takes too many steps.
+                Some need a clearer strategy, or a brand people remember. Some
+                need steady marketing, or a better way to get found. Others
+                need a website or a system that keeps work moving.
+                Often, they need all of it to work together.
               </p>
               <p>
-                I find where things get stuck, build something useful, and keep
-                it simple enough for the people doing the work.
+                I work with clients on individual projects and ongoing monthly
+                work. I can move from the big idea to the smallest detail
+                without losing the story.
               </p>
             </div>
           </div>
-          <div id="case-studies" className="scroll-mt-28 grid md:grid-cols-3 gap-8">
+          <h2 id="case-studies" className="scroll-mt-28 text-display-sm font-bold">
+            The work speaks for itself.
+          </h2>
+          <div className="grid md:grid-cols-3 gap-8">
             {caseStudies.map(([client, line, href]) => (
               <Link key={href} href={href} className="group border-t-2 border-navy pt-5">
                 <h3 className="text-2xl font-bold mb-3 group-hover:text-red transition-colors">{client}</h3>
@@ -210,10 +220,20 @@ export default function AboutPage() {
             <h2 className="text-display-sm font-bold">Some people call this a marketing engineer.</h2>
             <div className="space-y-5 text-lg text-navy/85 leading-relaxed">
               <p>
-                I think about the brand, the customer, and the system together.
+                I can go from customer research to a campaign, from a video edit
+                to an email template, or from a search strategy to the code
+                behind a website. I see how it all connects.
               </p>
               <p>
-                AI can help with all of it. It can’t replace taste,
+                I don’t stop at AI’s first answer. I search for great
+                examples, study what makes them work, and use that to push my
+                own ideas further. Then I change the details, test the work, and
+                keep going until it feels right.
+              </p>
+              <p>
+                I’m in the code, too. I use Codex, ChatGPT, and Claude to build,
+                solve problems, and test, and I make changes in the code
+                myself. AI gives me more range. It can’t replace taste,
                 judgment, or knowing your customer.
               </p>
             </div>

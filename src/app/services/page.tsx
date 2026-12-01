@@ -4,9 +4,9 @@ import { ServicesSchema } from "@/components/JsonLd";
 import { buildMeta } from "@/lib/seo";
 
 export const metadata: Metadata = buildMeta({
-  title: "Services, Brand Identity, Websites & Creative Production",
+  title: "Services: Brand, Websites, Marketing, Search & AI Systems",
   description:
-    "Brand identity, custom websites, content and experiences, and business automation. Explore how The Flower Club can support your next project.",
+    "Strategy, brand identity, websites, marketing, search, content, and business automation. Explore how The Flower Club can support your next project.",
   path: "/services",
 });
 

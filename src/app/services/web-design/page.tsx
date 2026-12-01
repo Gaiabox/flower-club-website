@@ -69,7 +69,7 @@ export default function WebDesignPage() {
               ],
               [
                 "Make the design your own",
-                "Custom layouts, responsive development, and a visual direction built around your business and its actual assets.",
+                "We use AI to explore, build, and test, then work in the code to refine the details. Custom layouts, responsive development, and your real assets make the site feel like yours.",
               ],
               [
                 "Make the next step useful",

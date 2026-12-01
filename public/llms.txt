@@ -1,23 +1,24 @@
 # The Flower Club
 
-> Charlotte, North Carolina studio designing brand identities and custom websites and building connected business systems. Working with clients nationwide.
+> Charlotte, North Carolina studio using AI, creative taste, and hands-on skill across strategy, brand identity, websites, marketing, video, search, and business systems. Clients learn how to use and troubleshoot what is built. Working with clients nationwide.
 
 ## Services
 - [Web design](https://theflowerclub.design/services/web-design): Website strategy, design, development, and inquiry flows.
 - [Brand identity](https://theflowerclub.design/services/brand-identity): Positioning, visual identity, and brand assets.
 - [Business systems](https://theflowerclub.design/services/business-systems): Custom databases, CRM connections, internal tools, and workflow automation.
 - [Charlotte business automation](https://theflowerclub.design/services/charlotte/business-automation): Local service information and project examples.
-- [AI and automation](https://theflowerclub.design/services/digital-employees): AI-assisted workflows, implementation, and scoped support.
+- [Marketing and search](https://theflowerclub.design/services#marketing-search): Strategy, outreach, social media, video editing, email, SEO, and AI search optimization.
+- [AI across your business](https://theflowerclub.design/services/digital-employees): AI in strategy, marketing, creative, code, and business systems, with client training.
 - [All services](https://theflowerclub.design/services): Includes content, motion, and experiences.
 
 ## Work
-- [Fire & Ash Cigar Carts](https://theflowerclub.design/work/fire-and-ash-cigar-carts): Website, product configurator, and HubSpot-connected inquiry flow.
+- [Fire & Ash Cigar Carts](https://theflowerclub.design/work/fire-and-ash-cigar-carts): AI-led strategy, social media, weekly video editing, email, SEO, AI search, website, product configurator, and sales systems.
 - [RSK Automotive](https://theflowerclub.design/work/rsk-automotive): Rental website and owner approval workflow. Owner approval sends the rental details to a DocuSign agreement.
-- [Jade Lilly](https://theflowerclub.design/work/jade-lilly): Artist website design and development.
+- [Jade Lilly](https://theflowerclub.design/work/jade-lilly): Strategy, creative direction, and an artist website built with AI.
 - [Portfolio](https://theflowerclub.design/work): Websites, identity design, content, and studio films.
 
 ## About
-- [James Highsmith, founder](https://theflowerclub.design/about): Background in brand marketing and hands-on AI systems, and how James works with businesses.
+- [James Highsmith, founder](https://theflowerclub.design/about): Brand marketing background, and how James uses AI across strategy, creative, marketing, code, systems, and training.
 
 ## Contact
 - [Discuss a project](https://theflowerclub.design/contact): Share your goals and receive a proposed scope. An inquiry does not require purchasing an audit.

@@ -26,44 +26,48 @@ const examples = [
     link: "Read the story",
   },
   {
-    label: "Connected workflow",
+    label: "AI-built website and system",
     title: "RSK Automotive",
-    body: "A customer requests a car online. The owner reviews the details and price, then approves or declines. Approval sends the details to a DocuSign agreement, where license photos are collected. The owner stays in control, and the details don’t have to be typed again.",
+    body: "James used ChatGPT and Claude Code to take this from the first plan through building and testing. A customer requests a car online. The owner reviews the details and price, then approves or declines. Approval sends the details to a DocuSign agreement, where license photos are collected. The owner stays in control, and the details don’t have to be typed again.",
     href: "/work/rsk-automotive",
     link: "Read the case study",
   },
   {
-    label: "Connected workflow",
-    title: "Fire & Ash affiliates",
-    body: "A new affiliate applies online and signs through DocuSign. Once the record is marked signed, a scheduled automation creates a unique code, emails the code and referral link, and marks the affiliate active. A founder doesn’t need to create the code or send the email.",
+    label: "AI across marketing, web, and sales",
+    title: "Fire & Ash Cigar Carts",
+    body: "AI runs through the strategy, social media marketing, weekly video editing, email, SEO, AI search, website, and code. It all leads to a custom cart builder, with automated follow-up and affiliate signup behind it. James’s taste and skills bring it together.",
     href: "/work/fire-and-ash-cigar-carts#case-study",
     link: "Read the case study",
   },
 ];
 const ownWork = [
   ["Strategy and research", "Exploring markets, customers, and ideas, then turning what we learn into a clear direction"],
-  ["Marketing and creative", "Campaigns, copy, design, images, motion, and video, from first idea to finished work"],
+  ["Marketing and social", "Social strategy, outreach, scripts, email campaigns, and custom Mailchimp and Brevo templates"],
+  ["Video and design", "Weekly video editing, graphics, flyers, posters, images, and motion, shaped by strong references and creative direction"],
+  ["SEO and AI search", "Content, page structure, and technical details that help people find a business and help AI understand it"],
   ["Operations and finance", "Executive support, calendars, bookkeeping, reporting, and everyday administration"],
   ["Meetings and follow-through", "Turning notes into insights, insights into tasks, and tasks into a calendar that guides what’s next"],
-  ["Websites, apps, and tools", "Planning, building, testing, and improving what customers and teams use"],
+  ["Websites, apps, and code", "Building, editing code directly, finding problems, testing, and improving with Codex, ChatGPT, and Claude"],
   ["Connected systems", "Bringing tools, data, and people together so work moves from one step to the next"],
+  ["Training and troubleshooting", "Turning what we build into clear steps people can use and come back to"],
 ];
 export default function DigitalEmployeesClient() {
   return (
     <div className="bg-cream pt-36 pb-24">
       <div className="section-padding max-w-6xl mx-auto">
         <header className="max-w-4xl mb-20">
-          <p className="label mb-4">Business Automation</p>
+          <p className="label mb-4">AI Across Your Business</p>
           <h1 className="text-display-xl text-navy font-bold mb-6">
-            Less repetitive work. Clearer handoffs.
+            AI in the process. Taste in every detail.
           </h1>
           <p className="text-navy/85 text-xl leading-relaxed mb-8">
-            We build connected workflows for intake, lead follow-up, scheduling,
-            reporting, and administration. AI is one tool we can use within a
-            defined process, with human review where it matters.
+            We use AI across strategy, research, outreach, social media, video,
+            design, email, SEO, AI search, websites, and code. We also build
+            connected systems for intake, follow-up, scheduling, reporting, and
+            administration. Then we teach your team how to use it all.
           </p>
-          <Link href="/contact?type=automation" className="btn-primary">
-            Discuss Automation
+          <Link href="/contact" className="btn-primary">
+            Tell Us About Your Project
           </Link>
         </header>
         <section className="grid md:grid-cols-2 gap-10 mb-20 border-t border-navy/20 pt-10">
@@ -104,8 +108,8 @@ export default function DigitalEmployeesClient() {
             See it at work.
           </h2>
           <p className="text-navy/85 text-lg max-w-3xl mb-10">
-            Not every job needs AI while it runs. Sometimes a simple automation
-            is the better answer. Here are examples of both.
+            AI can shape the strategy, the creative, the code, and how the work
+            gets done. Here’s how it all comes together.
           </p>
           <div className="grid lg:grid-cols-3 gap-10">
             {examples.map((item) => (
@@ -138,14 +142,16 @@ export default function DigitalEmployeesClient() {
             ))}
           </dl>
         </section>
-        <section className="grid md:grid-cols-2 gap-12 mb-20">
+        <section id="training" className="scroll-mt-28 grid md:grid-cols-2 gap-12 mb-20">
           <h2 className="text-display-sm text-navy font-bold">
             You should know how it works.
           </h2>
           <p className="text-navy/85 text-lg leading-relaxed">
             We start with how you work today and build around it. Then we teach
-            your team how to use the systems and AI skills behind the work.
-            You don’t need a technical background. You need to know what’s slowing you down.
+            your team how to use the systems we build, work with the tools and
+            AI skills we introduce, and troubleshoot when something isn’t
+            working. You don’t need a technical background. You need to know
+            what you want to make better.
           </p>
         </section>
         <section className="mb-20">
@@ -207,17 +213,24 @@ export default function DigitalEmployeesClient() {
         </section>
         <section className="mb-20">
           <h2 className="text-navy font-bold text-2xl mb-4">
-            Looking for AI-assisted creative production?
+            Want AI in your marketing and creative?
           </h2>
           <p className="text-navy/85 text-lg max-w-3xl">
-            Animation, brand films, and motion design sit within{" "}
+            Explore strategy, social, weekly video, email, and search in{" "}
+            <Link
+              href="/services#marketing-search"
+              className="underline underline-offset-4"
+            >
+              Marketing &amp; Search
+            </Link>
+            . For graphics, animation, brand films, and motion design, see{" "}
             <Link
               href="/services#content-experiences"
               className="underline underline-offset-4"
             >
               Content &amp; Experiences
             </Link>
-            . That is a different service from automating business workflows.
+            .
           </p>
         </section>
         <section className="mb-16">

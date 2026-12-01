@@ -25,15 +25,15 @@ export default function Home() {
         <div className="hero-shade absolute inset-0 bg-navy-dark/75" />
         <div className="relative z-10 section-padding max-w-7xl mx-auto w-full relative z-10">
           <p className="label-light mb-5">
-            The Flower Club · Brand &amp; Digital Design
+            The Flower Club · Strategy, Creative &amp; AI
           </p>
           <h1 className="text-display-xl text-cream font-bold max-w-5xl mb-7">
             Make your brand the one they choose.
           </h1>
           <p className="text-cream/85 text-xl md:text-2xl max-w-2xl leading-relaxed mb-8">
-            We design brands, build websites, and connect the systems behind
-            them. Give customers a reason to choose you and a clear way to take
-            the next step.
+            Strategy, brands, websites, weekly content, search, and the systems
+            behind them. AI runs through how we work. Taste and experience
+            decide what’s worth making.
           </p>
           <div className="flex flex-col sm:flex-row items-start gap-4">
             <Link href="/contact" className="btn-primary">
@@ -44,8 +44,8 @@ export default function Home() {
             </Link>
           </div>
           <p className="text-cream/85 mt-8 max-w-xl text-sm">
-            Strategy, design, development, and creative production. Based in
-            Charlotte. Working nationwide.
+            From the first idea to the final line of code, then teaching your
+            team to run it. Based in Charlotte. Working nationwide.
           </p>
           <p className="text-cream/85 mt-10 text-xs">
             Featured footage: Maker’s Mark × Rev Run brand activation
@@ -113,10 +113,22 @@ export default function Home() {
                 label: "Explore AI & Automation",
               },
               {
+                title: "Marketing that keeps you in front of people.",
+                body: "Bring strategy, social, weekly video, email, SEO, and AI search together. Every piece starts with the same idea, so your marketing feels connected wherever people find you.",
+                href: "/services#marketing-search",
+                label: "Explore Marketing & Search",
+              },
+              {
                 title: "Content people can experience.",
-                body: "Launch the idea through video, graphics, motion, and live activations. Our in-house design and AI-assisted production support the work from creative direction to finished assets.",
+                body: "Launch the idea through video, graphics, motion, and live activations. We guide the work from creative direction to finished assets.",
                 href: "/services#content-experiences",
                 label: "Explore Content & Experiences",
+              },
+              {
+                title: "A team that knows how to use it.",
+                body: "We teach you how to use what we build, work with the tools we introduce, and troubleshoot along the way. The know-how stays with your team.",
+                href: "/services/digital-employees#training",
+                label: "See How We Teach It",
               },
             ].map((item) => (
               <div key={item.title} className="border-t border-navy/20 pt-7">
@@ -147,13 +159,13 @@ export default function Home() {
             <p>
               You should not have to explain your business again every time a
               project moves from strategy to design to development. We connect
-              those stages, so the identity, website, and supporting content
-              work together.
+              those stages, from research and creative to code, marketing, and
+              training.
             </p>
             <p className="mt-5">
               Founder James Highsmith brings brand marketing experience from
-              Beam Suntory, including work on Maker’s Mark, and stays involved
-              in creative direction and review.
+              Beam Suntory, including work on Maker’s Mark, and works
+              across the strategy, creative, and code.
               You work with the team making the work.
             </p>
             <Link
