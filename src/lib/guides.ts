@@ -14,7 +14,9 @@ export type Guide = {
   slug: string;
   question: string;
   metaTitle: string;
+  /** Summary on the Guides page. Also used in search unless searchDescription is set. */
   metaDescription: string;
+  searchDescription?: string;
   answer: string;
   blocks: GuideBlock[];
   proof: string;
@@ -108,6 +110,8 @@ export const GUIDES: Guide[] = [
     caseStudies: ["fire-and-ash-cigar-carts", "rsk-automotive"],
     question: "How long does it take to build a website?",
     metaTitle: "How Long Does It Take to Build a Website?",
+    searchDescription:
+      "Learn the stages of a website project, from discovery to launch, what slows the work down, and how clear decisions and ready content keep yours moving.",
     metaDescription: "The stages of a website project, what really slows them down, and how to keep yours moving.",
     answer:
       "How long a website takes depends on its scope and how quickly decisions and content come in. In most projects the biggest delays are waiting on content and approvals, not building. A clear scope and a single decision-maker are the best ways to keep a project on schedule.",
@@ -150,6 +154,8 @@ export const GUIDES: Guide[] = [
     caseStudies: ["fire-and-ash-events", "rsk-automotive"],
     question: "Custom website vs template: which is right for you?",
     metaTitle: "Custom Website vs Template: How to Choose",
+    searchDescription:
+      "Compare custom and template websites by design, control, features, and speed to start. See when each one makes sense for your business, brand, and goals.",
     metaDescription: "A plain comparison of custom and template websites, and the situations where each makes sense.",
     answer:
       "A template site starts from a pre-made design that you adapt. A custom site is designed and built around your brand and what you need it to do. Templates are faster to start and fine for simple needs. Custom is worth it when the site has to behave in a specific way, or when standing out is part of the point.",
@@ -192,6 +198,8 @@ export const GUIDES: Guide[] = [
     slug: "brand-identity-vs-logo",
     question: "Brand identity vs logo: what is the difference?",
     metaTitle: "Brand Identity vs Logo: What's the Difference?",
+    searchDescription:
+      "A logo is one part of a brand identity. See how color, typography, imagery, voice, and guidelines work together, and find out which one your business needs.",
     metaDescription: "A logo is one piece of a brand identity. Here is what the rest includes and why it matters.",
     answer:
       "A logo is a single mark that identifies your business. A brand identity is the whole visual and verbal system around it: color, typography, imagery, tone of voice, and the rules for using them together. The logo is the signature, and the identity is how everything else looks and sounds.",
@@ -273,6 +281,8 @@ export const GUIDES: Guide[] = [
     caseStudies: ["fire-and-ash-cigar-carts"],
     question: "How to connect a website form to HubSpot",
     metaTitle: "How to Connect a Website Form to HubSpot",
+    searchDescription:
+      "Compare three ways to connect a website form to HubSpot: embed a form, use the Forms API, or use tracking code. See what to check so no inquiries get lost.",
     metaDescription: "Three ways to send website form submissions into HubSpot, and what to check so nothing gets lost.",
     answer:
       "You can connect a website form to HubSpot in three main ways: embed a HubSpot form on the page, send submissions from your own form into HubSpot through its Forms API, or use HubSpot's tracking code to collect some existing forms. Embedding is the simplest, a custom connection gives you the most control, and tracking-code collection is the least predictable.",
@@ -304,7 +314,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "what-is-a-brand-activation",
     question: "What is a brand activation?",
-    metaTitle: "What Is a Brand Activation? Examples and How It Works",
+    metaTitle: "What Is a Brand Activation? Examples and Planning",
     metaDescription:
       "What a brand activation is, how brands use them, what goes into planning one, and what shapes the cost.",
     answer:

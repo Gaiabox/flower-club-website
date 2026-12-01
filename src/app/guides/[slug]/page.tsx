@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const g = getGuide(params.slug);
   if (!g) return {};
-  return buildMeta({ title: g.metaTitle, description: g.metaDescription, path: `/guides/${g.slug}` });
+  return buildMeta({ title: g.metaTitle, description: g.searchDescription ?? g.metaDescription, path: `/guides/${g.slug}` });
 }
 
 function Item({ item }: { item: ListItem }) {
@@ -29,7 +29,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
   const g = getGuide(params.slug);
   if (!g) notFound();
   const url = `${SITE.url}/guides/${g.slug}`;
-  const related = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
+  // The next three guides in order, so every guide gets linked.
+  const index = GUIDES.indexOf(g);
+  const related = [1, 2, 3].map((step) => GUIDES[(index + step) % GUIDES.length]);
 
   return (
     <div className="bg-cream text-navy pt-36 pb-24">

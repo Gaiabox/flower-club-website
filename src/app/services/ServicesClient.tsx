@@ -64,7 +64,7 @@ export default function ServicesClient() {
                   <>
                     <div className="relative aspect-[4/3] bg-white/60 max-w-sm">
                       <Image
-                        src="/assets/images/bean-locks.png"
+                        src="/assets/images/bean-locks.jpg"
                         alt="Bean Locks logo designed by The Flower Club"
                         fill
                         sizes="400px"
