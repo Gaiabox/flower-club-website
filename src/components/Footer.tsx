@@ -24,6 +24,7 @@ const services = [
   { href: "/services/brand-identity", label: "Brand Identity" },
   { href: "/services/web-design", label: "Websites" },
   { href: "/services#marketing-search", label: "Marketing & Search" },
+  { href: "/services/ai-video-creative", label: "AI Video & Creative" },
   { href: "/services#content-experiences", label: "Content & Experiences" },
   { href: "/services/digital-employees", label: "Business Automation" },
 ];

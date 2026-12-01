@@ -168,6 +168,12 @@ export default function WorkClient() {
                       aspect="4/3"
                     />
                   </div>
+                  <Link
+                    href="/services/ai-video-creative"
+                    className="inline-block text-cream underline underline-offset-4 mt-8"
+                  >
+                    AI video &amp; creative direction →
+                  </Link>
                 </div>
               </>
             )}

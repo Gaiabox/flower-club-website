@@ -200,6 +200,23 @@ export const services = [
     inquiry: "marketing",
   },
   {
+    id: "ai-video-creative",
+    title: "AI Video & Creative Direction",
+    headline: "From one idea to a whole world.",
+    description:
+      "We create AI commercials, characters, campaign visuals, and voiceovers, and use AI to enhance your real footage. Creative direction keeps it all connected.",
+    deliverables: [
+      "AI commercials, social ads, and videos",
+      "AI editing, lighting, color, and animation for real footage",
+      "Characters, brand worlds, and campaign visuals",
+      "Storyboards, scripts, voiceovers, music direction, and sound",
+      "Creative AI planning and consulting",
+    ],
+    example: "Explore AI video and creative",
+    proofHref: "/services/ai-video-creative",
+    inquiry: "content",
+  },
+  {
     id: "content-experiences",
     title: "Content & Experiences",
     headline: "Bring your brand into the places people see and experience it.",

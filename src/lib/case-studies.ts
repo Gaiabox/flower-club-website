@@ -56,7 +56,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     flowNote: "Highlighted steps run automatically.",
     ai: [
       ["Strategy", "I used Claude and ChatGPT to turn client goals, buyer needs, and strong references into a plan. Then I shaped the message, offer, and path for each buyer."],
-      ["Video and creative", "I connected AI to DaVinci Resolve through MCP for video edits. My reel-editing skill sets the pacing, transitions, captions, and color. I used Higgsfield for supporting images and textures."],
+      ["Video and creative", "I start with Fire & Ash’s real footage, then use AI to edit it, improve the lighting and color, and add animation. Text and music help finish each video. I connected AI to DaVinci Resolve through MCP for video edits. My reel-editing skill sets the pacing, transitions, captions, and color. I study reference videos frame by frame, then compare fonts, colors, and looks side by side before choosing. I used Higgsfield for supporting images and textures."],
       ["Code", "I built with AI and worked directly in the code, refining the details and connecting Next.js, Netlify, HubSpot, and Resend."],
       ["Campaigns and search", "I used AI to develop scripts and campaigns, and to improve how the site appears in search engines and AI search. I refined the work until it fit the brand."],
       ["Testing", "I tested each buyer path, checked the phone experience, and kept refining after launch. A failed affiliate email can be sent again."],
@@ -87,7 +87,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ["A site Jade can update", "Simple forms let Jade update projects, photos, shows, and page copy without touching code."],
     ],
     ai: [
-      ["Strategy", "I led the client calls and reviewed the old site. I used AI to develop the plan and turn Jade’s goals, files, and feedback into a clear direction."],
+      ["Strategy", "I led the client calls and reviewed the old site. I used AI to develop the plan and turn Jade’s goals, files, and feedback into a clear direction. I storyboarded the homepage scene by scene, planning what people would see, what would move, and what each moment needed."],
       ["Images and motion", "I used ChatGPT and Higgsfield to create supporting images and motion. The art and portfolio are Jade’s. I built the world around them."],
       ["Code", "I built with ChatGPT and Claude, then worked directly in the code to refine the details. GitHub tracks each change, and Netlify publishes it."],
       ["A skill I can reuse", "To solve a typography problem, I created an AI skill with Claude. It turns measurements from a reference site into clear rules for text size and placement. I’ve since used it on another website."],

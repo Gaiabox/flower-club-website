@@ -28,6 +28,7 @@ export default function Navigation() {
     "/contact",
     "/about",
     "/services/brand-identity",
+    "/services/ai-video-creative",
     "/services/business-systems",
     "/services/charlotte/business-automation",
   ];
