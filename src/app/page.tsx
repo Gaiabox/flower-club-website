@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import CaseStudyLinks from "@/components/CaseStudyLinks";
+import { websites } from "@/lib/portfolio";
 import HeroVideo from "@/components/HeroVideo";
 import FlowerWatermark from "@/components/FlowerWatermark";
 import HomeStatement from "@/components/HomeStatement";
@@ -73,54 +73,17 @@ export default function Home() {
             Explore all work →
           </Link>
         </div>
-      </section>
-      <section id="after-selected-work" className="bg-navy-dark py-20 md:py-28">
-        <div className="section-padding max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-center">
-          <div className="relative aspect-[12/11] overflow-hidden order-last lg:order-first">
-            <Image
-              src="/assets/images/james-highsmith.jpg"
-              alt="James Highsmith, founder of The Flower Club"
-              fill
-              sizes="(max-width: 1023px) 100vw, 500px"
-              className="object-cover"
-            />
-          </div>
-          <div>
-            <p className="label-light mb-4">Why The Flower Club</p>
-            <h2 className="text-display-md text-cream font-bold mb-8">
-              You don’t need a bigger team to run like one.
-            </h2>
-            <div className="space-y-5 text-cream/85 text-lg leading-relaxed">
-              <p>
-                You didn’t start your business to chase paperwork, copy
-                information between apps, or wonder who still needs a call back.
-                But that work has to get done, and hiring for all of it takes
-                money.
-              </p>
-              <p>
-                Our founder, James Highsmith, faced the same problem at Gaia, a
-                technology startup. James rebuilt its marketing, design, web,
-                and reporting work around AI. Developing a campaign went from
-                six hours to less than one.
-              </p>
-              <p>
-                Now we bring that experience to other businesses. We use AI where
-                it helps, and people still make the decisions that matter.
-              </p>
-            </div>
-            <Link
-              href="/about"
-              className="inline-block text-cream underline underline-offset-4 mt-8"
-            >
-              Meet James →
-            </Link>
-            <CaseStudyLinks
-              slugs={["rsk-automotive"]}
-              dark
-              label="See a connected system"
-              className="mt-8"
-            />
-          </div>
+        {/* Outside both galleries so the links show on phones and desktop */}
+        <div
+          id="after-selected-work"
+          className="relative z-10 section-padding max-w-7xl mx-auto pt-6 pb-12 md:pt-10 md:pb-0"
+        >
+          <CaseStudyLinks
+            slugs={websites.map((site) => site.slug)}
+            dark
+            label="Case studies"
+            className="border-t border-cream/20 pt-6"
+          />
         </div>
       </section>
       <section className="bg-cream py-20 md:py-28">
