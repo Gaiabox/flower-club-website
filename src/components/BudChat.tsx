@@ -16,6 +16,7 @@ const BUDGETS = inquiryBudgets;
 const SERVICE_MAP: Record<string, string> = {
   "Brand Identity": "Brand Identity",
   Website: "Website",
+  "Marketing & Search": "Marketing & Search",
   "Content & Experiences": "Content & Experiences",
   "Business Automation": "Business Automation",
   "Automation Audit": "Automation Audit",
@@ -25,6 +26,8 @@ const SERVICE_REPLIES: Record<string, string> = {
   "Brand Identity":
     "Thanks. What budget range do you have in mind for the identity work?",
   Website: "Thanks. What budget range do you have in mind for the website?",
+  "Marketing & Search":
+    "Got it. What budget range do you have in mind for the marketing work?",
   "Content & Experiences":
     "Got it. What budget range do you have in mind for the creative work?",
   "Business Automation":

@@ -3,9 +3,9 @@ import DigitalEmployeesClient from "./DigitalEmployeesClient";
 import { buildMeta } from "@/lib/seo";
 
 export const metadata: Metadata = buildMeta({
-  title: "Business Automation & AI Workflows",
+  title: "AI Marketing, Creative, Code & Business Automation",
   description:
-    "Custom workflows for intake, follow-up, scheduling, reporting, and recurring administration. Scoped around your tools, team, and review needs.",
+    "AI across strategy, social media, video, SEO, AI search, websites, code, and business automation, with training for your team.",
   path: "/services/digital-employees",
 });
 

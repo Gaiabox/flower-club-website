@@ -14,7 +14,8 @@ export interface CaseStudy {
     steps: { title: string; detail: string; key?: boolean }[];
   }[];
   flowNote?: string;
-  process: string;
+  /** How AI and hands-on work came together, start to finish. */
+  ai: Pair[];
   decisions: Pair[];
   results: string[];
 }
@@ -22,15 +23,16 @@ export interface CaseStudy {
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   "fire-and-ash-cigar-carts": {
     summary:
-      "Fire & Ash builds custom golf carts with a built-in cigar humidor. I turned its one-page website into a connected sales system for buyers, affiliates, and the team behind it.",
+      "Fire & Ash builds custom golf carts with a built-in cigar humidor. I used AI across the whole job: strategy, social media, weekly video, email, SEO, AI search, the website, and the sales systems behind it.",
     challenge:
-      "A custom cart costs about as much as a car, but the old site was one page with six images. Buyers needed to understand their options and the numbers. The sales team needed more than a name and phone number. Fire & Ash also wanted affiliates to join without a call or manual setup.",
+      "A custom cart costs about as much as a car, but the old site was one page with six images. Fire & Ash needed a way to get found, earn attention, and explain the cart. Buyers needed to understand their options and the numbers. The sales team needed more than a name and phone number. Fire & Ash also wanted affiliates to join without a call or manual setup.",
     built: [
       ["A full product website", "The cart, build process, gallery, founders, and common questions, with an experience designed for phones."],
       ["The Scorecard", "A seven-hole, golf-inspired cart builder. Buyers choose their options, see a running total, and share their location, timeline, and priorities."],
       ["An ROI calculator", "Buyers test their own numbers. Operators get a quick, event-based version, while golf clubs get more detail."],
       ["SEO and AI search optimization", "Search-focused titles and descriptions, a sitemap, and structured data for the cart and FAQs help search engines and AI search tools understand the site."],
-      ["Marketing to support it", "A 14-page social playbook, email campaigns, social graphics, and branded videos."],
+      ["Social media marketing", "A 14-page playbook sets each platform’s role, audience, themes, schedule, and scripts. Graphics and weekly videos bring it to life."],
+      ["Email marketing", "Campaigns and custom templates for both Brevo and Mailchimp, with a separate version built for each platform."],
     ],
     flows: [
       {
@@ -52,8 +54,14 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     flowNote: "Highlighted steps run automatically.",
-    process:
-      "I coded and built the website, Scorecard, calculator, and automations using Claude and ChatGPT. AI skills I build and curate guided the design, copy, video, and testing. I used Next.js and Netlify for the site, then connected HubSpot and Resend. For video, I connected AI to DaVinci Resolve through MCP.",
+    ai: [
+      ["Strategy", "I used Claude and ChatGPT to turn client goals, buyer needs, and strong references into a plan. Then I shaped the message, offer, and path for each buyer."],
+      ["Video and creative", "I connected AI to DaVinci Resolve through MCP for video edits. My reel-editing skill sets the pacing, transitions, captions, and color. I used Higgsfield for supporting images and textures."],
+      ["Code", "I built with AI and worked directly in the code, refining the details and connecting Next.js, Netlify, HubSpot, and Resend."],
+      ["Campaigns and search", "I used AI to develop scripts and campaigns, and to improve how the site appears in search engines and AI search. I refined the work until it fit the brand."],
+      ["Testing", "I tested each buyer path, checked the phone experience, and kept refining after launch. A failed affiliate email can be sent again."],
+      ["Training", "I teach the team how to use the lead, follow-up, and affiliate systems, work with the tools behind them, and troubleshoot."],
+    ],
     decisions: [
       ["Make golf part of the experience.", "The Scorecard, course map, and “Caddie Book” FAQ guide buyers in a way that already makes sense to them."],
       ["Keep the math simple.", "I rejected a calculator that felt like a spreadsheet and gave each type of buyer the right amount of detail."],
@@ -62,7 +70,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     results: [
       "The sales team can see what a buyer wants before the first call.",
       "For standard affiliates, founders don’t have to create codes or send welcome emails.",
-      "Fire & Ash has a foundation for new products, campaigns, and sales paths.",
+      "Strategy, weekly marketing, search, and sales now work together, with room for new products and campaigns.",
     ],
   },
 
@@ -78,8 +86,14 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ["A home for exhibitions", "Visitors can learn about a show and RSVP, with notices across the site pointing them there."],
       ["A site Jade can update", "Simple forms let Jade update projects, photos, shows, and page copy without touching code."],
     ],
-    process:
-      "I coded and built the site using ChatGPT and Claude, managed the code in GitHub, and set up automatic publishing through Netlify. I used Higgsfield for supporting images and motion. AI skills I create and curate guided the design, typography, and testing. The art and portfolio are Jade’s. I built the world around them.",
+    ai: [
+      ["Strategy", "I led the client calls and reviewed the old site. I used AI to develop the plan and turn Jade’s goals, files, and feedback into a clear direction."],
+      ["Images and motion", "I used ChatGPT and Higgsfield to create supporting images and motion. The art and portfolio are Jade’s. I built the world around them."],
+      ["Code", "I built with ChatGPT and Claude, then worked directly in the code to refine the details. GitHub tracks each change, and Netlify publishes it."],
+      ["A skill I can reuse", "To solve a typography problem, I created an AI skill with Claude. It turns measurements from a reference site into clear rules for text size and placement. I’ve since used it on another website."],
+      ["Testing", "I used AI to check the site in a browser, then reviewed the phone and computer layouts myself. I reworked motion that felt shaky and text that was hard to read."],
+      ["Training", "I teach Jade how to update and manage the site, work with the tools behind it, and troubleshoot."],
+    ],
     decisions: [
       ["Start over when it isn’t right.", "The first designs didn’t feel like Jade, so I started over and rebuilt the site piece by piece."],
       ["Protect the artist’s craft.", "I didn’t allow generated hands or incomplete flowers. Portfolio and gallery photos stay whole."],
@@ -101,7 +115,6 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ["A website built around the request", "Customers can browse cars, choose dates, and select pickup or delivery. Their choices carry through to the request form."],
       ["A phone experience that feels like an app", "A bottom tab bar, swipeable cars and photos, and shorter screens keep the next step close."],
       ["A site the owner can run", "Simple forms make it easy to update cars, business details, and where requests go, without code."],
-      ["A clear handoff", "A plain-language guide shows the owner how to update the site."],
     ],
     flows: [
       {
@@ -115,8 +128,14 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     flowNote: "The highlighted step always needs a person.",
-    process:
-      "I shaped the plan with ChatGPT, then coded and built the website and approval system using Claude Code. AI skills I build and curate guided the process, design, and typography. I connected Netlify, Pages CMS, Resend, and DocuSign, then used live and automated tests to improve the approval process.",
+    ai: [
+      ["Strategy", "I shaped the plan with ChatGPT, then used Claude Code to build on it. I focused the first version on the steps the owner needed most."],
+      ["Design", "I used AI to turn references and feedback into working pages. When an early design felt generic, I pushed for a full redesign. The site uses real and licensed photos."],
+      ["Code", "I built the website and approval system with Claude Code and worked directly in the code to refine the details. I connected Netlify, Pages CMS, Resend, and DocuSign."],
+      ["Security", "I used AI for a full code review. The owner must enter a passcode to approve a request, so opening the email link can’t approve it by accident."],
+      ["Testing", "I used live tests, browser checks, and system logs to find problems. They uncovered a storage error and a setting that blocked the approval buttons, and I fixed both."],
+      ["Training", "A plain-language guide explains the site. I teach the owner how to use the system and its tools, make updates, and troubleshoot."],
+    ],
     decisions: [
       ["Start with what the customer needs.", "The homepage starts with dates and pickup or delivery. More details appear as customers need them."],
       ["Protect private information.", "License photos are handled in DocuSign, so they never pass through the website."],

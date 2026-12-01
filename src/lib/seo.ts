@@ -8,9 +8,9 @@ import { services } from "@/lib/portfolio";
 export const SITE = {
   name: "The Flower Club",
   url: "https://theflowerclub.design",
-  tagline: "Brand & Digital Design, Websites & AI Systems | Charlotte NC",
+  tagline: "Strategy, Brand, Websites, Marketing & AI | Charlotte NC",
   description:
-    "The Flower Club is an independent creative studio building brand identities, custom websites, content, and AI automation systems. Based in Charlotte, NC, working nationwide.",
+    "The Flower Club uses AI, taste, and hands-on skill across strategy, brands, websites, marketing, video, search, and business systems. Based in Charlotte, NC, working nationwide.",
   location: {
     city: "Charlotte",
     state: "NC",

@@ -36,7 +36,7 @@ export function generateMetadata({
   const project = websites.find((site) => site.slug === params.slug);
   if (!project) notFound();
   return buildMeta({
-    title: `${project.client}, Website Project`,
+    title: `${project.client} Case Study`,
     description: project.description,
     path: `/work/${project.slug}`,
   });
@@ -50,13 +50,15 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     <div className="bg-navy-dark text-cream pt-36 pb-24">
       <div className="section-padding max-w-6xl mx-auto">
         <Link
-          href="/work#websites"
+          href="/work"
           className="text-cream/85 underline underline-offset-4"
         >
-          ← All website work
+          ← All work
         </Link>
         <header className="mt-12 mb-12">
-          <p className="label-light mb-5">Website Design &amp; Development</p>
+          <p className="label-light mb-5">
+            {project.discipline ?? "Website design & development"}
+          </p>
           <h1 className="text-display-xl font-bold mb-6">{project.client}</h1>
           <p className="text-cream/80 text-2xl leading-relaxed max-w-3xl">
             {project.title}
@@ -64,6 +66,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <p className="text-cream font-semibold text-lg mt-6">
             Designed, coded, and built by James Highsmith, founder of The Flower
             Club.
+          </p>
+          <p className="text-cream/85 text-lg mt-2 max-w-3xl">
+            Made with AI from start to finish, led by James’s strategy, taste,
+            and hands-on work in the code.
           </p>
         </header>
         <div className="relative aspect-[16/10] overflow-hidden border border-cream/20">

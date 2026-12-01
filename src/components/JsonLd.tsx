@@ -81,10 +81,16 @@ export function OrgSchema() {
           "Content Creation",
           "Graphic Design",
           "Social Media Marketing",
+          "Marketing Strategy",
+          "Email Marketing",
+          "Search Engine Optimization",
+          "AI Search Optimization",
+          "Business Automation",
+          "AI Training",
           "Cultural Marketing",
           "Fortune 500 Brand Strategy",
         ],
-        slogan: "Brand identities and websites that move you forward.",
+        slogan: "Make your brand the one they choose.",
         sameAs: [SITE.social.instagram, SITE.social.linkedin],
       }}
     />
@@ -110,7 +116,7 @@ export function WebsiteSchema() {
   );
 }
 
-/** Services page: the same four service categories shown in the page copy. */
+/** Services page: the same service categories shown in the page copy. */
 export function ServicesSchema() {
   return (
     <>

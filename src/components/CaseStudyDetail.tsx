@@ -16,7 +16,7 @@ function PairGrid({ items, columns = 2 }: { items: Pair[]; columns?: 2 | 3 }) {
 const section = "py-16 border-b border-cream/20";
 const heading = "text-display-sm font-bold";
 
-/** One short story: challenge, build, how it works, how it was made, result. */
+/** One short story: challenge, build, how it works, AI, taste, result. */
 export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
   return (
     <div id="case-study" className="scroll-mt-28">
@@ -59,11 +59,12 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
       )}
 
       <section className={section}>
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
-          <h2 className={heading}>How I coded and built it.</h2>
-          <p className="text-cream/85 text-lg leading-relaxed">{study.process}</p>
-        </div>
-        <h3 className="label-light mb-6">Decisions that shaped it</h3>
+        <h2 className={`${heading} mb-10`}>AI from start to finish.</h2>
+        <PairGrid items={study.ai} columns={3} />
+      </section>
+
+      <section className={section}>
+        <h2 className={`${heading} mb-10`}>The taste behind it.</h2>
         <PairGrid items={study.decisions} columns={3} />
       </section>
 

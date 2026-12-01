@@ -1,3 +1,4 @@
+import MarketingDiagram from "@/components/MarketingDiagram";
 import SystemsDiagram from "@/components/SystemsDiagram";
 import Image from "next/image";
 import SketchDecor from "@/components/SketchDecor";
@@ -18,14 +19,14 @@ export default function ServicesClient() {
             Design that earns attention. Systems that keep it moving.
           </h1>
           <p className="text-navy/85 text-xl max-w-3xl leading-relaxed">
-            Brand identities and custom websites are at the center of our work.
-            Content, experiences, and business automation help carry that work
-            forward. Choose the support you need for a single project or an
+            Strategy, brand, websites, marketing, search, content, and business
+            systems, all working together. AI runs through our process, from
+            research to training. Choose the support you need for a single project or an
             ongoing partnership.
           </p>
           <p className="text-navy/85 text-lg max-w-3xl leading-relaxed mt-6">
-            Led by a founder who has worked on major brands and puts AI to work
-            every day.{" "}
+            Led by a founder who has worked on major brands and goes deep into
+            the details, from the creative to the code.{" "}
             <Link href="/about" className="underline underline-offset-4">
               Meet James →
             </Link>
@@ -102,6 +103,7 @@ export default function ServicesClient() {
                     aspect="4/3"
                   />
                 )}
+                {service.id === "marketing-search" && <MarketingDiagram />}
                 {service.id === "business-automation" && (
                   <SystemsDiagram />
                 )}
