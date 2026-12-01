@@ -8,7 +8,7 @@ import { buildMeta, FOUNDER } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
   title: "About James Highsmith, Founder",
   description:
-    "James Highsmith brings big-brand experience, creative taste, and AI to strategy, marketing, video, websites, and systems. Meet the founder of The Flower Club in Charlotte, NC.",
+    "Meet James Highsmith of The Flower Club in Charlotte. Big-brand experience, taste, and AI across strategy, marketing, video, websites, and systems.",
   path: "/about",
 });
 

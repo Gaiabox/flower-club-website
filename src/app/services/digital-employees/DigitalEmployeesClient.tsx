@@ -173,6 +173,12 @@ export default function DigitalEmployeesClient() {
               </div>
             ))}
           </div>
+          <Link
+            href="/services/charlotte/business-automation"
+            className="inline-block text-navy font-semibold underline underline-offset-4 mt-10"
+          >
+            AI automation in Charlotte →
+          </Link>
         </section>
         <section className="grid md:grid-cols-2 gap-12 mb-20">
           <h2 className="text-display-sm text-navy font-bold">

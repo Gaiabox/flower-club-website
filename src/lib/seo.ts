@@ -11,6 +11,9 @@ export const SITE = {
   tagline: "Strategy, Brand, Websites, Marketing & AI | Charlotte NC",
   description:
     "The Flower Club uses AI, taste, and hands-on skill across strategy, brands, websites, marketing, video, search, and business systems. Based in Charlotte, NC, working nationwide.",
+  /** Shorter version for search results and link previews. */
+  searchDescription:
+    "AI, taste, and hands-on skill across strategy, brands, websites, marketing, video, search, and business systems. Based in Charlotte, NC, working nationwide.",
   location: {
     city: "Charlotte",
     state: "NC",

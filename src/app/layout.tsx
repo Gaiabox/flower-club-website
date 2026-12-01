@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     default: "Strategy, Brand, Websites, Marketing & AI | The Flower Club",
     template: "%s | The Flower Club",
   },
-  description: SITE.description,
+  description: SITE.searchDescription,
   metadataBase: new URL(SITE.url),
   alternates: { canonical: SITE.url },
   openGraph: {
     title: "Strategy, Brand, Websites, Marketing & AI | The Flower Club",
-    description: SITE.description,
+    description: SITE.searchDescription,
     url: SITE.url,
     siteName: SITE.name,
     images: [{ url: `${SITE.url}/og-card.jpg`, width: 1200, height: 630 }],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Strategy, Brand, Websites, Marketing & AI | The Flower Club",
-    description: SITE.description,
+    description: SITE.searchDescription,
     images: [`${SITE.url}/og-card.jpg`],
   },
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION, other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined },

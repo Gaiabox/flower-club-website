@@ -37,7 +37,7 @@ export function generateMetadata({
   if (!project) notFound();
   return buildMeta({
     title: `${project.client} Case Study`,
-    description: project.description,
+    description: project.searchDescription,
     path: `/work/${project.slug}`,
   });
 }
@@ -126,6 +126,18 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </section>
+        {["fire-and-ash-cigar-carts", "rsk-automotive"].includes(
+          project.slug,
+        ) && (
+          <p className="pb-12">
+            <Link
+              href="/services/charlotte/business-automation"
+              className="text-cream underline underline-offset-4"
+            >
+              AI automation in Charlotte →
+            </Link>
+          </p>
+        )}
         <CaseStudyLinks
           slugs={websites.filter((site) => site.slug !== project.slug).map((site) => site.slug)}
           dark

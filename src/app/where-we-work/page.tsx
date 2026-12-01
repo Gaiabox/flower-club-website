@@ -4,7 +4,7 @@ import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
   title: "Where We Work: New York, Florida, Atlanta, Los Angeles, Charlotte",
   description:
-    "The Flower Club is based in Charlotte and works with clients nationwide, with events in New York and Florida and planning and production in Atlanta and Los Angeles.",
+    "Based in Charlotte and working nationwide, with events in New York and Florida, plus planning and production in Atlanta and Los Angeles.",
   path: "/where-we-work",
 });
 const places: { name: string; body: string; href?: string; cta?: string }[] = [

@@ -41,3 +41,6 @@ public/assets/videos/home-feature-2-vertical.mp4
 public/assets/videos/her-story.mp4
 public/assets/videos/courvoisier-pride.mov
 public/assets/videos/jase-candy-land.mp4
+
+# Created during each production build
+/public/indexnow-changes.json
