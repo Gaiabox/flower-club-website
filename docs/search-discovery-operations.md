@@ -22,3 +22,9 @@ No visibility baseline or rankings are claimed until these checks are recorded. 
 
 ## Content maintenance
 Publish verified project scope and results only. Add quantified outcomes once the client supplies evidence and permission. Charlotte is the local priority; templated remote-city pages remain accessible but noindex until they have distinct supporting content. llms.txt is a factual directory, not a ranking mechanism. Sitemap lastmod is omitted instead of falsely marking every page updated on every build.
+
+## IndexNow
+IndexNow tells Bing and the other participating search engines when pages change. It does not guarantee indexing, and Google is not a listed participant, so keep using Search Console and the sitemap.
+- `scripts/indexnow-changes.mjs` runs after each production build. It compares the title, description, and page content with the live site and saves the new, changed, or removed sitemap pages to `indexnow-changes.json`. Shared menu and footer changes are ignored.
+- `netlify/functions/indexnow.mjs` runs when a production deploy succeeds. It waits until that version is live, then sends the list. If it cannot confirm that version is live, it sends nothing. Check this function's log in Netlify and the IndexNow report in Bing Webmaster Tools.
+- The key is public. To replace it, add a new key file in `public`, update `KEY` in the function, and remove the old file after the new one is live.

@@ -256,6 +256,8 @@ export interface WebsiteProject {
   /** Label for projects that go beyond the website. */
   discipline?: string;
   client: string;
+  /** Shorter description for search results. */
+  searchDescription: string;
   title: string;
   description: string;
   tags: string[];
@@ -270,6 +272,8 @@ export const websites: WebsiteProject[] = [
     slug: "jade-lilly",
     discipline: "Strategy, creative direction & website",
     client: "Jade Lilly",
+    searchDescription:
+      "A custom website for Jade Lilly’s photography, textile installations, and experiences, with a clear way to start a project with the artist.",
     title: "A digital world for an experiential artist",
     description:
       "We designed and built a website that brings Jade Lilly’s photography, textile installations, and experiences into one world. Visitors can explore the work, discover Strings Attached, and start a project with the artist.",
@@ -286,6 +290,8 @@ export const websites: WebsiteProject[] = [
     slug: "fire-and-ash-cigar-carts",
     discipline: "Strategy, marketing, website & systems",
     client: "Fire & Ash Cigar Carts",
+    searchDescription:
+      "Strategy, social media, weekly video, email, SEO, and AI search, connected to a custom website with a golf-inspired configurator and HubSpot.",
     title: "The strategy, marketing, website, and systems behind a custom cart",
     description:
       "Strategy, social media marketing, weekly video editing, email, SEO, and AI search, all connected to a custom website. A golf-inspired configurator sends each buyer’s choices to HubSpot, giving the sales team context for the next conversation.",
@@ -302,6 +308,8 @@ export const websites: WebsiteProject[] = [
   {
     slug: "fire-and-ash-events",
     client: "Fire & Ash Events",
+    searchDescription:
+      "A five-page website for a Florida mobile cigar lounge, with event photography, pricing, and a five-step survey that captures each event’s details.",
     title: "An event experience with a clear path to inquiry",
     description:
       "A five-page website for a Florida mobile cigar lounge. Visitors can explore the experience, see pricing, and browse event photography before completing a five-step survey that captures the details of their event.",
@@ -314,6 +322,8 @@ export const websites: WebsiteProject[] = [
     slug: "rsk-automotive",
     discipline: "Strategy, website & business systems",
     client: "RSK Automotive",
+    searchDescription:
+      "A custom website and approval system for a North Carolina car rental business. The owner approves each request, and approval triggers the agreement.",
     title: "A rental request, one owner decision, and a connected agreement",
     description:
       "A website and approval system for a small North Carolina car rental business. Customers request a car, the owner approves or declines, and approval triggers the agreement. Designed, coded, and built with AI development tools, with content the owner can update without code.",

@@ -147,6 +147,12 @@ export default function Home() {
               </div>
             ))}
           </div>
+          <Link
+            href="/services/charlotte/business-automation"
+            className="inline-block text-navy font-semibold underline underline-offset-4 mt-12"
+          >
+            AI automation in Charlotte →
+          </Link>
         </div>
       </section>
       <section className="bg-navy py-20 md:py-28 relative overflow-hidden">

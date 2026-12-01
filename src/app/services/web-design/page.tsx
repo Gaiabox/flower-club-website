@@ -4,9 +4,9 @@ import SiteShowcase from "@/components/SiteShowcase";
 import { websites } from "@/lib/portfolio";
 import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
-  title: "Custom Web Design & Development, Charlotte NC",
+  title: "Charlotte Web Design & Development",
   description:
-    "The Flower Club plans, writes, designs, and builds custom business websites. Explore Jade Lilly and Fire & Ash projects, inquiry flows, and CRM connections.",
+    "Custom web design in Charlotte, NC. We plan, write, design, and build business websites, with inquiry flows and CRM connections. Working nationwide.",
   path: "/services/web-design",
 });
 export default function WebDesignPage() {
@@ -15,14 +15,14 @@ export default function WebDesignPage() {
       <section className="bg-cream pt-36 pb-20">
         <div className="section-padding max-w-6xl mx-auto">
           <p className="label mb-5">
-            Web Design &amp; Development · Charlotte &amp; Nationwide
+            Charlotte Web Design &amp; Development · Working Nationwide
           </p>
           <h1 className="text-display-xl text-navy font-bold max-w-5xl mb-7">
             Give visitors a reason to choose you. Then make it easy to act.
           </h1>
           <p className="text-navy/85 text-xl leading-relaxed max-w-3xl mb-8">
-            We plan, write, design, and build custom websites for businesses
-            with something worth showing. Clear messaging, relevant work, and
+            Based in Charlotte, we plan, write, design, and build custom
+            websites for businesses with something worth showing. Clear messaging, relevant work, and
             thoughtful inquiry flows help customers understand your offer and
             take the next step.
           </p>
@@ -86,6 +86,12 @@ export default function WebDesignPage() {
               </div>
             ))}
           </div>
+          <Link
+            href="/services/charlotte/business-automation"
+            className="inline-block text-navy font-semibold underline underline-offset-4 mt-10"
+          >
+            AI automation in Charlotte →
+          </Link>
           <div className="mt-14 border-t border-navy/20 pt-10">
             <h2 className="text-navy text-3xl font-bold mb-4">
               What does a website project cost?
