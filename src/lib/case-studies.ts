@@ -56,7 +56,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     flowNote: "Highlighted steps run automatically.",
     ai: [
       ["Strategy", "I used Claude and ChatGPT to turn client goals, buyer needs, and strong references into a plan. Then I shaped the message, offer, and path for each buyer."],
-      ["Video and creative", "I connected AI to DaVinci Resolve through MCP for video edits. My reel-editing skill sets the pacing, transitions, captions, and color. I study reference videos frame by frame, then compare fonts, colors, and looks side by side before choosing. I used Higgsfield for supporting images and textures."],
+      ["Video and creative", "I start with Fire & Ash’s real footage, then use AI to edit it, improve the lighting and color, and add animation. Text and music help finish each video. I connected AI to DaVinci Resolve through MCP for video edits. My reel-editing skill sets the pacing, transitions, captions, and color. I study reference videos frame by frame, then compare fonts, colors, and looks side by side before choosing. I used Higgsfield for supporting images and textures."],
       ["Code", "I built with AI and worked directly in the code, refining the details and connecting Next.js, Netlify, HubSpot, and Resend."],
       ["Campaigns and search", "I used AI to develop scripts and campaigns, and to improve how the site appears in search engines and AI search. I refined the work until it fit the brand."],
       ["Testing", "I tested each buyer path, checked the phone experience, and kept refining after launch. A failed affiliate email can be sent again."],
