@@ -5,7 +5,7 @@ import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
   title: "Privacy & Cookies",
   description:
-    "How The Flower Club website handles inquiries, analytics, cookies, and privacy requests.",
+    "Learn how The Flower Club handles project inquiries, analytics, cookies, and privacy requests, including what we collect, how we use it, and your choices.",
   path: "/legal/privacy",
 });
 export default function PrivacyPage() {
