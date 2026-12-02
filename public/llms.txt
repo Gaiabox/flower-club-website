@@ -16,6 +16,7 @@
 - [Fire & Ash Cigar Carts](https://theflowerclub.design/work/fire-and-ash-cigar-carts): AI-led strategy, social media, weekly video editing, email, SEO, AI search, website, product configurator, and sales systems.
 - [RSK Automotive](https://theflowerclub.design/work/rsk-automotive): Rental website and owner approval workflow. Owner approval sends the rental details to a DocuSign agreement.
 - [Jade Lilly](https://theflowerclub.design/work/jade-lilly): Strategy, creative direction, and an artist website built with AI.
+- [Flower Club Email Platform](https://theflowerclub.design/work/flower-club-email-platform): A private email platform built with AI instead of a costly Mailchimp or Brevo subscription. Secure login, contact storage, designed emails, large background sends, and live reporting.
 - [Portfolio](https://theflowerclub.design/work): Websites, identity design, content, and studio films.
 
 ## About

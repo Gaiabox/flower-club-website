@@ -13,7 +13,7 @@ export default function SiteShowcase({
   priority = false,
   caseStudyHref,
 }: {
-  href: string;
+  href?: string;
   image: string;
   alt: string;
   client: string;
@@ -23,7 +23,9 @@ export default function SiteShowcase({
   priority?: boolean;
   caseStudyHref?: string;
 }) {
-  const domain = href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const domain = href
+    ? href.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : "Private workspace";
 
   return (
     <article data-cursor="view" className="site-card group relative">
@@ -53,15 +55,19 @@ export default function SiteShowcase({
       <div className="mt-5">
         <p className="label-light mb-2">{client}</p>
         <h3 className="text-cream font-bold text-xl transition-colors duration-300 group-hover:text-red">
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-          >
-            {title}
-            <span className="sr-only"> (opens the live site in a new tab)</span>
-          </a>
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            >
+              {title}
+              <span className="sr-only"> (opens the live site in a new tab)</span>
+            </a>
+          ) : (
+            title
+          )}
         </h3>
         <p className="mt-2 max-w-lg text-base leading-relaxed text-cream/85">
           {description}
@@ -84,6 +90,7 @@ export default function SiteShowcase({
             View project details →
           </Link>
         )}
+        {href && (
         <a
           href={href}
           target="_blank"
@@ -95,6 +102,7 @@ export default function SiteShowcase({
             ↗
           </span>
         </a>
+        )}
       </div>
     </article>
   );

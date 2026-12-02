@@ -8,7 +8,11 @@ export type Pair = [title: string, detail: string];
 export interface CaseStudy {
   summary: string;
   challenge: string;
+  /** Heading for `built`. Defaults to "What I built." */
+  builtHeading?: string;
   built: Pair[];
+  /** The infrastructure behind a platform, shown after `built`. */
+  system?: Pair[];
   flows?: {
     label: string;
     steps: { title: string; detail: string; key?: boolean }[];
@@ -145,6 +149,59 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       "Customers can browse and request a car in one place, under RSK’s own brand.",
       "Booking details move into the agreement without being typed again.",
       "The same system can support RSK as its fleet grows.",
+    ],
+  },
+  "flower-club-email-platform": {
+    summary:
+      "A private email platform owned by The Flower Club, built instead of paying for a costly Mailchimp or Brevo subscription. I designed and built it with AI. It gives one secure place to log in, store contacts and designed emails, send large campaigns for several brands, and track results as they come in.",
+    challenge:
+      "Large email campaigns usually mean a Mailchimp or Brevo subscription, and the price rises as the list grows. The business wanted its own setup: a secure place to log in, store contacts and designed emails, and send to large lists for more than one brand. It also had to keep each brand’s lists separate, respect every unsubscribe, and keep sending after the browser was closed.",
+    builtHeading: "Inside the platform.",
+    built: [
+      ["Secure login", "Only approved admins can sign in."],
+      ["Live dashboard", "See results for the last 30 days, all time, or a custom range. It updates automatically."],
+      ["Contacts", "Import a spreadsheet or paste contacts, then review them before saving. You can search, filter, export, and sort them into brand lists. Each contact shows how they signed up."],
+      ["Saved emails", "Drafts, designs, and send history are stored. If you try to leave with unsaved changes, it warns you first. The platform also hosts email images so they appear in the inbox."],
+      ["Brand settings", "Each brand has its own sender name, reply address, mailing address, and privacy policy. The settings also show how many emails your plan has left, and one switch pauses all sending."],
+    ],
+    system: [
+      ["Private database", "Contacts, lists, designs, and history are stored in a private Supabase database, not in the browser."],
+      ["Background sending", "Emails send through Resend in batches, even after the browser is closed. Each campaign checks the remaining sending limit first. If a batch fails, the system retries that same batch to help prevent duplicate emails."],
+      ["Delivery tracking", "Resend sends verified delivery updates to the reports. Addresses that bounce or complain are permanently left out of future campaigns, even if someone imports them again."],
+      ["Unsubscribe", "Every email includes the required footer and a one-click unsubscribe link that works with major inboxes."],
+      ["Replies", "Replies go to a separate inbox, are matched to their campaign, and automatic replies are left out."],
+      ["Domain setup", "I configured the domain so campaign emails and replies work without affecting the company’s regular email."],
+    ],
+    flows: [
+      {
+        label: "Send a campaign",
+        steps: [
+          { title: "Pick the brand and list", detail: "They must match, and you type the brand name to confirm before anything sends.", key: true },
+          { title: "Add the design", detail: "Start from a template or upload your own HTML, then preview it on desktop and mobile. The brand’s sender details fill in automatically." },
+          { title: "Send a test", detail: "Choose who receives it. Test results stay separate from the campaign report." },
+          { title: "Send now or schedule it", detail: "Choose any time zone. Large lists go out in timed releases." },
+          { title: "Track the results", detail: "Deliveries, opens, clicks, replies, and unsubscribes appear in the campaign report." },
+        ],
+      },
+    ],
+    ai: [
+      ["Planning", "I wrote the product plan, set what had to work before launch, and decided what to build first."],
+      ["Building", "I built with ChatGPT and Codex in the code, then reviewed and revised each part. AI helped write the code, database updates, documentation, and tests."],
+      ["Connecting services", "I set up GitHub, Netlify, Supabase, Resend, and the domain settings myself."],
+      ["Testing and improvement", "Automated tests use a large practice list to check the app, database, sending, and reports. Live campaigns showed what to improve next."],
+    ],
+    decisions: [
+      ["Own the system instead of renting it.", "The business owns the platform and its data instead of paying for another subscription. It can also add features as its needs change."],
+      ["Use the brand as a safety check.", "Requiring a matching brand and list makes sending to the wrong list much harder."],
+      ["Load the dashboard first.", "When large lists slowed the app, I made the dashboard open first. Each email design now loads only when you open it."],
+      ["Speed up the send instead of restarting it.", "When sending slowed, I kept the original send running and made it faster and easier to follow. Restarting could have sent emails twice."],
+    ],
+    results: [
+      "The business owns its email platform instead of paying for a marketing subscription.",
+      "One login to store contacts and designed emails, send campaigns, and track results.",
+      "Built for large lists and large campaigns.",
+      "Unsubscribes and bounces stay excluded across every import.",
+      "Each new campaign and brand follows the same process.",
     ],
   },
 };

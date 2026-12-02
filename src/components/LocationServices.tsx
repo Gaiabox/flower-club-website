@@ -74,7 +74,7 @@ export default function LocationServices({
           <CaseStudyLinks
             slugs={websites.map((site) => site.slug)}
             dark
-            label="Website case studies"
+            label="Case studies"
             className="mt-10"
           />
         </section>

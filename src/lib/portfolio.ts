@@ -278,9 +278,12 @@ export interface WebsiteProject {
   title: string;
   description: string;
   tags: string[];
-  url: string;
+  /** Live address. Private tools, such as a login-only platform, have none. */
+  url?: string;
   image: string;
   alt: string;
+  /** Extra screenshots for projects without a public site. */
+  screens?: { src: string; alt: string; width: number; height: number }[];
 }
 
 /** Live client sites, the proof behind the web design service. */
@@ -349,4 +352,30 @@ export const websites: WebsiteProject[] = [
     image: "/assets/images/rsk-automotive.jpg",
     alt: "RSK Automotive website home page showing a car at dusk with the headline The right car for every drive and a rental date form",
   },
+  {
+    slug: "flower-club-email-platform",
+    discipline: "Strategy, design, platform & systems",
+    client: "Flower Club Email Platform",
+    searchDescription:
+      "A private email platform built instead of a costly Mailchimp or Brevo subscription, with secure login, contacts, designed emails, large sends, and live reports.",
+    title: "Our own email platform, built for large lists",
+    description:
+      "A private email platform built instead of a costly Mailchimp or Brevo subscription. One secure login stores contacts and designed emails, sends large campaigns for multiple brands, and tracks the results live.",
+    tags: ["Platform design & development", "Email infrastructure", "AI-built system"],
+    image: "/assets/images/email-platform-overview.jpg",
+    alt: "Flower Club Email Platform overview dashboard with live campaign results for emails sent, delivered, opens, clicks, replies, and unsubscribes",
+    screens: [
+      {
+        src: "/assets/images/email-platform-create-campaign.jpg",
+        alt: "Create campaign screen in the Flower Club Email Platform, with four steps and required brand and audience list choices",
+        width: 1600,
+        height: 766,
+      },
+    ],
+  },
 ];
+
+/** Public websites, shown as website work. */
+export const siteProjects = websites.filter((site) => site.url);
+/** Private platforms and tools, shown as apps and systems. */
+export const appProjects = websites.filter((site) => !site.url);

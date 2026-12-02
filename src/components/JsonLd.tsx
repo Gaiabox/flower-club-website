@@ -165,9 +165,9 @@ export function WorkSchema() {
           name: project.client,
           description: project.description,
           url:
-            "url" in project
-              ? `${SITE.url}/work/${project.slug}`
-              : `${SITE.url}/work#${project.tier === 2 ? "brand-identity" : "content-experiences"}`,
+            "tier" in project
+              ? `${SITE.url}/work#${project.tier === 2 ? "brand-identity" : "content-experiences"}`
+              : `${SITE.url}/work/${project.slug}`,
         })),
       }}
     />
