@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShowcase from "@/components/SiteShowcase";
+import Accordion from "@/components/design/Accordion";
 import { siteProjects } from "@/lib/portfolio";
 import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
@@ -58,10 +59,10 @@ export default function WebDesignPage() {
       </section>
       <section className="bg-cream py-20">
         <div className="section-padding max-w-6xl mx-auto">
-          <h2 className="text-display-md text-navy font-bold mb-10">
+          <h2 className="text-display-lg text-navy font-bold mb-10 md:mb-14" data-rise>
             The pages and the process behind them.
           </h2>
-          <div className="grid md:grid-cols-2 gap-10">
+          <ul className="border-b border-navy/20" data-rows>
             {[
               [
                 "Make the offer clear",
@@ -80,34 +81,38 @@ export default function WebDesignPage() {
                 "Mobile and interaction checks, metadata, and on-page SEO foundations. Agree on ownership, handoff, hosting, and support before the project starts.",
               ],
             ].map(([title, body]) => (
-              <div className="border-t border-navy/20 pt-6" key={title}>
-                <h3 className="text-navy text-2xl font-bold mb-4">{title}</h3>
-                <p className="text-navy/85 leading-relaxed text-lg">{body}</p>
-              </div>
+              <li className="ds-row border-navy/20" key={title}>
+                <h3 className="ds-row-title text-navy">{title}</h3>
+                <p className="ds-row-body text-navy/85">{body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
           <Link
             href="/services/charlotte/business-automation"
             className="inline-block text-navy font-semibold underline underline-offset-4 mt-10"
           >
             AI automation in Charlotte →
           </Link>
-          <div className="mt-14 border-t border-navy/20 pt-10">
-            <h2 className="text-navy text-3xl font-bold mb-4">
+          <div className="mt-14 border-t border-navy/20 pt-10 ds-split">
+            <h2 className="ds-head text-display-md text-navy font-bold" data-rise>
               What does a website project cost?
             </h2>
-            <p className="text-navy/85 text-lg max-w-3xl">
+            <p className="ds-body text-navy/85 text-lg leading-relaxed" data-rise>
               The scope depends on pages, copy, assets, integrations, and the
               features your customers need. We discuss those requirements and
               agree on a proposal before you commit. Hosting, ongoing support,
               and third-party fees are identified in the scope.
             </p>
           </div>
-          <div className="mt-12">
-            <h2 className="text-navy text-3xl font-bold mb-6">
+          <div className="mt-16 md:mt-20">
+            <h2 className="text-display-md text-navy font-bold mb-8" data-rise>
               Before you start.
             </h2>
-            {[
+            <Accordion
+              idPrefix="web-faq"
+              size="md"
+              defaultOpen={null}
+              items={[
               [
                 "Can you help with the brand and copy too?",
                 "Yes. We can scope positioning, identity, copy, design, and development together, or work with the brand assets you already have.",
@@ -120,17 +125,11 @@ export default function WebDesignPage() {
                 "What happens after launch?",
                 "Your proposal defines the handoff, access, ownership, and any ongoing support. We can discuss a maintenance or creative support scope when needed.",
               ],
-            ].map(([q, a]) => (
-              <details key={q} className="border-t border-navy/20 py-5">
-                <summary className="text-navy font-bold text-lg cursor-pointer">
-                  {q}
-                </summary>
-                <p className="text-navy/85 leading-relaxed mt-4">{a}</p>
-              </details>
-            ))}
+            ]}
+            />
           </div>
           <div className="bg-navy p-8 md:p-12 mt-12">
-            <h2 className="text-cream text-display-sm font-bold mb-5">
+            <h2 className="text-cream text-display-md font-bold mb-5" data-rise>
               What should your next website make possible?
             </h2>
             <p className="text-cream/80 text-lg mb-8">

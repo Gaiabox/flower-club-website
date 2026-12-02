@@ -167,17 +167,18 @@ export default function ServicesClient() {
             </div>
           </section>
         ))}
-        <section className="border-t border-navy/20 py-12">
-          <h2 className="text-navy text-2xl font-bold mb-4">
+        <section className="border-t border-navy/20 py-12 md:py-16 ds-split">
+          <h2 className="ds-head text-display-md text-navy font-bold" data-rise>
             Project or ongoing partner?
           </h2>
-          <p className="text-navy/85 text-lg leading-relaxed max-w-3xl">
+          <div className="ds-body" data-rise>
+          <p className="text-navy/85 text-lg leading-relaxed">
             We scope brand, website, and production projects around their
             deliverables. For ongoing creative or automation support, we agree
             on priorities and a monthly scope. You do not need a paid audit to
             start a creative project.
           </p>
-          <p className="text-navy/85 mt-5 max-w-3xl">
+          <p className="text-navy/85 mt-5">
             If your operational needs are unclear, our{" "}
             <Link
               className="underline underline-offset-4"
@@ -187,9 +188,10 @@ export default function ServicesClient() {
             </Link>{" "}
             is a separate discovery engagement, starting at $2,500.
           </p>
+          </div>
         </section>
         <section className="bg-navy p-8 md:p-14 mt-8">
-          <h2 className="text-display-sm text-cream font-bold mb-4">
+          <h2 className="text-display-md text-cream font-bold mb-5" data-rise>
             Tell us what you have in mind.
           </h2>
           <p className="text-cream/85 text-lg mb-8 max-w-2xl">

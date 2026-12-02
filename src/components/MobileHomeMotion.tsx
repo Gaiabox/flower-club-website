@@ -23,7 +23,7 @@ export default function MobileHomeMotion() {
       "(max-width:767px) and (prefers-reduced-motion:no-preference)",
       () => {
         document
-          .querySelectorAll("main > section:not(#selected-work) h2")
+          .querySelectorAll("main > section:not(#selected-work) h2:not([data-rise])")
           .forEach((el) => {
             gsap.from(el, {
               y: 18,

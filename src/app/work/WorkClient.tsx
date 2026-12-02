@@ -201,7 +201,7 @@ export default function WorkClient() {
           separately.
         </p>
         <section className="border-t border-cream/20 pt-12">
-          <h2 className="text-display-sm text-cream font-bold mb-5">
+          <h2 className="text-display-md text-cream font-bold mb-6" data-rise>
             Have a project in mind?
           </h2>
           <Link href="/contact" className="btn-primary">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CaseStudyLinks from "@/components/CaseStudyLinks";
+import Accordion from "@/components/design/Accordion";
 import { auditFaq } from "./faq";
 const steps = [
   {
@@ -57,30 +58,30 @@ export default function AuditClient() {
           </p>
         </header>
         <section className="mb-20">
-          <h2 className="text-display-sm text-navy font-bold mb-8">
+          <h2 className="text-display-lg text-navy font-bold mb-8 max-w-5xl" data-rise>
             A closer look at the work behind the business.
           </h2>
-          <p className="text-navy/85 text-lg leading-relaxed max-w-3xl mb-10">
+          <p className="text-navy/85 text-lg leading-relaxed max-w-3xl mb-10 md:mb-14" data-rise>
             This service is for teams with recurring intake, follow-up,
             scheduling, reporting, or administrative work. We begin with a
             specific problem and the people affected by it.
           </p>
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+          <ul className="border-b border-navy/20" data-rows>
             {steps.map((step) => (
-              <div key={step.title} className="border-t border-navy/20 pt-6">
-                <h3 className="text-navy font-bold text-xl mb-3">
+              <li key={step.title} className="ds-row border-navy/20">
+                <h3 className="ds-row-title text-navy">
                   {step.title}
                 </h3>
-                <p className="text-navy/85 leading-relaxed">{step.body}</p>
-              </div>
+                <p className="ds-row-body text-navy/85">{step.body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
-        <section className="mb-20 bg-navy p-8 md:p-12">
-          <h2 className="text-display-sm text-cream font-bold mb-6">
+        <section className="mb-20 bg-navy p-8 md:p-14 ds-split">
+          <h2 className="ds-head text-display-md text-cream font-bold" data-rise>
             What you receive.
           </h2>
-          <ul className="text-cream/80 text-lg space-y-4">
+          <ul className="ds-body text-cream/85 text-lg border-b border-cream/20" data-rows>
             {[
               "A map of the workflows reviewed",
               "Prioritized opportunities with estimated value and stated assumptions",
@@ -88,7 +89,7 @@ export default function AuditClient() {
               "Implementation considerations, dependencies, and human review points",
               "A findings walkthrough and a roadmap you can use with any implementation team",
             ].map((item) => (
-              <li key={item}>• {item}</li>
+              <li key={item} className="border-t border-cream/20 py-4">{item}</li>
             ))}
           </ul>
         </section>
@@ -96,19 +97,19 @@ export default function AuditClient() {
           slugs={["fire-and-ash-cigar-carts", "rsk-automotive"]}
           className="mb-20"
         />
-        <section className="max-w-4xl mb-16">
-          <h2 className="text-display-sm text-navy font-bold mb-8">
+        <section className="mb-16">
+          <h2 className="text-display-md text-navy font-bold mb-8" data-rise>
             Before we begin.
           </h2>
-          {auditFaq.map((faq) => (
-            <div key={faq.q} className="border-t border-navy/20 py-6">
-              <h3 className="text-navy font-bold text-xl mb-3">{faq.q}</h3>
-              <p className="text-navy/85 leading-relaxed">{faq.a}</p>
-            </div>
-          ))}
+          <Accordion
+            idPrefix="audit-faq"
+            size="md"
+            defaultOpen={null}
+            items={auditFaq.map((faq) => [faq.q, faq.a] as [string, string])}
+          />
         </section>
         <section className="border-t border-navy/20 pt-12">
-          <h2 className="text-display-sm text-navy font-bold mb-5">
+          <h2 className="text-display-md text-navy font-bold mb-5 max-w-4xl" data-rise>
             Start with the workflow you want to improve.
           </h2>
           <p className="text-navy/85 text-lg mb-8">

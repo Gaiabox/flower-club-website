@@ -46,24 +46,32 @@ export default function SiteMotion() {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
-        gsap.from(el, {
-          y: 48,
-          opacity: 0,
-          duration: 0.6,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
-        });
+        gsap.fromTo(
+          el,
+          { y: 48, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          },
+        );
       });
 
       gsap.utils.toArray<HTMLElement>("[data-rows]").forEach((list) => {
-        gsap.from(list.children, {
-          y: 36,
-          opacity: 0,
-          duration: 0.6,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: list, start: "top 85%", once: true },
-        });
+        gsap.fromTo(
+          list.children,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            stagger: 0.08,
+            scrollTrigger: { trigger: list, start: "top 85%", once: true },
+          },
+        );
       });
 
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Accordion from "@/components/design/Accordion";
 const workflows = [
   {
     title: "Intake and lead follow-up",
@@ -77,9 +78,9 @@ export default function DigitalEmployeesClient() {
             Tell Us About Your Project
           </Link>
         </header>
-        <section className="grid md:grid-cols-2 gap-10 mb-20 border-t border-navy/20 pt-10">
-          <div>
-            <h2 className="text-display-sm text-navy font-bold mb-5">
+        <section className="grid md:grid-cols-2 gap-10 md:gap-16 mb-20 border-t border-navy/20 pt-10">
+          <div data-rise>
+            <h2 className="text-display-md text-navy font-bold mb-6">
               A new inquiry should start the next step.
             </h2>
             <p className="text-navy/85 text-lg leading-relaxed">
@@ -92,7 +93,7 @@ export default function DigitalEmployeesClient() {
               track of who needs a response, start with that workflow.
             </p>
           </div>
-          <div className="bg-navy p-8">
+          <div className="bg-navy p-8 md:p-10 self-start" data-rise>
             <p className="label-light mb-4">Related Work · Website + CRM</p>
             <h3 className="text-cream font-bold text-2xl mb-4">
               Fire &amp; Ash Cigar Carts
@@ -111,49 +112,53 @@ export default function DigitalEmployeesClient() {
           </div>
         </section>
         <section className="mb-20">
-          <h2 className="text-display-sm text-navy font-bold mb-6">
+          <h2 className="text-display-lg text-navy font-bold mb-6" data-rise>
             See it at work.
           </h2>
-          <p className="text-navy/85 text-lg max-w-3xl mb-10">
+          <p className="text-navy/85 text-lg max-w-3xl mb-10 md:mb-14" data-rise>
             AI can shape the strategy, the creative, the code, and how the work
             gets done. Here’s how it all comes together.
           </p>
-          <div className="grid md:grid-cols-2 gap-10">
+          <ul className="border-b border-navy/20" data-rows>
             {examples.map((item) => (
-              <div key={item.title} className="border-t-2 border-red pt-6">
-                <p className="label mb-3">{item.label}</p>
-                <h3 className="text-navy font-bold text-2xl mb-4">{item.title}</h3>
-                <p className="text-navy/85 leading-relaxed mb-5">{item.body}</p>
-                <Link href={item.href} className="text-navy font-semibold underline underline-offset-4">
-                  {item.link} →
-                </Link>
-              </div>
+              <li key={item.title} className="ds-row border-navy/20 group">
+                <div className="md:col-span-5">
+                  <p className="label mb-3">{item.label}</p>
+                  <h3 className="ds-row-title text-navy group-hover:text-red md:group-hover:translate-x-2">{item.title}</h3>
+                </div>
+                <div className="ds-row-body">
+                  <p className="text-navy/85 mb-4">{item.body}</p>
+                  <Link href={item.href} className="text-navy font-semibold underline underline-offset-4 hover:text-red transition-colors">
+                    {item.link} →
+                  </Link>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
-        <section className="bg-navy p-8 md:p-12 mb-20">
-          <h2 className="text-display-sm text-cream font-bold mb-6">
+        <section className="bg-navy p-8 md:p-14 mb-20">
+          <h2 className="text-display-md text-cream font-bold mb-6" data-rise>
             We use it in our own work.
           </h2>
-          <p className="text-cream/85 text-lg leading-relaxed max-w-3xl mb-8">
+          <p className="text-cream/85 text-lg leading-relaxed max-w-3xl mb-10" data-rise>
             AI runs through how we work. We build, curate, and use AI skills
             that make good work repeatable, and we put new tools to the test
             before we recommend them. Our work with AI spans:
           </p>
-          <dl className="grid md:grid-cols-2 gap-x-12 gap-y-6">
+          <dl className="border-b border-cream/20" data-rows>
             {ownWork.map(([title, detail]) => (
-              <div key={title} className="border-t border-cream/20 pt-4">
-                <dt className="text-cream font-bold text-xl mb-1">{title}</dt>
-                <dd className="text-cream/85">{detail}</dd>
+              <div key={title} className="ds-row border-cream/20 !py-5 md:!py-6">
+                <dt className="md:col-span-5 text-cream font-bold text-[clamp(1.25rem,2vw,1.75rem)] leading-tight">{title}</dt>
+                <dd className="ds-row-body text-cream/85">{detail}</dd>
               </div>
             ))}
           </dl>
         </section>
-        <section id="training" className="scroll-mt-28 grid md:grid-cols-2 gap-12 mb-20">
-          <h2 className="text-display-sm text-navy font-bold">
+        <section id="training" className="scroll-mt-28 ds-split mb-20 border-t border-navy/20 pt-10">
+          <h2 className="ds-head text-display-md text-navy font-bold" data-rise>
             You should know how it works.
           </h2>
-          <p className="text-navy/85 text-lg leading-relaxed">
+          <p className="ds-body text-navy/85 text-lg leading-relaxed" data-rise>
             We start with how you work today and build around it. Then we teach
             your team how to use the systems we build, work with the tools and
             AI skills we introduce, and troubleshoot when something isn’t
@@ -162,24 +167,24 @@ export default function DigitalEmployeesClient() {
           </p>
         </section>
         <section className="mb-20">
-          <h2 className="text-display-sm text-navy font-bold mb-6">
+          <h2 className="text-display-lg text-navy font-bold mb-6" data-rise>
             Start with a task your team knows well.
           </h2>
-          <p className="text-navy/85 text-lg max-w-3xl mb-10">
+          <p className="text-navy/85 text-lg max-w-3xl mb-10 md:mb-14" data-rise>
             These are examples of workflows we can scope. The connections,
             permissions, and level of automation depend on your tools and how
             the task works.
           </p>
-          <div className="grid md:grid-cols-2 gap-10">
+          <ul className="border-b border-navy/20" data-rows>
             {workflows.map((item) => (
-              <div key={item.title} className="border-t border-navy/20 pt-6">
-                <h3 className="text-navy font-bold text-xl mb-3">
+              <li key={item.title} className="ds-row border-navy/20">
+                <h3 className="ds-row-title text-navy">
                   {item.title}
                 </h3>
-                <p className="text-navy/85 leading-relaxed">{item.body}</p>
-              </div>
+                <p className="ds-row-body text-navy/85">{item.body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
           <Link
             href="/services/charlotte/business-automation"
             className="inline-block text-navy font-semibold underline underline-offset-4 mt-10"
@@ -187,11 +192,11 @@ export default function DigitalEmployeesClient() {
             AI automation in Charlotte →
           </Link>
         </section>
-        <section className="grid md:grid-cols-2 gap-12 mb-20">
-          <h2 className="text-display-sm text-navy font-bold">
+        <section className="ds-split mb-20 border-t border-navy/20 pt-10">
+          <h2 className="ds-head text-display-md text-navy font-bold" data-rise>
             Define the process, then build the system.
           </h2>
-          <div className="text-navy/85 text-lg leading-relaxed">
+          <div className="ds-body text-navy/85 text-lg leading-relaxed" data-rise>
             <p>
               We agree on the task, inputs, expected output, and measures of
               success. Then we connect the tools, test the workflow, and
@@ -205,7 +210,7 @@ export default function DigitalEmployeesClient() {
           </div>
         </section>
         <section className="bg-navy p-8 md:p-12 mb-20">
-          <h2 className="text-display-sm text-cream font-bold mb-6">
+          <h2 className="text-display-md text-cream font-bold mb-6" data-rise>
             A focused build or ongoing support.
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed max-w-3xl">
@@ -224,11 +229,11 @@ export default function DigitalEmployeesClient() {
             . If the task is already clear, we can discuss the build directly.
           </p>
         </section>
-        <section className="mb-20">
-          <h2 className="text-navy font-bold text-2xl mb-4">
+        <section className="ds-split mb-20 border-t border-navy/20 pt-10">
+          <h2 className="ds-head text-display-md text-navy font-bold" data-rise>
             Want AI in your marketing and creative?
           </h2>
-          <p className="text-navy/85 text-lg max-w-3xl">
+          <p className="ds-body text-navy/85 text-lg leading-relaxed" data-rise>
             Explore strategy, social, weekly video, email, and search in{" "}
             <Link
               href="/services#marketing-search"
@@ -255,10 +260,14 @@ export default function DigitalEmployeesClient() {
           </p>
         </section>
         <section className="mb-16">
-          <h2 className="text-navy text-3xl font-bold mb-6">
+          <h2 className="text-display-md text-navy font-bold mb-8" data-rise>
             Questions before you automate.
           </h2>
-          {[
+          <Accordion
+            idPrefix="automation-faq"
+            size="md"
+            defaultOpen={null}
+            items={[
             [
               "Do we need to replace all our tools?",
               "We start with the tools you already use and assess their integration options. The proposal identifies any new services, subscriptions, or access required.",
@@ -275,17 +284,11 @@ export default function DigitalEmployeesClient() {
               "Do I need the paid audit first?",
               "Only if discovery is needed to choose or define the workflow. If the task and requirements are clear, we can scope a build directly.",
             ],
-          ].map(([question, answer]) => (
-            <details className="border-t border-navy/20 py-5" key={question}>
-              <summary className="font-bold text-navy text-lg cursor-pointer">
-                {question}
-              </summary>
-              <p className="text-navy/85 leading-relaxed mt-4">{answer}</p>
-            </details>
-          ))}
+          ]}
+          />
         </section>
         <section className="border-t border-navy/20 pt-12">
-          <h2 className="text-display-sm text-navy font-bold mb-6">
+          <h2 className="text-display-md text-navy font-bold mb-8 max-w-4xl" data-rise>
             What would you like to take off your team&apos;s plate?
           </h2>
           <Link href="/contact?type=automation" className="btn-primary">
