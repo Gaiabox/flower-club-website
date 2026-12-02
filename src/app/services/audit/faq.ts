@@ -5,7 +5,7 @@ export const auditFaq = [
   },
   {
     q: "What does the audit cost?",
-    a: "Audits start at $2,500. We agree on the workflows, deliverables, and fee before work begins. The final scope depends on the complexity of the business and the tasks involved.",
+    a: "We agree on the workflows, deliverables, and fee before work begins. The final scope depends on the complexity of the business and the tasks involved.",
   },
   {
     q: "How long does it take?",

@@ -4,9 +4,9 @@ import { auditFaq } from "./faq";
 import { buildMeta } from "@/lib/seo";
 
 export const metadata: Metadata = buildMeta({
-  title: "Business Automation Audit, From $2,500",
+  title: "Business Automation Audit",
   description:
-    "A focused review of your business workflows, with prioritized automation opportunities, estimated value, and a practical roadmap. From $2,500.",
+    "A focused review of your business workflows, with prioritized automation opportunities, estimated value, and a practical roadmap.",
   path: "/services/audit",
 });
 

@@ -186,7 +186,7 @@ export default function ServicesClient() {
             >
               automation audit
             </Link>{" "}
-            is a separate discovery engagement, starting at $2,500.
+            is a separate discovery engagement.
           </p>
           </div>
         </section>

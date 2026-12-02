@@ -43,7 +43,7 @@ export default function AuditClient() {
             give you a practical roadmap for what to build first.
           </p>
           <p className="text-navy font-semibold text-lg mb-8">
-            From $2,500. Typically two to three weeks, with scope and timing
+            Typically two to three weeks, with scope and timing
             agreed before kickoff.
           </p>
           <Link href="/contact?type=audit" className="btn-primary">

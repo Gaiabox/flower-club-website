@@ -33,7 +33,7 @@ const SERVICE_REPLIES: Record<string, string> = {
   "Business Automation":
     "Thanks. The team will discuss the workflow and what it needs. What budget range do you have in mind?",
   "Automation Audit":
-    "Audits start at $2,500, with the scope agreed before work begins. What budget range do you have in mind?",
+    "Audit scope and fees are agreed before work begins. What budget range do you have in mind?",
   "Not Sure Yet":
     "That is fine. The team can help define the scope. Do you have a budget range in mind?",
 };

@@ -214,17 +214,16 @@ export default function DigitalEmployeesClient() {
             A focused build or ongoing support.
           </h2>
           <p className="text-cream/80 text-lg leading-relaxed max-w-3xl">
-            System builds start at $4,500. Ongoing support retainers start at
-            $2,500 per month. We confirm deliverables, running costs,
+            We confirm deliverables, running costs,
             responsibilities, and support before work begins.
           </p>
           <p className="text-cream/85 mt-6 max-w-3xl">
-            If you need to decide which workflows to address, our{" "}
+            If you need to decide which workflows to address, start with our{" "}
             <Link
               href="/services/audit"
               className="text-cream underline underline-offset-4"
             >
-              automation audit starts at $2,500
+              automation audit
             </Link>
             . If the task is already clear, we can discuss the build directly.
           </p>
