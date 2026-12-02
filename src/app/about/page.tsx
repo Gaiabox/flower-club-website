@@ -3,10 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import FlowerWatermark from "@/components/FlowerWatermark";
 import { FounderSchema } from "@/components/JsonLd";
-import AboutMotion from "@/components/about/AboutMotion";
+import Words from "@/components/design/Words";
 import Capabilities from "@/components/about/Capabilities";
 import PhotoMarquee, { type RailPhoto } from "@/components/about/PhotoMarquee";
-import ProcessList from "@/components/about/ProcessList";
+import Accordion from "@/components/design/Accordion";
 import { buildMeta, FOUNDER } from "@/lib/seo";
 
 export const metadata: Metadata = buildMeta({
@@ -20,6 +20,13 @@ const results = [
   ["6 hours to under 1", "Campaign development time"],
   ["30+", "Deliverables produced each week"],
 ];
+
+const caseStudyImages: Record<string, string> = {
+  "/work/fire-and-ash-cigar-carts": "/assets/images/fire-ash-cigar-carts.jpg",
+  "/work/rsk-automotive": "/assets/images/rsk-automotive.jpg",
+  "/work/jade-lilly": "/assets/images/jade-lilly-website.jpg",
+  "/work/flower-club-email-platform": "/assets/images/email-platform-overview.jpg",
+};
 
 const caseStudies = [
   ["Fire & Ash Cigar Carts", "Strategy, social, weekly video, email, search, a website, and the systems behind it.", "/work/fire-and-ash-cigar-carts"],
@@ -97,24 +104,10 @@ const rowTwo: RailPhoto[] = [
   { src: `${IMG}/courvoisier-garden-stage.jpg`, alt: "Warm garden stage and crowd at a Courvoisier event", caption: "Courvoisier", shape: "wide" },
 ];
 
-/** Splits text into word spans so AboutMotion can brighten them on scroll. */
-function Words({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(" ").map((w, i) => (
-        <span key={i} data-word className="inline">
-          {w}{" "}
-        </span>
-      ))}
-    </>
-  );
-}
-
 /** Small chapter marker so the page reads as one story. */
 function Chapter({ children, light = false }: { children: string; light?: boolean }) {
   return (
-    <p className={`flex items-center gap-3 mb-8 ${light ? "label-light" : "label"}`} data-rise>
-      <span aria-hidden className="block w-8 h-[2px] bg-red" />
+    <p className={`mb-8 ${light ? "label-light" : "label"}`} data-rise>
       {children}
     </p>
   );
@@ -126,7 +119,6 @@ export default function AboutPage() {
   return (
     <div className="bg-cream text-navy">
       <FounderSchema />
-      <AboutMotion />
 
       {/* Who I am */}
       <section className="pt-32 md:pt-40 pb-16 md:pb-24">
@@ -243,18 +235,12 @@ export default function AboutPage() {
       </section>
 
       <section className="pb-14 md:pb-20">
-        <dl className="section-padding grid sm:grid-cols-2 gap-10 md:gap-16">
-          <div className="flex flex-col-reverse justify-end border-t-2 border-red pt-5" data-rise>
-            <dt className="text-lg text-navy/85 mt-3">Years in marketing and sales</dt>
-            <dd className="text-[clamp(4rem,11vw,10rem)] font-bold leading-[0.85] tracking-[-0.04em]">
+        <dl className="section-padding">
+          <div className="flex flex-wrap items-end gap-x-8 gap-y-3 border-t-2 border-red pt-5" data-rise>
+            <dd className="order-1 text-[clamp(4rem,11vw,10rem)] font-bold leading-[0.85] tracking-[-0.04em]">
               <span data-count="15" data-suffix="+" className="tabular-nums">15+</span>
             </dd>
-          </div>
-          <div className="flex flex-col-reverse justify-end border-t-2 border-red pt-5" data-rise>
-            <dt className="text-lg text-navy/85 mt-3">Cities in the Courvoisier and Def Jam program</dt>
-            <dd className="text-[clamp(4rem,11vw,10rem)] font-bold leading-[0.85] tracking-[-0.04em]">
-              <span data-count="18" className="tabular-nums">18</span>
-            </dd>
+            <dt className="order-2 text-xl md:text-2xl text-navy/85 pb-2 md:pb-4">Years in marketing and sales</dt>
           </div>
         </dl>
       </section>
@@ -373,18 +359,27 @@ export default function AboutPage() {
               <li key={href} className="border-t border-navy/20">
                 <Link
                   href={href}
-                  className="group relative grid md:grid-cols-12 gap-3 md:gap-10 items-baseline py-8 md:py-10"
+                  className="group grid md:grid-cols-12 gap-5 md:gap-10 items-center py-6 md:py-8"
                 >
-                  <h3 className="md:col-span-6 text-[clamp(1.75rem,3.6vw,3.25rem)] font-bold leading-[1] tracking-[-0.02em] transition-[color,transform] duration-300 ease-out group-hover:text-red md:group-hover:translate-x-3">
+                  <div data-reveal className="md:col-span-4 relative aspect-[16/10] overflow-hidden bg-navy">
+                    <Image
+                      src={caseStudyImages[href]}
+                      alt=""
+                      fill
+                      sizes="(max-width: 767px) 100vw, 32vw"
+                      className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                    />
+                  </div>
+                  <h3 className="md:col-span-4 text-[clamp(1.75rem,3.2vw,3rem)] font-bold leading-[1] tracking-[-0.02em] transition-[color,transform] duration-300 ease-out group-hover:text-red md:group-hover:translate-x-2">
                     {client}
                   </h3>
-                  <p className="md:col-span-5 text-lg text-navy/85 leading-relaxed">
+                  <p className="md:col-span-3 text-lg text-navy/85 leading-relaxed">
                     {line}
                     <span className="block mt-3 font-semibold text-navy underline underline-offset-4">Read the case study →</span>
                   </p>
                   <span
                     aria-hidden
-                    className="hidden md:flex md:col-span-1 justify-self-end self-center w-12 h-12 rounded-full border border-navy/30 items-center justify-center transition-colors duration-200 group-hover:bg-red group-hover:border-red group-hover:text-cream"
+                    className="hidden md:flex md:col-span-1 justify-self-end w-12 h-12 rounded-full border border-navy/30 items-center justify-center transition-colors duration-200 group-hover:bg-red group-hover:border-red group-hover:text-cream"
                   >
                     →
                   </span>
@@ -447,7 +442,7 @@ export default function AboutPage() {
                   </Link>
                 </div>
               </div>
-              <ProcessList steps={process} />
+              <Accordion items={process} idPrefix="process-step" />
             </div>
           </div>
         </div>

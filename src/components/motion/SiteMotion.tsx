@@ -1,26 +1,30 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Page-level motion for /about, driven by data attributes so the page
- * itself can stay a server component:
+ * Site-wide motion, driven by data attributes so pages can stay server
+ * components. Re-runs on every route change.
  *  [data-hero-word]   headline words rise in on load
  *  [data-statement]   words brighten one by one as you scroll (scrubbed)
  *  [data-rise]        blocks fade up as they enter
+ *  [data-rows]        children of a list rise in one after another
+ *  [data-reveal]      images wipe open from the bottom as they enter
  *  [data-count]       numbers count up once
  *  [data-parallax]    photos drift inside their frames as you scroll
  * Everything is skipped when the visitor prefers reduced motion.
  */
-export default function AboutMotion() {
+export default function SiteMotion() {
+  const pathname = usePathname();
   useEffect(() => {
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-hero-word]", {
+      if (document.querySelector("[data-hero-word]")) gsap.from("[data-hero-word]", {
         yPercent: 110,
         duration: 0.9,
         ease: "power4.out",
@@ -51,6 +55,30 @@ export default function AboutMotion() {
         });
       });
 
+      gsap.utils.toArray<HTMLElement>("[data-rows]").forEach((list) => {
+        gsap.from(list.children, {
+          y: 36,
+          opacity: 0,
+          duration: 0.6,
+          ease: "power3.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: list, start: "top 85%", once: true },
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          },
+        );
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
         gsap.fromTo(
           el,
@@ -79,8 +107,12 @@ export default function AboutMotion() {
         });
       });
     });
-    return () => mm.revert();
-  }, []);
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+    return () => {
+      window.clearTimeout(refresh);
+      mm.revert();
+    };
+  }, [pathname]);
 
   return null;
 }

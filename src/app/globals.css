@@ -448,3 +448,13 @@ main p:not([class*="label"]):not([class*="text-display"]) { line-height:1.7; }
 /* About page photo rails: hide the scrollbar, keep native swipe */
 .about-rail { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .about-rail::-webkit-scrollbar { display: none; }
+
+/* Shared editorial layout, first built for /about */
+@layer components {
+  .ds-split { @apply grid md:grid-cols-12 gap-8 md:gap-10; }
+  .ds-head { @apply md:col-span-5; }
+  .ds-body { @apply md:col-span-6 md:col-start-7; }
+  .ds-row { @apply grid md:grid-cols-12 gap-3 md:gap-10 py-7 md:py-9 border-t items-baseline; }
+  .ds-row-title { @apply md:col-span-5 font-bold leading-[1.02] tracking-[-0.02em] text-[clamp(1.5rem,2.8vw,2.5rem)] transition-[color,transform] duration-300 ease-out; }
+  .ds-row-body { @apply md:col-span-6 md:col-start-7 text-lg leading-relaxed; }
+}
