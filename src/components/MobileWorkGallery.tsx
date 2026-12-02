@@ -20,7 +20,7 @@ type Entry = {
   media: Media[];
   href?: string;
 };
-const siteEntries: Entry[] = websites.map((s) => ({
+const allSiteEntries: Entry[] = websites.map((s) => ({
   id: s.slug,
   title: s.client,
   category: s.discipline ?? "Website design & development",
@@ -30,6 +30,10 @@ const siteEntries: Entry[] = websites.map((s) => ({
   media: [{ src: s.image, alt: s.alt }],
   href: `/work/${s.slug}`,
 }));
+const siteEntries = allSiteEntries.filter((e) =>
+  websites.some((s) => s.slug === e.id && s.url),
+);
+const appEntries = allSiteEntries.filter((e) => !siteEntries.includes(e));
 const extraImages: Record<string, string[]> = {
   "redbull-daysnatchers": [
     "daysnatchers-crowd.jpg",
@@ -604,6 +608,7 @@ export default function MobileWorkGallery({
           </header>
           <nav className="mobile-category-nav" aria-label="Work categories">
             <a href="#websites">Websites</a>
+            <a href="#apps-systems">Apps &amp; Systems</a>
             <a href="#brand-identity">Brand Identity</a>
             <a href="#content-experiences">Content & Experiences</a>
           </nav>
@@ -611,6 +616,12 @@ export default function MobileWorkGallery({
             id="websites"
             title="Websites"
             entries={siteEntries}
+            onOpen={open}
+          />
+          <Row
+            id="apps-systems"
+            title="Apps & Systems"
+            entries={appEntries}
             onOpen={open}
           />
           <Row

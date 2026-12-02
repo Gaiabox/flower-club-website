@@ -129,7 +129,7 @@ export default function ServicesClient() {
               )}
               {service.id === "business-automation" && (
                 <CaseStudyLinks
-                  slugs={["fire-and-ash-cigar-carts", "rsk-automotive"]}
+                  slugs={["fire-and-ash-cigar-carts", "rsk-automotive", "flower-club-email-platform"]}
                   className="mb-8"
                 />
               )}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteShowcase from "@/components/SiteShowcase";
-import { websites } from "@/lib/portfolio";
+import { siteProjects } from "@/lib/portfolio";
 import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
   title: "Charlotte Web Design & Development",
@@ -45,7 +45,7 @@ export default function WebDesignPage() {
             our website projects, not template examples.
           </p>
           <div className="grid md:grid-cols-2 gap-12">
-            {websites.map((site) => (
+            {siteProjects.map((site) => (
                 <SiteShowcase
                   key={site.slug}
                   {...site}

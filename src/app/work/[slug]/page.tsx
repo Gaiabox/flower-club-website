@@ -109,6 +109,25 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             </>
           )
         )}
+        {project.screens && (
+          <section className="py-16 border-b border-cream/20">
+            <h2 className="text-display-sm font-bold mb-10">See the workspace.</h2>
+            <div className="grid gap-8">
+              {project.screens.map((screen) => (
+                <Image
+                  key={screen.src}
+                  src={screen.src}
+                  alt={screen.alt}
+                  width={screen.width}
+                  height={screen.height}
+                  sizes="(max-width: 768px) 100vw, 1100px"
+                  className="w-full h-auto border border-cream/20"
+                />
+              ))}
+            </div>
+          </section>
+        )}
+        {project.url && (
         <section className="py-16">
           <h2 className="text-display-sm font-bold mb-6">
             Explore the finished site.
@@ -126,7 +145,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </section>
-        {["fire-and-ash-cigar-carts", "rsk-automotive"].includes(
+        )}
+        {["fire-and-ash-cigar-carts", "rsk-automotive", "flower-club-email-platform"].includes(
           project.slug,
         ) && (
           <p className="pb-12">
@@ -146,9 +166,12 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         />
         <section className="border-t border-cream/20 pt-12">
           <h2 className="text-display-sm font-bold mb-6">
-            Let&apos;s build your website.
+            {project.url ? "Let’s build your website." : "Let’s build your system."}
           </h2>
-          <Link href="/contact?type=website" className="btn-outline">
+          <Link
+            href={project.url ? "/contact?type=website" : "/contact?type=automation"}
+            className="btn-outline"
+          >
             Start a Project
           </Link>
         </section>

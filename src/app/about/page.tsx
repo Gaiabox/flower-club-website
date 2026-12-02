@@ -21,6 +21,7 @@ const caseStudies = [
   ["Fire & Ash Cigar Carts", "Strategy, social, weekly video, email, search, a website, and the systems behind it.", "/work/fire-and-ash-cigar-carts"],
   ["RSK Automotive", "From rental request to agreement with one owner decision.", "/work/rsk-automotive"],
   ["Jade Lilly", "A digital world that matches the scale of the art.", "/work/jade-lilly"],
+  ["Flower Club Email Platform", "Our own email platform for large lists, built instead of a costly Mailchimp or Brevo subscription.", "/work/flower-club-email-platform"],
 ];
 
 const process = [
@@ -207,7 +208,7 @@ export default function AboutPage() {
           <h2 id="case-studies" className="scroll-mt-28 text-display-sm font-bold">
             The work speaks for itself.
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8">
             {caseStudies.map(([client, line, href]) => (
               <Link key={href} href={href} className="group border-t-2 border-navy pt-5">
                 <h3 className="text-2xl font-bold mb-3 group-hover:text-red transition-colors">{client}</h3>

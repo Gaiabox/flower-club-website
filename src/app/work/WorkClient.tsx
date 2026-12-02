@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { projects, websites } from "@/lib/portfolio";
+import { appProjects, projects, siteProjects } from "@/lib/portfolio";
 import { PROJECT_LOCATION } from "@/lib/locations";
 import MobileWorkGallery from "@/components/MobileWorkGallery";
 import SiteShowcase from "@/components/SiteShowcase";
@@ -35,6 +35,7 @@ export default function WorkClient() {
         >
           {[
             ["websites", "Websites"],
+            ["apps-systems", "Apps & Systems"],
             ["brand-identity", "Brand Identity"],
             ["content-experiences", "Content & Experiences"],
           ].map(([id, title]) => (
@@ -52,7 +53,22 @@ export default function WorkClient() {
             Websites
           </h2>
           <div className="grid md:grid-cols-2 gap-12">
-            {websites.map((site) => (
+            {siteProjects.map((site) => (
+              <SiteShowcase
+                key={site.slug}
+                {...site}
+                href={site.url}
+                caseStudyHref={`/work/${site.slug}`}
+              />
+            ))}
+          </div>
+        </section>
+        <section id="apps-systems" className="scroll-mt-28 mb-24">
+          <h2 className="text-display-sm text-cream font-bold mb-8">
+            Apps &amp; Systems
+          </h2>
+          <div className="grid md:grid-cols-2 gap-12">
+            {appProjects.map((site) => (
               <SiteShowcase
                 key={site.slug}
                 {...site}

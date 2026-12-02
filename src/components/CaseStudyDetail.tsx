@@ -30,9 +30,16 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
       </section>
 
       <section className={section}>
-        <h2 className={`${heading} mb-10`}>What I built.</h2>
+        <h2 className={`${heading} mb-10`}>{study.builtHeading ?? "What I built."}</h2>
         <PairGrid items={study.built} />
       </section>
+
+      {study.system && (
+        <section className={section}>
+          <h2 className={`${heading} mb-10`}>The system behind it.</h2>
+          <PairGrid items={study.system} columns={3} />
+        </section>
+      )}
 
       {study.flows && (
         <section className={section}>
@@ -40,7 +47,7 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
           {study.flows.map((flow) => (
             <div key={flow.label} className="mb-10 last:mb-0">
               <h3 className="label-light mb-4">{flow.label}</h3>
-              <ol className={`grid gap-3 sm:grid-cols-2 ${flow.steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+              <ol className={`grid gap-3 sm:grid-cols-2 ${flow.steps.length === 3 ? "lg:grid-cols-3" : flow.steps.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
                 {flow.steps.map((step, i) => (
                   <li
                     key={step.title}

@@ -39,6 +39,13 @@ const examples = [
     href: "/work/fire-and-ash-cigar-carts#case-study",
     link: "Read the case study",
   },
+  {
+    label: "AI-built platform",
+    title: "Flower Club Email Platform",
+    body: "James built The Flower Club its own email platform with ChatGPT and Codex, instead of paying for a costly Mailchimp or Brevo subscription. One secure login stores contacts and designed emails, sends large campaigns in the background, and tracks results live.",
+    href: "/work/flower-club-email-platform",
+    link: "Read the case study",
+  },
 ];
 const ownWork = [
   ["Strategy and research", "Exploring markets, customers, and ideas, then turning what we learn into a clear direction"],
@@ -111,7 +118,7 @@ export default function DigitalEmployeesClient() {
             AI can shape the strategy, the creative, the code, and how the work
             gets done. Here’s how it all comes together.
           </p>
-          <div className="grid lg:grid-cols-3 gap-10">
+          <div className="grid md:grid-cols-2 gap-10">
             {examples.map((item) => (
               <div key={item.title} className="border-t-2 border-red pt-6">
                 <p className="label mb-3">{item.label}</p>
