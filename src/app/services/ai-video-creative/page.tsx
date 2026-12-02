@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandFilm from "@/components/BrandFilm";
+import Accordion from "@/components/design/Accordion";
 import { BreadcrumbSchema } from "@/components/JsonLd";
 import { SITE, buildMeta } from "@/lib/seo";
 
@@ -89,22 +90,22 @@ export default function AiVideoCreativePage() {
         </header>
 
         <section className="py-16 mt-10 border-t border-navy/20">
-          <h2 className="text-display-sm font-bold mb-10">What you can hire us for</h2>
-          <div className="grid md:grid-cols-2 gap-10">
+          <h2 className="text-display-md font-bold mb-10 md:mb-14" data-rise>What you can hire us for</h2>
+          <ul className="border-b border-navy/20" data-rows>
             {offers.map(([title, body]) => (
-              <div key={title} className="border-t border-navy/20 pt-6">
-                <h3 className="text-2xl font-bold mb-4">{title}</h3>
-                <p className="text-lg text-navy/85 leading-relaxed">{body}</p>
-              </div>
+              <li key={title} className="ds-row border-navy/20">
+                <h3 className="ds-row-title">{title}</h3>
+                <p className="ds-row-body text-navy/85">{body}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        <section className="bg-navy text-cream p-8 md:p-12 grid md:grid-cols-2 gap-8 md:gap-16">
-          <h2 className="text-display-sm font-bold">
+        <section className="bg-navy text-cream p-8 md:p-14 ds-split">
+          <h2 className="ds-head text-display-md font-bold" data-rise>
             Anyone can get the tools. You can’t download the experience.
           </h2>
-          <div className="space-y-5 text-lg text-cream/90 leading-relaxed">
+          <div className="ds-body space-y-5 text-lg text-cream/90 leading-relaxed" data-rise>
             <p>
               Our founder, James Highsmith, brings more than 15 years in
               marketing and sales to every project. That includes Maker’s Mark
@@ -125,12 +126,12 @@ export default function AiVideoCreativePage() {
         </section>
 
         <section className="py-16">
-          <h2 className="text-display-sm font-bold mb-10">Every choice sets the mood.</h2>
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+          <h2 className="text-display-md font-bold mb-10 md:mb-14" data-rise>Every choice sets the mood.</h2>
+          <ol className="border-b border-navy/20" data-rows>
             {steps.map(([title, body]) => (
-              <li key={title} className="border-t-2 border-red pt-5">
-                <h3 className="text-xl font-bold mb-3">{title}</h3>
-                <p className="text-navy/85 leading-relaxed">{body}</p>
+              <li key={title} className="ds-row border-navy/20">
+                <h3 className="ds-row-title">{title}</h3>
+                <p className="ds-row-body text-navy/85">{body}</p>
               </li>
             ))}
           </ol>
@@ -164,16 +165,9 @@ export default function AiVideoCreativePage() {
         </section>
 
         <section>
-          <h2 className="text-display-sm font-bold mb-8">Before we begin</h2>
-          <div className="max-w-4xl">
-            {faqs.map(([q, a]) => (
-              <div key={q} className="border-t border-navy/20 py-7">
-                <h3 className="text-xl font-semibold mb-3">{q}</h3>
-                <p className="text-lg leading-relaxed text-navy/85">{a}</p>
-              </div>
-            ))}
-          </div>
-          <Link href="/contact?type=content" className="btn-primary mt-4">
+          <h2 className="text-display-md font-bold mb-8" data-rise>Before we begin</h2>
+          <Accordion idPrefix="video-faq" size="md" defaultOpen={null} items={faqs.map(([q, a]) => [q, a] as [string, string])} />
+          <Link href="/contact?type=content" className="btn-primary mt-10">
             Discuss your project
           </Link>
         </section>

@@ -87,15 +87,15 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         ) : (
           detail && (
             <>
-        <section className="grid md:grid-cols-2 gap-12 py-16 border-b border-cream/20">
-          <h2 className="text-display-sm font-bold">The visitor journey.</h2>
-          <p className="text-cream/85 text-lg leading-relaxed">
+        <section className="ds-split py-16 border-b border-cream/20">
+          <h2 className="ds-head text-display-md font-bold" data-rise>The visitor journey.</h2>
+          <p className="ds-body text-cream/85 text-lg leading-relaxed" data-rise>
             {detail.context}
           </p>
         </section>
-        <section className="grid md:grid-cols-2 gap-12 py-16 border-b border-cream/20">
-          <h2 className="text-display-sm font-bold">What we built.</h2>
-          <div>
+        <section className="ds-split py-16 border-b border-cream/20">
+          <h2 className="ds-head text-display-md font-bold" data-rise>What we built.</h2>
+          <div className="ds-body" data-rise>
             <p className="text-cream/85 text-lg leading-relaxed mb-8">
               {detail.approach}
             </p>
@@ -129,7 +129,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         )}
         {project.url && (
         <section className="py-16">
-          <h2 className="text-display-sm font-bold mb-6">
+          <h2 className="text-display-md font-bold mb-6" data-rise>
             Explore the finished site.
           </h2>
           <p className="text-cream/85 text-lg max-w-2xl mb-8">
@@ -165,7 +165,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           className="border-t border-cream/20 py-12"
         />
         <section className="border-t border-cream/20 pt-12">
-          <h2 className="text-display-sm font-bold mb-6">
+          <h2 className="text-display-md font-bold mb-6" data-rise>
             {project.url ? "Let’s build your website." : "Let’s build your system."}
           </h2>
           <Link

@@ -6,6 +6,7 @@ import Preloader from "@/components/Preloader";
 import PrivacyControls from "@/components/PrivacyControls";
 import ScrollToTop from "@/components/ScrollToTop";
 import BudChat from "@/components/BudChat";
+import SiteMotion from "@/components/motion/SiteMotion";
 import { OrgSchema, WebsiteSchema } from "@/components/JsonLd";
 import { SITE } from "@/lib/seo";
 
@@ -52,6 +53,7 @@ export default function RootLayout({
         <PrivacyControls />
         <Navigation />
         <main>{children}</main>
+        <SiteMotion />
         <Footer />
         <ScrollToTop />
         <BudChat />

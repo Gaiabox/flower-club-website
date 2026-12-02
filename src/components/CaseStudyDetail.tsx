@@ -1,12 +1,14 @@
 import type { CaseStudy, Pair } from "@/lib/case-studies";
+import Words from "@/components/design/Words";
 
-function PairGrid({ items, columns = 2 }: { items: Pair[]; columns?: 2 | 3 }) {
+/** Title on the left, detail on the right, one row per item. */
+function PairGrid({ items }: { items: Pair[]; columns?: 2 | 3 }) {
   return (
-    <dl className={`grid gap-x-12 gap-y-8 ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+    <dl className="border-b border-cream/20" data-rows>
       {items.map(([title, detail]) => (
-        <div key={title} className="border-t border-cream/20 pt-5">
-          <dt className="text-cream font-bold text-xl mb-2">{title}</dt>
-          <dd className="text-cream/85 text-lg leading-relaxed">{detail}</dd>
+        <div key={title} className="ds-row border-cream/20 !py-6 md:!py-7">
+          <dt className="md:col-span-5 text-cream font-bold text-[clamp(1.25rem,2.2vw,1.9rem)] leading-tight tracking-[-0.01em]">{title}</dt>
+          <dd className="ds-row-body text-cream/85">{detail}</dd>
         </div>
       ))}
     </dl>
@@ -14,29 +16,31 @@ function PairGrid({ items, columns = 2 }: { items: Pair[]; columns?: 2 | 3 }) {
 }
 
 const section = "py-16 border-b border-cream/20";
-const heading = "text-display-sm font-bold";
+const heading = "text-display-md font-bold";
 
 /** One short story: challenge, build, how it works, AI, taste, result. */
 export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
   return (
     <div id="case-study" className="scroll-mt-28">
       <section className={section}>
-        <p className="text-2xl md:text-3xl leading-snug max-w-4xl">{study.summary}</p>
+        <p data-statement className="text-[clamp(1.6rem,3.2vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.015em] max-w-5xl">
+          <Words text={study.summary} />
+        </p>
       </section>
 
-      <section className={`grid md:grid-cols-2 gap-8 md:gap-12 ${section}`}>
-        <h2 className={heading}>The challenge.</h2>
-        <p className="text-cream/85 text-lg leading-relaxed">{study.challenge}</p>
+      <section className={`ds-split ${section}`}>
+        <h2 className={`ds-head ${heading}`} data-rise>The challenge.</h2>
+        <p className="ds-body text-cream/85 text-lg leading-relaxed" data-rise>{study.challenge}</p>
       </section>
 
       <section className={section}>
-        <h2 className={`${heading} mb-10`}>{study.builtHeading ?? "What I built."}</h2>
+        <h2 className={`${heading} mb-10`} data-rise>{study.builtHeading ?? "What I built."}</h2>
         <PairGrid items={study.built} />
       </section>
 
       {study.system && (
         <section className={section}>
-          <h2 className={`${heading} mb-10`}>The system behind it.</h2>
+          <h2 className={`${heading} mb-10`} data-rise>The system behind it.</h2>
           <PairGrid items={study.system} columns={3} />
         </section>
       )}
@@ -66,18 +70,18 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
       )}
 
       <section className={section}>
-        <h2 className={`${heading} mb-10`}>AI from start to finish.</h2>
+        <h2 className={`${heading} mb-10`} data-rise>AI from start to finish.</h2>
         <PairGrid items={study.ai} columns={3} />
       </section>
 
       <section className={section}>
-        <h2 className={`${heading} mb-10`}>The taste behind it.</h2>
+        <h2 className={`${heading} mb-10`} data-rise>The taste behind it.</h2>
         <PairGrid items={study.decisions} columns={3} />
       </section>
 
-      <section className={`grid md:grid-cols-2 gap-8 md:gap-12 ${section}`}>
-        <h2 className={heading}>The result.</h2>
-        <ul className="space-y-5">
+      <section className={`ds-split ${section}`}>
+        <h2 className={`ds-head ${heading}`} data-rise>The result.</h2>
+        <ul className="ds-body space-y-5" data-rows>
           {study.results.map((item) => (
             <li key={item} className="border-l-2 border-red pl-5 text-lg leading-relaxed">
               {item}

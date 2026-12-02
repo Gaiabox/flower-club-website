@@ -88,11 +88,11 @@ export default function Home() {
       </section>
       <section className="bg-cream py-20 md:py-28">
         <div className="relative z-10 section-padding max-w-7xl mx-auto">
-          <p className="label mb-4">What Do You Need To Move Forward?</p>
-          <h2 className="text-display-md text-navy font-bold mb-12">
+          <p className="label mb-4" data-rise>What Do You Need To Move Forward?</p>
+          <h2 className="text-display-lg text-navy font-bold mb-10 md:mb-14" data-rise>
             Find the right starting point.
           </h2>
-          <div className="grid md:grid-cols-2 gap-12">
+          <ul className="border-b border-navy/20" data-rows>
             {[
               {
                 title: "A website that helps people choose you.",
@@ -131,22 +131,24 @@ export default function Home() {
                 label: "See How We Teach It",
               },
             ].map((item) => (
-              <div key={item.title} className="border-t border-navy/20 pt-7">
-                <h3 className="text-navy font-bold text-2xl mb-4">
+              <li key={item.title} className="ds-row border-navy/20 group">
+                <h3 className="ds-row-title text-navy group-hover:text-red md:group-hover:translate-x-2">
                   {item.title}
                 </h3>
-                <p className="text-navy/85 leading-relaxed text-lg mb-5">
-                  {item.body}
-                </p>
-                <Link
-                  href={item.href}
-                  className="text-navy font-semibold underline underline-offset-4"
-                >
-                  {item.label} →
-                </Link>
-              </div>
+                <div className="ds-row-body">
+                  <p className="text-navy/85 mb-4">
+                    {item.body}
+                  </p>
+                  <Link
+                    href={item.href}
+                    className="text-navy font-semibold underline underline-offset-4 hover:text-red transition-colors"
+                  >
+                    {item.label} →
+                  </Link>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
           <Link
             href="/services/charlotte/business-automation"
             className="inline-block text-navy font-semibold underline underline-offset-4 mt-12"
@@ -157,11 +159,11 @@ export default function Home() {
       </section>
       <section className="bg-navy py-20 md:py-28 relative overflow-hidden">
         <FlowerWatermark className="w-[520px] md:w-[700px] -left-36 md:-left-44 -bottom-40 text-cream opacity-[0.04]" />
-        <div className="relative z-10 section-padding max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-          <h2 className="text-display-md text-cream font-bold">
+        <div className="relative z-10 section-padding max-w-7xl mx-auto ds-split">
+          <h2 className="ds-head text-display-lg text-cream font-bold" data-rise>
             One partner from the idea to the finished work.
           </h2>
-          <div className="text-cream/80 text-lg leading-relaxed">
+          <div className="ds-body text-cream/80 text-lg leading-relaxed" data-rise>
             <p>
               You should not have to explain your business again every time a
               project moves from strategy to design to development. We connect
@@ -185,29 +187,29 @@ export default function Home() {
       </section>
       <section className="bg-cream py-20 md:py-28">
         <div className="relative z-10 section-padding max-w-7xl mx-auto">
-          <p className="label mb-4">From First Conversation To Launch</p>
-          <h2 className="text-display-md text-navy font-bold mb-10">
+          <p className="label mb-4" data-rise>From First Conversation To Launch</p>
+          <h2 className="text-display-lg text-navy font-bold mb-10 md:mb-14" data-rise>
             Know what happens next.
           </h2>
-          <div className="grid md:grid-cols-3 gap-10">
+          <ol className="border-b border-navy/20" data-rows>
             {projectSteps.map((step) => (
-              <div key={step.title}>
-                <h3 className="text-navy text-xl font-bold mb-4">
+              <li key={step.title} className="ds-row border-navy/20">
+                <h3 className="ds-row-title text-navy">
                   {step.title}
                 </h3>
-                <p className="text-navy/85 leading-relaxed">
+                <p className="ds-row-body text-navy/85">
                   {step.description}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
       <HomeStatement />
       <section className="bg-navy py-20 md:py-28 relative overflow-hidden">
         <FlowerWatermark className="w-[480px] md:w-[640px] left-1/2 -translate-x-1/2 -bottom-56 text-cream opacity-[0.05]" />
         <div className="relative z-10 section-padding max-w-4xl mx-auto">
-          <h2 className="text-display-md text-cream font-bold mb-6">
+          <h2 className="text-display-lg text-cream font-bold mb-6" data-rise>
             Let’s make the next step clear.
           </h2>
           <p className="text-cream/80 text-lg max-w-2xl mb-8">

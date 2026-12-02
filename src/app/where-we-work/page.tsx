@@ -27,21 +27,23 @@ export default function WhereWeWorkPage() {
             Start a Project
           </Link>
         </header>
-        <section className="grid md:grid-cols-2 gap-x-10 gap-y-10 mb-20">
+        <ul className="border-b border-cream/20 mb-20" data-rows>
           {places.map((p) => (
-            <div key={p.name} className="border-t border-cream/20 pt-6">
-              <h2 className="text-2xl font-bold mb-3">{p.name}</h2>
-              <p className="text-cream/75 leading-relaxed mb-4">{p.body}</p>
+            <li key={p.name} className="ds-row border-cream/20">
+              <h2 className="ds-row-title">{p.name}</h2>
+              <div className="ds-row-body">
+              <p className="text-cream/75 mb-4">{p.body}</p>
               {p.href && (
-                <Link href={p.href} className="text-cream underline underline-offset-4">
+                <Link href={p.href} className="text-cream underline underline-offset-4 hover:text-cream/70 transition-colors">
                   {p.cta} →
                 </Link>
               )}
-            </div>
+              </div>
+            </li>
           ))}
-        </section>
+        </ul>
         <section className="bg-navy p-8 md:p-12">
-          <h2 className="text-display-sm font-bold mb-6">Start with the project you have in mind.</h2>
+          <h2 className="text-display-md font-bold mb-6" data-rise>Start with the project you have in mind.</h2>
           <Link href="/contact" className="btn-primary">
             Start a Project
           </Link>

@@ -36,28 +36,28 @@ export default function LocationServices({
         </header>
         {events && events.length > 0 && (
           <section className="mb-20">
-            <h2 className="text-display-sm font-bold mb-10">
+            <h2 className="text-display-lg font-bold mb-10 md:mb-14" data-rise>
               Work in {city}.
             </h2>
             {places.map((place) => (
               <div key={place || "all"} className="mb-10 last:mb-0">
                 {place && <p className="label-light mb-5">{place}</p>}
-                <div className="grid md:grid-cols-2 gap-x-10 gap-y-8">
+                <ul className="border-b border-cream/20" data-rows>
                   {events
                     .filter((e) => (e.place ?? "") === place)
                     .map((e) => (
-                      <div key={e.title} className="border-t border-cream/20 pt-6">
-                        <h3 className="text-2xl font-bold mb-3">{e.title}</h3>
-                        <p className="text-cream/75 leading-relaxed">{e.detail}</p>
-                      </div>
+                      <li key={e.title} className="ds-row border-cream/20">
+                        <h3 className="ds-row-title">{e.title}</h3>
+                        <p className="ds-row-body text-cream/75">{e.detail}</p>
+                      </li>
                     ))}
-                </div>
+                </ul>
               </div>
             ))}
           </section>
         )}
         <section className="mb-20">
-          <h2 className="text-display-sm font-bold mb-6">
+          <h2 className="text-display-md font-bold mb-6" data-rise>
             Explore the work before we talk.
           </h2>
           <p className="text-cream/75 text-lg max-w-3xl mb-6">
@@ -79,26 +79,26 @@ export default function LocationServices({
           />
         </section>
         <section className="mb-20">
-          <h2 className="text-display-sm font-bold mb-10">
+          <h2 className="text-display-lg font-bold mb-10 md:mb-14" data-rise>
             What we can build together.
           </h2>
-          <div className="grid md:grid-cols-2 gap-10">
+          <ul className="border-b border-cream/20" data-rows>
             {services.map((service) => (
-              <div key={service.id} className="border-t border-cream/20 pt-6">
-                <h3 className="text-2xl font-bold mb-4">
+              <li key={service.id} className="ds-row border-cream/20 group">
+                <h3 className="ds-row-title group-hover:text-cream/70 md:group-hover:translate-x-2">
                   <Link href={`/services#${service.id}`}>
                     {service.title} →
                   </Link>
                 </h3>
-                <p className="text-cream/75 leading-relaxed">
+                <p className="ds-row-body text-cream/75">
                   {service.description}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
         <section className="bg-navy p-8 md:p-12">
-          <h2 className="text-display-sm font-bold mb-6">
+          <h2 className="text-display-md font-bold mb-6" data-rise>
             Start with the project you have in mind.
           </h2>
           <p className="text-cream/75 text-lg max-w-3xl mb-8">
