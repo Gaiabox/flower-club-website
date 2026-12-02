@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
  *  [data-statement]   words brighten one by one as you scroll (scrubbed)
  *  [data-rise]        blocks fade up as they enter
  *  [data-count]       numbers count up once
- *  [data-rail-in]     photo rails slide in from the right
+ *  [data-parallax]    photos drift inside their frames as you scroll
  * Everything is skipped when the visitor prefers reduced motion.
  */
 export default function AboutMotion() {
@@ -51,15 +51,17 @@ export default function AboutMotion() {
         });
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-rail-in]").forEach((el) => {
-        gsap.from(el.querySelectorAll("[data-rail-card]"), {
-          x: 120,
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-        });
+      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { yPercent: -6, scale: 1.12 },
+          {
+            yPercent: 6,
+            scale: 1.12,
+            ease: "none",
+            scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+          },
+        );
       });
 
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {

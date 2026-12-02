@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import FlowerWatermark from "@/components/FlowerWatermark";
 import { FounderSchema } from "@/components/JsonLd";
 import AboutMotion from "@/components/about/AboutMotion";
 import Capabilities from "@/components/about/Capabilities";
-import PhotoRail, { type RailPhoto } from "@/components/about/PhotoRail";
+import PhotoMarquee, { type RailPhoto } from "@/components/about/PhotoMarquee";
 import ProcessList from "@/components/about/ProcessList";
 import { buildMeta, FOUNDER } from "@/lib/seo";
 
@@ -37,6 +38,7 @@ const process: [string, string][] = [
 ];
 
 const capabilities = [
+  ["Brand activations and events", "I’ve planned and run live brand experiences, from venue promotions to an 18-city Courvoisier program with Def Jam Recordings. I bring that same eye for what people feel and remember to every project."],
   ["Strategy and research", "I use AI to study customers, markets, competitors, and ideas. Then I turn what I learn into positioning, plans, and outreach."],
   ["Social media and video", "I plan the story, write the scripts, edit video, and create social content. I connect AI to professional editing software, then shape the pace, sound, captions, color, and feel."],
   ["Brand and graphic design", "I create identities, campaign graphics, flyers, posters, images, and motion. AI helps me explore more ideas. My eye for detail decides what makes the cut."],
@@ -48,42 +50,51 @@ const capabilities = [
   ["Training and troubleshooting", "I show clients what each tool does, how it fits into their work, and what to do when something goes wrong."],
 ];
 
+
 const IMG = "/assets/images/about";
+const SITE = "/assets/images";
 
-/** Photos from live brand activations James produced. Not AI-generated. */
-const capabilityPhotos: [string, string][] = [
-  [`${IMG}/courvoisier-runway-crowd.jpg`, "Guests packed along the fence at a rainy Courvoisier runway activation"],
-  [`${IMG}/courvoisier-performer.jpg`, "Performer on stage at a Courvoisier activation"],
-  [`${IMG}/courvoisier-women-in-radio.jpg`, "Courvoisier Women in Radio dinner graphic"],
-  [`${IMG}/makers-mark-table.jpg`, "Maker’s Mark bottles and fresh flowers set on a red table"],
-  [`${IMG}/makers-mark-gallery.jpg`, "Black-and-white photo gallery at a Maker’s Mark event"],
-  [`${IMG}/skillosophy-painting.jpg`, "Artist painting a live mural at a Skillosophy event"],
-  [`${IMG}/makers-mark-bottle-wall.jpg`, "Shelves of Maker’s Mark bottles behind the bar"],
-  [`${IMG}/makers-mark-bartender.jpg`, "Bartender pouring a Maker’s Mark cocktail"],
-  [`${IMG}/courvoisier-panel.jpg`, "Panel discussion on stage at a Courvoisier Women in Radio event"],
+/** Real work from each discipline, shown beside "What I bring to the work." */
+const capabilityMedia: { image: string; alt: string; fit?: "cover" | "contain" }[] = [
+  { image: `${IMG}/courvoisier-stage.jpg`, alt: "Performer on the Courvoisier stage at a live brand activation" },
+  { image: `${SITE}/fire-ash-cigar-carts.jpg`, alt: "Fire & Ash Cigar Carts website, part of a full strategy and marketing build", fit: "contain" },
+  { image: `${SITE}/ai-animation-hero-thumb.jpg`, alt: "Still from an AI video spot set in New York" },
+  { image: `${SITE}/bean-locks.jpg`, alt: "Bean Locks logo and brand identity", fit: "contain" },
+  { image: `${SITE}/email-platform-create-campaign.jpg`, alt: "Create campaign screen in The Flower Club email platform", fit: "contain" },
+  { image: `${SITE}/fire-ash-events.jpg`, alt: "Fire & Ash events page built for search and inquiries", fit: "contain" },
+  { image: `${SITE}/jade-lilly-website.jpg`, alt: "Jade Lilly website, a digital world for an experiential artist" },
+  { image: `${SITE}/rsk-automotive.jpg`, alt: "RSK Automotive rental site connected to the booking and agreement system", fit: "contain" },
+  { image: `${SITE}/3d-animation-thumb.jpg`, alt: "Still from a 3D animated piece made with AI tools" },
+  { image: `${IMG}/courvoisier-panel.jpg`, alt: "Panel discussion on stage at a Courvoisier Women in Radio event" },
 ];
 
-const heroRail: RailPhoto[] = [
-  { src: "/assets/images/james-highsmith.jpg", alt: "James Highsmith, founder of The Flower Club", caption: "James Highsmith", shape: "tall", priority: true },
-  { src: `${IMG}/courvoisier-stage.jpg`, alt: "Performer on the Courvoisier stage at a live music activation", caption: "Courvoisier", shape: "wide", priority: true },
+/** Photos from live brand activations. Not AI-generated. */
+const rowOne: RailPhoto[] = [
+  { src: `${IMG}/courvoisier-stage.jpg`, alt: "Performer on the Courvoisier stage at a live music activation", caption: "Courvoisier", shape: "wide" },
+  { src: `${SITE}/popeyes-wing-truck-tour.jpg`, alt: "Guests at the Popeyes wing truck tour", caption: "Popeyes", shape: "wide" },
   { src: `${IMG}/makers-mark-concert-stage.jpg`, alt: "Stage lights over a packed concert crowd at a Maker’s Mark activation", caption: "Maker’s Mark", shape: "wide" },
+  { src: `${IMG}/courvoisier-bottle-service.jpg`, alt: "Courvoisier bottles on ice in a lit bucket", caption: "Courvoisier", shape: "tall" },
+  { src: `${SITE}/redbull-daysnatchers.jpg`, alt: "Guest at a Red Bull outdoor brand activation", caption: "Red Bull", shape: "wide" },
   { src: `${IMG}/courvoisier-runway-rain.jpg`, alt: "Model walking an outdoor runway in the rain at a Courvoisier activation", caption: "Courvoisier", shape: "wide" },
-  { src: `${IMG}/courvoisier-cocktail-tray.jpg`, alt: "Lit Courvoisier cocktail tray at a nightlife event", caption: "Courvoisier", shape: "wide" },
-  { src: `${IMG}/skillosophy-mural.jpg`, alt: "Finished live mural at a Skillosophy event", caption: "Skillosophy", shape: "wide" },
+  { src: `${SITE}/febreze.jpg`, alt: "Guests on a flower-covered bench at a Febreze outdoor activation", caption: "Febreze", shape: "wide" },
+  { src: `${IMG}/skillosophy-mural.jpg`, alt: "Finished live mural at Skillosophy presented by Effen Vodka", caption: "Skillosophy × Effen Vodka", shape: "wide" },
+  { src: `${IMG}/makers-mark-braiding.jpg`, alt: "Live hair braiding at a Maker’s Mark culture event", caption: "Maker’s Mark", shape: "tall" },
+  { src: `${SITE}/bacardi.jpg`, alt: "Guests toasting with gold cups at a Bacardi brand activation", caption: "Bacardi", shape: "wide" },
   { src: `${IMG}/makers-mark-crowd-lights.jpg`, alt: "Concert crowd holding up phone lights at a Maker’s Mark activation", caption: "Maker’s Mark", shape: "wide" },
-  { src: `${IMG}/courvoisier-lounge.jpg`, alt: "White lounge set with plants and string lights at a Courvoisier event", caption: "Courvoisier", shape: "wide" },
 ];
 
-const careerRail: RailPhoto[] = [
-  { src: `${IMG}/courvoisier-bottle-service.jpg`, alt: "Courvoisier bottles on ice in a lit bucket", caption: "Courvoisier", shape: "tall" },
+const rowTwo: RailPhoto[] = [
   { src: `${IMG}/makers-mark-red-table.jpg`, alt: "Roses and Maker’s Mark bottles on a red table", caption: "Maker’s Mark", shape: "wide" },
-  { src: `${IMG}/makers-mark-braiding.jpg`, alt: "Live hair braiding at a Maker’s Mark culture event", caption: "Maker’s Mark", shape: "tall" },
-  { src: `${IMG}/courvoisier-garden-stage.jpg`, alt: "Warm garden stage and crowd at a Courvoisier event", caption: "Courvoisier", shape: "wide" },
-  { src: `${IMG}/skillosophy-crew.jpg`, alt: "Guests posing in front of a live mural at a Skillosophy event", caption: "Skillosophy", shape: "wide" },
+  { src: `${IMG}/courvoisier-lounge.jpg`, alt: "White lounge set with plants and string lights at a Courvoisier event", caption: "Courvoisier", shape: "wide" },
+  { src: `${SITE}/popeyes-community.jpg`, alt: "Love That Chicken installation at a Popeyes homecoming activation", caption: "Popeyes", shape: "wide" },
   { src: `${IMG}/courvoisier-service.jpg`, alt: "Server carrying a lit tray of Courvoisier cocktails", caption: "Courvoisier", shape: "tall" },
+  { src: `${SITE}/liquiddeath.jpg`, alt: "Guests celebrating at a Liquid Death activation", caption: "Liquid Death", shape: "wide" },
+  { src: `${IMG}/skillosophy-crew.jpg`, alt: "Guests posing in front of a live mural at Skillosophy presented by Effen Vodka", caption: "Skillosophy × Effen Vodka", shape: "wide" },
   { src: `${IMG}/makers-mark-dinner-crowd.jpg`, alt: "Full room under a chandelier at a Maker’s Mark dinner", caption: "Maker’s Mark", shape: "wide" },
-  { src: `${IMG}/makers-mark-tray.jpg`, alt: "A Maker’s Mark bottle on a wooden tray at the bar", caption: "Maker’s Mark", shape: "wide" },
+  { src: `${IMG}/courvoisier-cocktail-tray.jpg`, alt: "Lit Courvoisier cocktail tray at a nightlife event", caption: "Courvoisier", shape: "wide" },
+  { src: `${IMG}/makers-mark-bartender.jpg`, alt: "Bartender pouring a Maker’s Mark cocktail", caption: "Maker’s Mark", shape: "tall" },
   { src: `${IMG}/makers-mark-floor-art.jpg`, alt: "Guests looking over colorful art laid out on the floor at a Maker’s Mark event", caption: "Maker’s Mark", shape: "wide" },
+  { src: `${IMG}/courvoisier-garden-stage.jpg`, alt: "Warm garden stage and crowd at a Courvoisier event", caption: "Courvoisier", shape: "wide" },
 ];
 
 /** Splits text into word spans so AboutMotion can brighten them on scroll. */
@@ -99,6 +110,16 @@ function Words({ text }: { text: string }) {
   );
 }
 
+/** Small chapter marker so the page reads as one story. */
+function Chapter({ children, light = false }: { children: string; light?: boolean }) {
+  return (
+    <p className={`flex items-center gap-3 mb-8 ${light ? "label-light" : "label"}`} data-rise>
+      <span aria-hidden className="block w-8 h-[2px] bg-red" />
+      {children}
+    </p>
+  );
+}
+
 const headline = "Big-brand thinking. Built for businesses doing it themselves.";
 
 export default function AboutPage() {
@@ -107,8 +128,8 @@ export default function AboutPage() {
       <FounderSchema />
       <AboutMotion />
 
-      {/* Hero: oversized headline, then the photo rail */}
-      <section className="pt-36 md:pt-44 pb-16 md:pb-24">
+      {/* Who I am */}
+      <section className="pt-32 md:pt-40 pb-16 md:pb-24">
         <div className="section-padding">
           <p className="label mb-6">About James Highsmith</p>
           <h1 className="text-[clamp(2.75rem,8.4vw,9.5rem)] font-bold leading-[0.92] tracking-[-0.035em] max-w-[15ch]">
@@ -121,95 +142,124 @@ export default function AboutPage() {
               </span>
             ))}
           </h1>
-        </div>
 
-        <div className="mt-14 md:mt-20" data-rail-in>
-          <PhotoRail photos={heroRail} label="Photos from James’s brand activations" />
-        </div>
-
-        <div className="section-padding mt-14 md:mt-20 grid md:grid-cols-12 gap-8">
-          <p className="md:col-span-5 lg:col-span-4 text-xl text-navy/85 leading-relaxed" data-rise>
-            I’m James Highsmith, founder of The Flower Club. I’ve
-            spent more than 15 years in marketing and sales, from local
-            venues to national brands to a technology startup.
-          </p>
-          <div className="md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8 flex flex-wrap content-start gap-x-8 gap-y-4 font-semibold text-lg" data-rise>
-            <Link href="#case-studies" className="underline underline-offset-4 hover:text-red transition-colors">
-              See the Work →
-            </Link>
-            <a
-              href={FOUNDER.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline underline-offset-4 hover:text-red transition-colors"
-            >
-              Connect on LinkedIn ↗
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+          <div className="mt-10 md:mt-14 grid md:grid-cols-12 gap-10 md:gap-10 items-end">
+            <div className="md:col-span-5 lg:col-span-4 relative aspect-[4/5] overflow-hidden bg-navy/10">
+              <div data-parallax className="absolute inset-0">
+                <Image
+                  src="/assets/images/james-highsmith.jpg"
+                  alt="James Highsmith, founder of The Flower Club"
+                  fill
+                  priority
+                  sizes="(max-width: 767px) 100vw, 34vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+            <div className="md:col-span-6 md:col-start-7 lg:col-span-6 lg:col-start-7">
+              <div className="space-y-5 text-xl md:text-2xl text-navy/85 leading-relaxed" data-rise>
+                <p>
+                  I’m James Highsmith, founder of The Flower Club. I’ve
+                  spent more than 15 years in marketing and sales, from local
+                  venues to national brands to a technology startup.
+                </p>
+                <p>
+                  Today, AI runs through all of my work, from the first research to
+                  the final line of code. My taste, experience, and skills decide
+                  what’s worth making.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-x-8 gap-y-4 mt-9 font-semibold text-lg" data-rise>
+                <Link href="#case-studies" className="underline underline-offset-4 hover:text-red transition-colors">
+                  See the Work →
+                </Link>
+                <a
+                  href={FOUNDER.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-red transition-colors"
+                >
+                  Connect on LinkedIn ↗
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Statement */}
-      <section className="pb-20 md:pb-32">
-        <div className="section-padding">
-          <p data-statement className="text-[clamp(1.75rem,4.4vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.02em] max-w-[22ch]">
-            <Words text="Today, AI runs through all of my work, from the first research to the final line of code. My taste, experience, and skills decide what’s worth making." />
-          </p>
-        </div>
-      </section>
-
-      {/* Career story */}
+      {/* At a glance */}
       <section className="pb-16 md:pb-24">
-        <div className="section-padding grid md:grid-cols-12 gap-8 md:gap-10 border-t border-navy/20 pt-10">
-          <h2 className="md:col-span-5 text-display-md font-bold" data-rise>I learned how brands get chosen.</h2>
-          <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
-            <p>
-              I started in Tallahassee, running promotions and event
-              programming for two venues. In New York, I worked with accounts
-              at MillerCoors, led brand campaigns at an agency, then joined
-              Beam Suntory.
-            </p>
-            <p>
-              At Beam Suntory, I was Multicultural Marketing Manager and Key
-              Account Manager, then U.S. Commercial Sales Manager for
-              Maker’s Mark. My work also covered Courvoisier, Jim Beam,
-              and Hornitos. I built and ran an 18-city Courvoisier program with
-              Def Jam Recordings, which earned the Global Brand Icon Award.
-            </p>
-            <p>
-              Later, as an Account Director at Society Global, I directed
-              campaigns for brands including P&amp;G, Amazon, Walmart,
-              Paramount, Red Bull, Chevrolet, Meta, Bacardi, and Rémy Martin.
-            </p>
+        <div className="section-padding">
+          <div className="border-t border-navy/20 pt-10">
+            <Chapter>At a glance</Chapter>
+          </div>
+          <h2 className="text-display-md font-bold mb-8 md:mb-10" data-rise>
+            What I bring to the work.
+          </h2>
+          <Capabilities
+            items={capabilities.map(([title, detail], i) => ({
+              title,
+              detail,
+              ...capabilityMedia[i],
+            }))}
+          />
+        </div>
+      </section>
+
+      {/* Chapter 1: where I started */}
+      <section className="pb-16 md:pb-20">
+        <div className="section-padding border-t border-navy/20 pt-10">
+          <Chapter>The full story: where I started</Chapter>
+          <div className="grid md:grid-cols-12 gap-8 md:gap-10">
+            <h2 className="md:col-span-5 text-display-md font-bold" data-rise>I learned how brands get chosen.</h2>
+            <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
+              <p>
+                I started in Tallahassee, running promotions and event
+                programming for two venues. In New York, I worked with accounts
+                at MillerCoors, led brand campaigns at an agency, then joined
+                Beam Suntory.
+              </p>
+              <p>
+                At Beam Suntory, I was Multicultural Marketing Manager and Key
+                Account Manager, then U.S. Commercial Sales Manager for
+                Maker’s Mark. My work also covered Courvoisier, Jim Beam,
+                and Hornitos. I built and ran an 18-city Courvoisier program with
+                Def Jam Recordings, which earned the Global Brand Icon Award.
+              </p>
+              <p>
+                Later, as an Account Director at Society Global, I directed
+                campaigns for brands including P&amp;G, Amazon, Walmart,
+                Paramount, Red Bull, Chevrolet, Meta, Bacardi, and Rémy Martin.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="pb-20 md:pb-28" data-rail-in>
-        <PhotoRail photos={careerRail} label="More photos from Maker’s Mark, Courvoisier, and Skillosophy activations" />
+      <section className="pb-14 md:pb-20 space-y-8 md:space-y-10">
+        <PhotoMarquee photos={rowOne} label="Photos from live brand activations" direction="left" eager />
+        <PhotoMarquee photos={rowTwo} label="More photos from live brand activations" direction="right" speed={30} />
       </section>
 
-      {/* Big numbers */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-14 md:pb-20">
         <dl className="section-padding grid sm:grid-cols-2 gap-10 md:gap-16">
           <div className="flex flex-col-reverse justify-end border-t-2 border-red pt-5" data-rise>
             <dt className="text-lg text-navy/85 mt-3">Years in marketing and sales</dt>
-            <dd className="text-[clamp(5rem,14vw,13rem)] font-bold leading-[0.85] tracking-[-0.04em]">
+            <dd className="text-[clamp(4rem,11vw,10rem)] font-bold leading-[0.85] tracking-[-0.04em]">
               <span data-count="15" data-suffix="+" className="tabular-nums">15+</span>
             </dd>
           </div>
           <div className="flex flex-col-reverse justify-end border-t-2 border-red pt-5" data-rise>
             <dt className="text-lg text-navy/85 mt-3">Cities in the Courvoisier and Def Jam program</dt>
-            <dd className="text-[clamp(5rem,14vw,13rem)] font-bold leading-[0.85] tracking-[-0.04em]">
+            <dd className="text-[clamp(4rem,11vw,10rem)] font-bold leading-[0.85] tracking-[-0.04em]">
               <span data-count="18" className="tabular-nums">18</span>
             </dd>
           </div>
         </dl>
       </section>
 
-      {/* Teaching */}
-      <section className="pb-20 md:pb-28">
+      <section className="pb-14 md:pb-20">
         <div className="section-padding grid md:grid-cols-12 gap-8 md:gap-10 border-t border-navy/20 pt-10">
           <h2 className="md:col-span-5 text-display-md font-bold" data-rise>I learned that good ideas need good teaching.</h2>
           <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
@@ -228,11 +278,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Gaia */}
-      <section className="bg-navy text-cream py-20 md:py-32 relative overflow-hidden">
+      {/* Bridge */}
+      <section className="pb-16 md:pb-24">
+        <div className="section-padding">
+          <p data-statement className="text-[clamp(1.75rem,4.4vw,4.5rem)] font-bold leading-[1.08] tracking-[-0.02em] max-w-[24ch]">
+            <Words text="Live events, brand campaigns, video, design, and sales taught me what makes people choose a brand. AI is how I take it further." />
+          </p>
+        </div>
+      </section>
+
+      {/* Chapter 2: where AI came in */}
+      <section className="bg-navy text-cream py-16 md:py-24 relative overflow-hidden">
         <FlowerWatermark className="w-[520px] md:w-[700px] -right-40 -top-40 text-cream opacity-[0.04]" />
         <div className="relative z-10 section-padding">
-          <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-16 md:mb-24">
+          <Chapter light>Where AI came in</Chapter>
+          <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-16">
             <h2 className="md:col-span-5 text-display-lg font-bold" data-rise>At Gaia, I put AI to work.</h2>
             <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-cream/85 leading-relaxed" data-rise>
               <p>
@@ -276,46 +336,46 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Now / case studies */}
-      <section className="py-20 md:py-32">
-        <div className="section-padding grid md:grid-cols-12 gap-8 md:gap-10">
-          <h2 className="md:col-span-5 text-display-md font-bold" data-rise>Now I build it for other businesses.</h2>
-          <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
-            <p>
-              I’ve helped people across industries, including country club owners, custom golf cart
-              manufacturers, rental car companies, art galleries, museums,
-              athletes, hair companies, promotional companies, universities,
-              and startups.
-            </p>
-            <p>
-              Some need a clearer strategy, or a brand people remember. Some
-              need steady marketing, or a better way to get found. Others
-              need a website or a system that keeps work moving.
-              Often, they need all of it to work together.
-            </p>
-            <p>
-              I work with clients on individual projects and ongoing monthly
-              work. I can move from the big idea to the smallest detail
-              without losing the story.
-            </p>
+      {/* Chapter 3: what I do now */}
+      <section className="py-16 md:py-24">
+        <div className="section-padding">
+          <Chapter>What I do now</Chapter>
+          <div className="grid md:grid-cols-12 gap-8 md:gap-10">
+            <h2 className="md:col-span-5 text-display-md font-bold" data-rise>Now I build it for other businesses.</h2>
+            <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
+              <p>
+                I’ve helped people across industries, including country club owners, custom golf cart
+                manufacturers, rental car companies, art galleries, museums,
+                athletes, hair companies, promotional companies, universities,
+                and startups.
+              </p>
+              <p>
+                Some need a clearer strategy, or a brand people remember. Some
+                need steady marketing, or a better way to get found. Others
+                need a website or a system that keeps work moving.
+                Often, they need all of it to work together.
+              </p>
+              <p>
+                I work with clients on individual projects and ongoing monthly
+                work. I can move from the big idea to the smallest detail
+                without losing the story.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="section-padding mt-20 md:mt-28">
+        <div className="section-padding mt-14 md:mt-20">
           <h2 id="case-studies" className="scroll-mt-28 text-display-lg font-bold mb-10 md:mb-14" data-rise>
             The work speaks for itself.
           </h2>
           <ul className="border-b border-navy/20">
-            {caseStudies.map(([client, line, href], i) => (
+            {caseStudies.map(([client, line, href]) => (
               <li key={href} className="border-t border-navy/20">
                 <Link
                   href={href}
                   className="group relative grid md:grid-cols-12 gap-3 md:gap-10 items-baseline py-8 md:py-10"
                 >
-                  <span className="hidden md:block md:col-span-1 font-mono text-sm text-navy/50 tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="md:col-span-5 text-[clamp(1.75rem,3.6vw,3.25rem)] font-bold leading-[1] tracking-[-0.02em] transition-[color,transform] duration-300 ease-out group-hover:text-red md:group-hover:translate-x-3">
+                  <h3 className="md:col-span-6 text-[clamp(1.75rem,3.6vw,3.25rem)] font-bold leading-[1] tracking-[-0.02em] transition-[color,transform] duration-300 ease-out group-hover:text-red md:group-hover:translate-x-3">
                     {client}
                   </h3>
                   <p className="md:col-span-5 text-lg text-navy/85 leading-relaxed">
@@ -335,82 +395,65 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Budget + marketing engineer */}
-      <section className="pb-20 md:pb-28">
-        <div className="section-padding space-y-16 md:space-y-24">
-          <div className="grid md:grid-cols-12 gap-8 md:gap-10 border-t border-navy/20 pt-10">
-            <h2 className="md:col-span-5 text-display-md font-bold" data-rise>You don’t need an enterprise budget to start.</h2>
-            <p className="md:col-span-6 md:col-start-7 text-lg text-navy/85 leading-relaxed" data-rise>
-              I learned to do a lot of this on $20 plans. Before adding another
-              tool, I look at what you already have and what the job really
-              needs. Some projects need more, and I’ll tell you when yours
-              does.
-            </p>
+      {/* Chapter 4: how I work */}
+      <section className="pb-16 md:pb-24">
+        <div className="section-padding">
+          <div className="border-t border-navy/20 pt-10">
+            <Chapter>How I work</Chapter>
           </div>
-          <div className="grid md:grid-cols-12 gap-8 md:gap-10 border-t border-navy/20 pt-10">
-            <h2 className="md:col-span-5 text-display-md font-bold" data-rise>Some people call this a marketing engineer.</h2>
-            <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
-              <p>
-                I can go from customer research to a campaign, from a video edit
-                to an email template, or from a search strategy to the code
-                behind a website. I see how it all connects.
+          <div className="space-y-12 md:space-y-16">
+            <div className="grid md:grid-cols-12 gap-8 md:gap-10">
+              <h2 className="md:col-span-5 text-display-md font-bold" data-rise>You don’t need an enterprise budget to start.</h2>
+              <p className="md:col-span-6 md:col-start-7 text-lg text-navy/85 leading-relaxed" data-rise>
+                I learned to do a lot of this on $20 plans. Before adding another
+                tool, I look at what you already have and what the job really
+                needs. Some projects need more, and I’ll tell you when yours
+                does.
               </p>
-              <p>
-                I’m in the code, too. I use Codex, ChatGPT, and Claude to build,
-                solve problems, and test, and I make changes in the code
-                myself. AI gives me more range. It can’t replace taste,
-                judgment, or knowing your customer.
-              </p>
+            </div>
+            <div className="grid md:grid-cols-12 gap-8 md:gap-10 border-t border-navy/20 pt-10">
+              <h2 className="md:col-span-5 text-display-md font-bold" data-rise>Some people call this a marketing engineer.</h2>
+              <div className="md:col-span-6 md:col-start-7 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
+                <p>
+                  I can go from customer research to a campaign, from a video edit
+                  to an email template, or from a search strategy to the code
+                  behind a website. I see how it all connects.
+                </p>
+                <p>
+                  I’m in the code, too. I use Codex, ChatGPT, and Claude to build,
+                  solve problems, and test, and I make changes in the code
+                  myself. AI gives me more range. It can’t replace taste,
+                  judgment, or knowing your customer.
+                </p>
+              </div>
+            </div>
+            <div className="border-t border-navy/20 pt-10">
+              <div className="grid md:grid-cols-12 gap-8 md:gap-10 mb-12 md:mb-16">
+                <h2 className="md:col-span-6 text-display-md font-bold" data-rise>
+                  I direct the work from the first reference to the final detail.
+                </h2>
+                <div className="md:col-span-5 md:col-start-8 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
+                  <p>
+                    You can use the same AI tools I use. You can’t download my
+                    experience. More than 15 years in marketing and sales built
+                    the taste, skill, and judgment I bring to every project. My
+                    experience leads, and the tools follow.
+                  </p>
+                  <Link
+                    href="/services/ai-video-creative"
+                    className="inline-block font-semibold underline underline-offset-4 hover:text-red transition-colors"
+                  >
+                    AI video &amp; creative direction →
+                  </Link>
+                </div>
+              </div>
+              <ProcessList steps={process} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="pb-20 md:pb-32">
-        <div className="section-padding">
-          <div className="grid md:grid-cols-12 gap-8 md:gap-10 border-t border-navy/20 pt-10 mb-12 md:mb-16">
-            <h2 className="md:col-span-6 text-display-md font-bold" data-rise>
-              I direct the work from the first reference to the final detail.
-            </h2>
-            <div className="md:col-span-5 md:col-start-8 space-y-5 text-lg text-navy/85 leading-relaxed" data-rise>
-              <p>
-                You can use the same AI tools I use. You can’t download my
-                experience. More than 15 years in marketing and sales built
-                the taste, skill, and judgment I bring to every project. My
-                experience leads, and the tools follow.
-              </p>
-              <Link
-                href="/services/ai-video-creative"
-                className="inline-block font-semibold underline underline-offset-4 hover:text-red transition-colors"
-              >
-                AI video &amp; creative direction →
-              </Link>
-            </div>
-          </div>
-          <ProcessList steps={process} />
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section className="pb-20 md:pb-32">
-        <div className="section-padding">
-          <h2 className="text-display-lg font-bold mb-10 lg:mb-4 border-t border-navy/20 pt-10" data-rise>
-            What I bring to the work.
-          </h2>
-          <Capabilities
-            items={capabilities.map(([title, detail], i) => ({
-              title,
-              detail,
-              image: capabilityPhotos[i][0],
-              alt: capabilityPhotos[i][1],
-            }))}
-          />
-        </div>
-      </section>
-
-      {/* Education */}
-      <section className="pb-20 md:pb-32">
+      <section className="pb-16 md:pb-24">
         <div className="section-padding grid md:grid-cols-12 gap-8 md:gap-10 border-t border-navy/20 pt-10">
           <h2 className="md:col-span-5 text-display-md font-bold" data-rise>Education and recognition.</h2>
           <ul className="md:col-span-6 md:col-start-7 text-lg text-navy/85" data-rise>
@@ -420,7 +463,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-navy text-cream py-20 md:py-32">
+      <section className="bg-navy text-cream py-16 md:py-24">
         <div className="section-padding">
           <h2 className="text-display-lg font-bold mb-8 max-w-[16ch]" data-rise>Tell me what’s getting in the way.</h2>
           <p className="text-cream/85 text-lg max-w-2xl mb-10">
