@@ -29,39 +29,39 @@ export default function NextSteps({
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
 
+  // Desktop with motion allowed gets the held stage
   useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) return;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       setPinned(true);
-      const st = ScrollTrigger.create({
-        trigger: section,
-        start: "top top",
-        end: () => `+=${window.innerHeight * 1.5}`,
-        pin: stage,
-        scrub: true,
-        onUpdate: (self) => setActive(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))),
-      });
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
       return () => {
-        st.kill();
         setPinned(false);
         setActive(0);
       };
     });
     return () => mm.revert();
-  }, [steps.length]);
+  }, []);
+
+  // The stage holds with CSS sticky inside a tall section, so nothing
+  // has to be measured ahead of time. Scroll position picks the step.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!pinned || !section) return;
+    const st = ScrollTrigger.create({
+      trigger: section,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => setActive(Math.min(steps.length - 1, Math.floor(self.progress * steps.length))),
+    });
+    ScrollTrigger.refresh();
+    return () => st.kill();
+  }, [pinned, steps.length]);
 
   return (
-    <section ref={sectionRef} className="bg-cream">
+    <section ref={sectionRef} className={`bg-cream ${pinned ? "relative h-[250vh]" : ""}`}>
       <div
-        ref={stageRef}
-        className={`section-padding max-w-7xl mx-auto ${pinned ? "h-screen flex flex-col justify-center pt-24 pb-10" : "py-20 md:py-28"}`}
+        className={`section-padding max-w-7xl mx-auto ${pinned ? "sticky top-0 h-screen flex flex-col justify-center pt-24 pb-10" : "py-20 md:py-28"}`}
       >
         <p className="label mb-4" data-rise>[ {label} ]</p>
         <h2 className="text-display-lg text-navy font-bold mb-10 md:mb-14" data-rise>
