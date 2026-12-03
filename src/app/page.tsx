@@ -8,6 +8,8 @@ import ClientTicker from "@/components/ClientTicker";
 import MobileWorkGallery from "@/components/MobileWorkGallery";
 import MobileHomeMotion from "@/components/MobileHomeMotion";
 import SelectedWork from "@/components/SelectedWork";
+import StartingPoints from "@/components/home/StartingPoints";
+import NextSteps from "@/components/home/NextSteps";
 import { projectSteps } from "@/lib/portfolio";
 export default function Home() {
   return (
@@ -86,69 +88,70 @@ export default function Home() {
           />
         </div>
       </section>
-      <section className="bg-cream py-20 md:py-28">
+      <section className="bg-cream py-20 md:py-28 overflow-hidden">
         <div className="relative z-10 section-padding max-w-7xl mx-auto">
-          <p className="label mb-4" data-rise>What Do You Need To Move Forward?</p>
-          <h2 className="text-display-lg text-navy font-bold mb-10 md:mb-14" data-rise>
-            Find the right starting point.
-          </h2>
-          <ul className="border-b border-navy/20" data-rows>
-            {[
+          <div className="grid md:grid-cols-12 gap-6 items-end mb-10 md:mb-6">
+            <div className="md:col-span-8">
+              <p className="label mb-4" data-rise>[ What Do You Need To Move Forward? ]</p>
+              <h2 className="text-display-lg text-navy font-bold" data-rise>
+                Find the right starting point.
+              </h2>
+            </div>
+            <p
+              className="md:col-span-4 md:text-right font-bold uppercase leading-[1] tracking-[-0.02em] text-[clamp(1.1rem,1.7vw,1.6rem)] text-navy"
+              data-rise
+            >
+              Pick one.
+              <br />
+              <span className="text-red whitespace-nowrap">(We connect the rest.)</span>
+            </p>
+          </div>
+          <StartingPoints
+            items={[
               {
                 title: "A website that helps people choose you.",
                 body: "Visitors should understand your offer, see why it matters, and know how to inquire. We write, design, and build that journey, including the forms and connections behind it.",
                 href: "/services/web-design",
+                name: "Web Design",
                 label: "Explore Web Design",
               },
               {
                 title: "A stronger brand from the first impression.",
                 body: "Bring your positioning, logo, typography, and marketing into one recognizable identity. We build the visual system and the assets you need to put it to work.",
                 href: "/services/brand-identity",
+                name: "Brand Design",
                 label: "Explore Brand Design",
               },
               {
                 title: "Less chasing. Clearer follow-up.",
                 body: "If inquiries sit unanswered or your team copies the same information between tools, we can build intake, follow-up, scheduling, and reporting workflows around that work.",
                 href: "/services/digital-employees",
+                name: "AI & Automation",
                 label: "Explore AI & Automation",
               },
               {
                 title: "Marketing that keeps you in front of people.",
                 body: "Bring strategy, social, weekly video, email, SEO, and AI search together. Every piece starts with the same idea, so your marketing feels connected wherever people find you.",
                 href: "/services#marketing-search",
+                name: "Marketing & Search",
                 label: "Explore Marketing & Search",
               },
               {
                 title: "Content people can experience.",
                 body: "Launch the idea through video, graphics, motion, and live activations. We guide the work from creative direction to finished assets.",
                 href: "/services#content-experiences",
+                name: "Content & Experiences",
                 label: "Explore Content & Experiences",
               },
               {
                 title: "A team that knows how to use it.",
                 body: "We teach you how to use what we build, work with the tools we introduce, and troubleshoot along the way. The know-how stays with your team.",
                 href: "/services/digital-employees#training",
+                name: "Training",
                 label: "See How We Teach It",
               },
-            ].map((item) => (
-              <li key={item.title} className="ds-row border-navy/20 group">
-                <h3 className="ds-row-title text-navy group-hover:text-red md:group-hover:translate-x-2">
-                  {item.title}
-                </h3>
-                <div className="ds-row-body">
-                  <p className="text-navy/85 mb-4">
-                    {item.body}
-                  </p>
-                  <Link
-                    href={item.href}
-                    className="text-navy font-semibold underline underline-offset-4 hover:text-red transition-colors"
-                  >
-                    {item.label} →
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
+            ]}
+          />
           <Link
             href="/services/charlotte/business-automation"
             className="inline-block text-navy font-semibold underline underline-offset-4 mt-12"
@@ -185,26 +188,11 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="bg-cream py-20 md:py-28">
-        <div className="relative z-10 section-padding max-w-7xl mx-auto">
-          <p className="label mb-4" data-rise>From First Conversation To Launch</p>
-          <h2 className="text-display-lg text-navy font-bold mb-10 md:mb-14" data-rise>
-            Know what happens next.
-          </h2>
-          <ol className="border-b border-navy/20" data-rows>
-            {projectSteps.map((step) => (
-              <li key={step.title} className="ds-row border-navy/20">
-                <h3 className="ds-row-title text-navy">
-                  {step.title}
-                </h3>
-                <p className="ds-row-body text-navy/85">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <NextSteps
+        steps={projectSteps}
+        label="From First Conversation To Launch"
+        heading="Know what happens next."
+      />
       <HomeStatement />
       <section className="bg-navy py-20 md:py-28 relative overflow-hidden">
         <FlowerWatermark className="w-[480px] md:w-[640px] left-1/2 -translate-x-1/2 -bottom-56 text-cream opacity-[0.05]" />
