@@ -34,8 +34,8 @@ export default function Home() {
           </h1>
           <p className="text-cream/85 text-xl md:text-2xl max-w-2xl leading-relaxed mb-8">
             Strategy, brands, websites, weekly content, search, and the systems
-            behind them. AI runs through how we work. Taste and experience
-            decide what’s worth making.
+            behind them. Our taste comes from 15+ years of brand campaigns,
+            live events, and sales. AI helps us take it further.
           </p>
           <div className="flex flex-col sm:flex-row items-start gap-4">
             <Link href="/contact" className="btn-primary">

@@ -62,13 +62,13 @@ export default function ServicesClient() {
               <div className="mt-8">
                 {service.id === "brand-identity" && (
                   <>
-                    <div className="relative aspect-[4/3] bg-white/60 max-w-sm">
+                    <div className="relative aspect-[4/3] bg-white max-w-sm">
                       <Image
-                        src="/assets/images/bean-locks.jpg"
+                        src="/assets/images/bean-locks-white.jpg"
                         alt="Bean Locks logo designed by The Flower Club"
                         fill
                         sizes="400px"
-                        className="object-contain p-12"
+                        className="object-contain p-4"
                       />
                     </div>
                     <p className="text-navy/85 mt-3 text-sm">

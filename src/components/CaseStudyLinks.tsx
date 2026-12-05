@@ -16,16 +16,23 @@ export default function CaseStudyLinks({
   return (
     <nav aria-label={label} className={className}>
       <p className={`${dark ? "label-light" : "label"} mb-3`}>{label}</p>
-      <ul className="flex flex-wrap gap-x-8 gap-y-3">
+      <ul className="flex flex-wrap gap-x-10 gap-y-5">
         {websites
           .filter((site) => slugs.includes(site.slug))
           .map((site) => (
             <li key={site.slug}>
               <Link
                 href={`/work/${site.slug}`}
-                className={`${dark ? "text-cream" : "text-navy"} underline underline-offset-4`}
+                className={`group block ${dark ? "text-cream" : "text-navy"}`}
               >
-                {site.client} →
+                <span className="underline underline-offset-4 group-hover:text-red transition-colors">
+                  {site.client} →
+                </span>
+                <span
+                  className={`block mt-1 font-mono text-[11px] uppercase tracking-[0.14em] ${dark ? "text-cream/60" : "text-navy/60"}`}
+                >
+                  {site.kind}
+                </span>
               </Link>
             </li>
           ))}

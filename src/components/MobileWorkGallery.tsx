@@ -594,16 +594,18 @@ export default function MobileWorkGallery({
       ) : (
         <>
           <header className="mobile-work-intro">
-            <p className="mobile-gallery-label">Our Work</p>
+            <p className="mobile-gallery-label">A Sample of Our Work</p>
             <h1>
               The idea,
               <br />
               brought to <em>life.</em>
             </h1>
             <p>
-              Explore websites, marketing, brand identities, content, and
-            experiences. AI runs through our current work, guided by taste,
-            strategy, and hands-on skill.
+              Websites, marketing, brand identities, content, and live
+              experiences. The brand activations and partnerships here were
+              made without AI, through years of hands-on craft. Our newer
+              work adds AI to that same taste. A selection, not the full
+              archive.
             </p>
           </header>
           <nav className="mobile-category-nav" aria-label="Work categories">

@@ -6,10 +6,12 @@ interface LightboxProps {
   src: string;
   alt: string;
   isVideo?: boolean;
+  /** Logos sit on a white panel so every mark matches */
+  light?: boolean;
   onClose: () => void;
 }
 
-export default function Lightbox({ src, alt, isVideo, onClose }: LightboxProps) {
+export default function Lightbox({ src, alt, isVideo, light, onClose }: LightboxProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -60,6 +62,11 @@ export default function Lightbox({ src, alt, isVideo, onClose }: LightboxProps) 
             className="w-full max-h-[85vh] object-contain rounded-sm"
             playsInline
           />
+        ) : light ? (
+          <div className="bg-white rounded-sm mx-auto w-full max-w-3xl p-8 md:p-14">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} className="w-full max-h-[70vh] object-contain block" />
+          </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img

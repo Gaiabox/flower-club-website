@@ -272,6 +272,8 @@ export interface WebsiteProject {
   slug: string;
   /** Label for projects that go beyond the website. */
   discipline?: string;
+  /** One or two words for what it is, shown under the name in link lists. */
+  kind: string;
   client: string;
   /** Shorter description for search results. */
   searchDescription: string;
@@ -290,6 +292,7 @@ export interface WebsiteProject {
 export const websites: WebsiteProject[] = [
   {
     slug: "jade-lilly",
+    kind: "Website",
     discipline: "Strategy, creative direction & website",
     client: "Jade Lilly",
     searchDescription:
@@ -308,6 +311,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "fire-and-ash-cigar-carts",
+    kind: "Marketing, website & configurator",
     discipline: "Strategy, marketing, website & systems",
     client: "Fire & Ash Cigar Carts",
     searchDescription:
@@ -327,6 +331,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "fire-and-ash-events",
+    kind: "Website",
     client: "Fire & Ash Events",
     searchDescription:
       "A five-page website for a Florida mobile cigar lounge, with event photography, pricing, and a five-step survey that captures each event’s details.",
@@ -340,6 +345,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "rsk-automotive",
+    kind: "Website & approval system",
     discipline: "Strategy, website & business systems",
     client: "RSK Automotive",
     searchDescription:
@@ -354,6 +360,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "flower-club-email-platform",
+    kind: "Email platform",
     discipline: "Strategy, design, platform & systems",
     client: "Flower Club Email Platform",
     searchDescription:
