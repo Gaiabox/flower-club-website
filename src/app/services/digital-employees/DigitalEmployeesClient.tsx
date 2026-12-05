@@ -64,7 +64,7 @@ export default function DigitalEmployeesClient() {
     <div className="bg-cream pt-36 pb-24">
       <div className="section-padding max-w-6xl mx-auto">
         <header className="max-w-4xl mb-20">
-          <p className="label mb-4">AI Across Your Business</p>
+          <p className="label mb-4">AI Automation for Business</p>
           <h1 className="text-display-xl text-navy font-bold mb-6">
             AI in the process. Taste in every detail.
           </h1>
@@ -267,6 +267,18 @@ export default function DigitalEmployeesClient() {
             size="md"
             defaultOpen={null}
             items={[
+            [
+              "Are you an AI automation agency?",
+              "Yes, with a creative background most AI agencies don’t have. We spent 15+ years in marketing, brand campaigns, live events, and sales before AI. That experience decides what we automate and how it should feel to your customers.",
+            ],
+            [
+              "What can AI automation do for a small business?",
+              "Take repeat work off your team: intake, lead follow-up, scheduling, reporting, and admin. You keep the decisions and the customer relationships.",
+            ],
+            [
+              "Do you build AI agents for business?",
+              "We build AI workflows that handle defined jobs, like routing inquiries, drafting follow-up, and summarizing reports. We set clear rules for when a person reviews or takes over.",
+            ],
             [
               "Do we need to replace all our tools?",
               "We start with the tools you already use and assess their integration options. The proposal identifies any new services, subscriptions, or access required.",

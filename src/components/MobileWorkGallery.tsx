@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import WorkTabs from "@/components/work/WorkTabs";
 import { projects, websites } from "@/lib/portfolio";
 import { imageMap, videoMap, posterMap } from "@/components/PortfolioAsset";
 import gsap from "gsap";
@@ -594,6 +595,7 @@ export default function MobileWorkGallery({
       ) : (
         <>
           <header className="mobile-work-intro">
+            <WorkTabs current="all" className="mb-8" />
             <p className="mobile-gallery-label">A Sample of Our Work</p>
             <h1>
               The idea,

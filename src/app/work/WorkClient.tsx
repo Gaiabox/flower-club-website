@@ -9,6 +9,7 @@ import SiteShowcase from "@/components/SiteShowcase";
 import Lightbox from "@/components/Lightbox";
 import BrandFilm from "@/components/BrandFilm";
 import ScrollFlower from "@/components/work/ScrollFlower";
+import WorkTabs from "@/components/work/WorkTabs";
 import { imageMap, videoMap, posterMap } from "@/components/PortfolioAsset";
 
 type Media = { src: string; alt: string; isVideo: boolean; light?: boolean };
@@ -21,6 +22,7 @@ export default function WorkClient() {
       <ScrollFlower />
       <div className="relative z-10 section-padding max-w-7xl mx-auto">
         <header className="mb-16">
+          <WorkTabs current="all" className="mb-12" />
           <p className="label-light mb-4">A Sample of Our Work</p>
           <h1 className="text-cream font-bold mb-6 text-[clamp(2.5rem,6.3vw,6.4rem)] leading-[0.95] tracking-[-0.02em] lg:whitespace-nowrap">
             The idea, brought to life.

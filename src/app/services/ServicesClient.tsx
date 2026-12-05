@@ -4,7 +4,6 @@ import Image from "next/image";
 import SketchDecor from "@/components/SketchDecor";
 import BrandFilm from "@/components/BrandFilm";
 import Link from "next/link";
-import CaseStudyLinks from "@/components/CaseStudyLinks";
 import { services } from "@/lib/portfolio";
 
 export default function ServicesClient() {
@@ -32,6 +31,33 @@ export default function ServicesClient() {
             </Link>
           </p>
         </header>
+        <section aria-labelledby="journey-heading" className="mb-16 md:mb-20">
+          <p className="label mb-4" data-rise>[ How It Works ]</p>
+          <h2 id="journey-heading" className="text-display-md text-navy font-bold mb-10 max-w-3xl" data-rise>
+            From first idea to a team that can run it.
+          </h2>
+          <ol className="grid md:grid-cols-3 gap-8 md:gap-10 border-t border-navy/20 pt-8" data-rows>
+            {[
+              ["Start", "Pick what you need.", "A website, a brand, marketing, content, or the systems behind them. Choose a service below, or tell us the goal and we’ll point you to the right starting point."],
+              ["Plan", "Agree on the scope.", "We set the deliverables, budget, and schedule before work begins, so you know what you’re getting."],
+              ["Launch", "Build it, then hand it over.", "We make the work, review it with you, and teach your team to use it."],
+            ].map(([marker, title, body]) => (
+              <li key={marker}>
+                <p className="font-mono text-xs uppercase tracking-[0.15em] text-red mb-3">[ {marker} ]</p>
+                <h3 className="text-navy font-bold text-2xl leading-tight mb-3">{title}</h3>
+                <p className="text-navy/85 leading-relaxed">{body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="text-navy/85 mt-10">
+            Each service below gives you the short version. For the full
+            details, open its own page. For proof, read the{" "}
+            <Link href="/work/case-studies" className="underline underline-offset-4">
+              case studies
+            </Link>
+            .
+          </p>
+        </section>
         <nav
           aria-label="Service categories"
           className="flex flex-wrap gap-x-8 gap-y-4 mb-12"
@@ -122,46 +148,32 @@ export default function ServicesClient() {
               <p className="text-navy/85 leading-relaxed text-lg mb-6">
                 {service.description}
               </p>
-              {service.id === "business-automation" && (
-                <p className="text-navy/80 leading-relaxed mb-6 border-l-2 border-red pl-5">
-                  For Fire &amp; Ash, our work extends beyond the website: a custom cart configurator, HubSpot-connected inquiry capture, and affiliate signup and agreement workflows. We build the customer experience and the operations behind it.
-                </p>
-              )}
-              {service.id === "business-automation" && (
-                <CaseStudyLinks
-                  slugs={["fire-and-ash-cigar-carts", "rsk-automotive", "flower-club-email-platform"]}
-                  className="mb-8"
-                />
-              )}
-              {service.id === "websites" && (
-                <CaseStudyLinks
-                  slugs={["fire-and-ash-cigar-carts", "fire-and-ash-events", "rsk-automotive"]}
-                  label="More website case studies"
-                  className="mb-8"
-                />
-              )}
               <p className="label mb-3">Scope can include</p>
               <ul className="space-y-2 text-navy/85 mb-7">
                 {service.deliverables.map((item) => (
                   <li key={item}>• {item}</li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-6">
+              <div className="flex flex-wrap gap-x-6 gap-y-3">
+                {service.details && (
+                  <Link
+                    href={service.details.href}
+                    className="text-navy font-semibold underline underline-offset-4 hover:text-red transition-colors"
+                  >
+                    {service.details.label} →
+                  </Link>
+                )}
                 <Link
-                  href={`/contact?type=${service.inquiry}`}
-                  className="text-navy font-semibold underline underline-offset-4"
-                >
-                  Discuss your project →
-                </Link>
-                <Link
-                  href={
-                    service.id === "websites"
-                      ? "/services/web-design"
-                      : service.proofHref
-                  }
-                  className="text-navy/85 underline underline-offset-4"
+                  href={service.proofHref}
+                  className="text-navy/85 underline underline-offset-4 hover:text-red transition-colors"
                 >
                   {service.example} →
+                </Link>
+                <Link
+                  href={`/contact?type=${service.inquiry}`}
+                  className="text-navy/85 underline underline-offset-4 hover:text-red transition-colors"
+                >
+                  Discuss your project →
                 </Link>
               </div>
             </div>
