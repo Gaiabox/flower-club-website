@@ -21,7 +21,7 @@ export const imageMap: Record<string, string> = {
   "kannagruv": "/assets/images/kannagruv-v2.png",
   // Industry Range
   "smiths-law": "/assets/images/hbcu-famu.jpg",
-  "bean-locks": "/assets/images/bean-locks.jpg",
+  "bean-locks": "/assets/images/bean-locks-white.jpg",
   "kens-computer-solutions": "/assets/images/kens-computer-solutions.jpg",
   "pesowes": "/assets/images/pesowes.jpg",
   "makers-mark-handcrafted": "/assets/images/makers-mark-handcrafted.jpg",

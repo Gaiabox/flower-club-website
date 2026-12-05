@@ -336,7 +336,7 @@ main p:not([class*="label"]):not([class*="text-display"]) { line-height:1.7; }
   .mobile-project-art { position:relative; width:100%; flex:1; min-height:0; overflow:hidden; background:#243556; }
   .mobile-project-art img { object-fit:cover; }
   .tone-site .mobile-project-art img { object-position:top; }
-  .tone-identity .mobile-project-art { background:#F0EBE3; }
+  .tone-identity .mobile-project-art { background:#FFFFFF; }
   .tone-identity .mobile-project-art img { object-fit:contain; padding:1.75rem; }
   .tone-portrait .mobile-project-art { background:#0d1526; }
   .tone-portrait .mobile-project-art img { object-fit:contain; }
@@ -374,7 +374,7 @@ main p:not([class*="label"]):not([class*="text-display"]) { line-height:1.7; }
   .mobile-project-dialog > header { display:flex; justify-content:space-between; align-items:center; padding:max(12px,env(safe-area-inset-top)) 20px 12px; gap:10px; }
   .mobile-project-dialog > header button { min-height:48px; padding:8px; font-size:.8rem; }
   .mobile-viewer-stage { width:100%; position:relative; flex:0 0 50svh; background:#0d1526; animation:lbScaleIn 250ms ease-out; }
-  .mobile-viewer-stage.tone-identity { background:#F0EBE3; }
+  .mobile-viewer-stage.tone-identity { background:#FFFFFF; }
   .mobile-viewer-stage video { width:100%; height:100%; max-height:50svh; object-fit:contain; }
   .mobile-viewer-copy { padding:1.5rem 24px; }
   .mobile-viewer-copy h2 { font-size:2rem; line-height:1.05; letter-spacing:-.04em; margin:.5rem 0 1.25rem; }
@@ -457,4 +457,12 @@ main p:not([class*="label"]):not([class*="text-display"]) { line-height:1.7; }
   .ds-row { @apply grid md:grid-cols-12 gap-3 md:gap-10 py-7 md:py-9 border-t items-baseline; }
   .ds-row-title { @apply md:col-span-5 font-bold leading-[1.02] tracking-[-0.02em] text-[clamp(1.5rem,2.8vw,2.5rem)] transition-[color,transform] duration-300 ease-out; }
   .ds-row-body { @apply md:col-span-6 md:col-start-7 text-lg leading-relaxed; }
+}
+
+/* Logos always sit on white, on phones too, so every mark matches. */
+@media (max-width:767px) {
+  .tone-identity .mobile-project-art,
+  .mobile-viewer-stage.tone-identity { background:#FFFFFF; }
+  .tone-identity .mobile-project-art img,
+  .mobile-viewer-stage.tone-identity img { object-fit:contain; padding:1.5rem; }
 }

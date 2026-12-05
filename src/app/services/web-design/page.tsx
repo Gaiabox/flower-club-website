@@ -5,9 +5,9 @@ import Accordion from "@/components/design/Accordion";
 import { siteProjects } from "@/lib/portfolio";
 import { buildMeta } from "@/lib/seo";
 export const metadata: Metadata = buildMeta({
-  title: "Charlotte Web Design & Development",
+  title: "Web Design & Website Design Services in Charlotte, NC",
   description:
-    "Custom web design in Charlotte, NC. We plan, write, design, and build business websites, with inquiry flows and CRM connections. Working nationwide.",
+    "Custom website design and web development for small businesses in Charlotte, NC and nationwide. Strategy, copy, design, build, SEO, and inquiry flows.",
   path: "/services/web-design",
 });
 export default function WebDesignPage() {
@@ -16,14 +16,14 @@ export default function WebDesignPage() {
       <section className="bg-cream pt-36 pb-20">
         <div className="section-padding max-w-6xl mx-auto">
           <p className="label mb-5">
-            Charlotte Web Design &amp; Development · Working Nationwide
+            Web Design Company · Charlotte, NC · Working Nationwide
           </p>
           <h1 className="text-display-xl text-navy font-bold max-w-5xl mb-7">
             Give visitors a reason to choose you. Then make it easy to act.
           </h1>
           <p className="text-navy/85 text-xl leading-relaxed max-w-3xl mb-8">
             Based in Charlotte, we plan, write, design, and build custom
-            websites for businesses with something worth showing. Clear messaging, relevant work, and
+            websites for small businesses and brands with something worth showing. Clear messaging, relevant work, and
             thoughtful inquiry flows help customers understand your offer and
             take the next step.
           </p>
@@ -113,6 +113,18 @@ export default function WebDesignPage() {
               size="md"
               defaultOpen={null}
               items={[
+              [
+                "Are you a web design company near me?",
+                "We’re a web design company based in Charlotte, NC, and we design websites for businesses nationwide. Most of the work happens online, so location isn’t a barrier.",
+              ],
+              [
+                "Do you design websites for small businesses?",
+                "Yes. Most of our website clients are small businesses and independent brands that need a custom website, not a template.",
+              ],
+              [
+                "Do you handle web development and SEO too?",
+                "Yes. We design and build the website ourselves, set up on-page SEO and AI search foundations, and connect forms, booking, and CRMs as scoped.",
+              ],
               [
                 "Can you help with the brand and copy too?",
                 "Yes. We can scope positioning, identity, copy, design, and development together, or work with the brand assets you already have.",

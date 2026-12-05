@@ -163,7 +163,8 @@ export const services = [
       "Brand guidelines",
       "Print, packaging, and launch assets",
     ],
-    example: "Explore identity work",
+    details: { href: "/services/brand-identity", label: "Everything about brand identity" },
+    example: "See it in action",
     proofHref: "/work#brand-identity",
     inquiry: "brand",
   },
@@ -179,8 +180,9 @@ export const services = [
       "Mobile layouts and on-page SEO",
       "Forms, booking, and CRM connections as scoped",
     ],
-    example: "See the Fire & Ash websites",
-    proofHref: "/work#websites",
+    details: { href: "/services/web-design", label: "Everything about web design" },
+    example: "See it in action",
+    proofHref: "/work/case-studies",
     inquiry: "website",
   },
   {
@@ -195,7 +197,7 @@ export const services = [
       "Email campaigns and custom Mailchimp and Brevo templates",
       "SEO and AI search optimization",
     ],
-    example: "See the Fire & Ash marketing",
+    example: "See it in action",
     proofHref: "/work/fire-and-ash-cigar-carts",
     inquiry: "marketing",
   },
@@ -212,8 +214,9 @@ export const services = [
       "Storyboards, scripts, voiceovers, music direction, and sound",
       "Creative AI planning and consulting",
     ],
-    example: "Explore AI video and creative",
-    proofHref: "/services/ai-video-creative",
+    details: { href: "/services/ai-video-creative", label: "Everything about AI video" },
+    example: "See it in action",
+    proofHref: "/work#studio-studies",
     inquiry: "content",
   },
   {
@@ -228,7 +231,7 @@ export const services = [
       "Motion design and AI-assisted animation",
       "Event creative and brand activations",
     ],
-    example: "Explore content and activations",
+    example: "See it in action",
     proofHref: "/work#content-experiences",
     inquiry: "content",
   },
@@ -244,8 +247,9 @@ export const services = [
       "Affiliate onboarding, agreement workflows, and referral tracking",
       "API connections, reporting, and AI-assisted workflows",
     ],
-    example: "Explore business automation",
-    proofHref: "/services/digital-employees",
+    details: { href: "/services/digital-employees", label: "Everything about AI automation" },
+    example: "See it in action",
+    proofHref: "/work/case-studies",
     inquiry: "automation",
   },
 ];
@@ -272,6 +276,8 @@ export interface WebsiteProject {
   slug: string;
   /** Label for projects that go beyond the website. */
   discipline?: string;
+  /** One or two words for what it is, shown under the name in link lists. */
+  kind: string;
   client: string;
   /** Shorter description for search results. */
   searchDescription: string;
@@ -290,6 +296,7 @@ export interface WebsiteProject {
 export const websites: WebsiteProject[] = [
   {
     slug: "jade-lilly",
+    kind: "Website",
     discipline: "Strategy, creative direction & website",
     client: "Jade Lilly",
     searchDescription:
@@ -308,6 +315,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "fire-and-ash-cigar-carts",
+    kind: "Marketing, website & configurator",
     discipline: "Strategy, marketing, website & systems",
     client: "Fire & Ash Cigar Carts",
     searchDescription:
@@ -327,6 +335,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "fire-and-ash-events",
+    kind: "Website",
     client: "Fire & Ash Events",
     searchDescription:
       "A five-page website for a Florida mobile cigar lounge, with event photography, pricing, and a five-step survey that captures each event’s details.",
@@ -340,6 +349,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "rsk-automotive",
+    kind: "Website & approval system",
     discipline: "Strategy, website & business systems",
     client: "RSK Automotive",
     searchDescription:
@@ -354,6 +364,7 @@ export const websites: WebsiteProject[] = [
   },
   {
     slug: "flower-club-email-platform",
+    kind: "Email platform",
     discipline: "Strategy, design, platform & systems",
     client: "Flower Club Email Platform",
     searchDescription:

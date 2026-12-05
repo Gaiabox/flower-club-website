@@ -8,25 +8,33 @@ import MobileWorkGallery from "@/components/MobileWorkGallery";
 import SiteShowcase from "@/components/SiteShowcase";
 import Lightbox from "@/components/Lightbox";
 import BrandFilm from "@/components/BrandFilm";
+import ScrollFlower from "@/components/work/ScrollFlower";
+import WorkTabs from "@/components/work/WorkTabs";
 import { imageMap, videoMap, posterMap } from "@/components/PortfolioAsset";
 
-type Media = { src: string; alt: string; isVideo: boolean };
+type Media = { src: string; alt: string; isVideo: boolean; light?: boolean };
 export default function WorkClient() {
   const [lightbox, setLightbox] = useState<Media | null>(null);
   return (
     <>
     <MobileWorkGallery />
-    <div className="desktop-work-page bg-navy-dark min-h-screen pt-36 pb-24">
-      <div className="section-padding max-w-7xl mx-auto">
+    <div className="desktop-work-page relative overflow-hidden bg-navy-dark min-h-screen pt-36 pb-24">
+      <ScrollFlower />
+      <div className="relative z-10 section-padding max-w-7xl mx-auto">
         <header className="mb-16">
-          <p className="label-light mb-4">Our Work</p>
-          <h1 className="text-display-xl text-cream font-bold mb-6">
+          <WorkTabs current="all" className="mb-12" />
+          <p className="label-light mb-4">A Sample of Our Work</p>
+          <h1 className="text-cream font-bold mb-6 text-[clamp(2.5rem,6.3vw,6.4rem)] leading-[0.95] tracking-[-0.02em] lg:whitespace-nowrap">
             The idea, brought to life.
           </h1>
           <p className="text-cream/85 text-xl max-w-2xl leading-relaxed">
-            Explore websites, marketing, brand identities, content, and
-            experiences. AI runs through our current work, guided by taste,
-            strategy, and hands-on skill.
+            Websites, marketing, brand identities, content, and live
+            experiences. The brand activations and partnerships here were
+            made without AI, through years of hands-on craft. Our newer work
+            adds AI to that same taste.
+          </p>
+          <p className="font-mono text-xs uppercase tracking-[0.15em] text-cream/60 mt-6">
+            [ A selection, not the full archive. Ask to see work in your industry. ]
           </p>
         </header>
         <nav
@@ -108,13 +116,14 @@ export default function WorkClient() {
                   <article key={project.slug}>
                     <button
                       type="button"
-                      className="block relative w-full aspect-[4/3] bg-navy overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-red"
+                      className={`block relative w-full aspect-[4/3] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-red ${group.id === "brand-identity" ? "bg-white" : "bg-navy"}`}
                       aria-label={`${video ? "Play" : "Expand"} ${project.title}`}
                       onClick={() =>
                         setLightbox({
                           src: video || image,
                           alt: project.title,
                           isVideo: Boolean(video),
+                          light: group.id === "brand-identity",
                         })
                       }
                     >
