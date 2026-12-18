@@ -23,7 +23,33 @@ const details: Record<
       "Event photography gallery and local SEO foundations",
     ],
   },
+  "georgia-dental-foundation": {
+    context:
+      "Donors, volunteers, sponsors, and families each come to the site for something different. The website gives each of them a clear next step.",
+    approach:
+      "We organized the foundation’s work into three programs, added stories from the people it serves, and built forms that send each visitor to the right conversation.",
+    delivery: [
+      "Program pages for cleft and craniofacial care, Purple Heart Smiles, and orthodontic scholarships",
+      "Contact forms preset for volunteering, sponsoring an event, and giving",
+      "Display options for larger text, higher contrast, and reduced motion",
+      "Newsletter signup and a privacy panel with no ad or social trackers",
+    ],
+  },
+  gaia: {
+    context:
+      "Gaia’s buyers range from business districts to city agencies, and most have never seen a product like it. The website explains what it is, who it’s for, and what the old way costs.",
+    approach:
+      "We split the product into the parts buyers ask about and gave each type of buyer its own page. A site calculator and a short site survey turn interest into a conversation about a real location.",
+    delivery: [
+      "Product pages for power, growing, exterior, monitoring, and install and service",
+      "Pages for business districts, properties, campuses, and cities",
+      "A site calculator that compares Gaia with the cost of trenching",
+      "A two-minute site survey, project pages, and press coverage",
+    ],
+  },
 };
+/** Projects where AI was a tool, not the story: skip the "Made with AI" line. */
+const QUIET_AI = new Set(["georgia-dental-foundation", "gaia"]);
 export const dynamicParams = false;
 export function generateStaticParams() {
   return websites.map((site) => ({ slug: site.slug }));
@@ -67,10 +93,12 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             Designed, coded, and built by James Highsmith, founder of The Flower
             Club.
           </p>
-          <p className="text-cream/85 text-lg mt-2 max-w-3xl">
-            Made with AI from start to finish, led by James’s strategy, taste,
-            and hands-on work in the code.
-          </p>
+          {!QUIET_AI.has(project.slug) && (
+            <p className="text-cream/85 text-lg mt-2 max-w-3xl">
+              Made with AI from start to finish, led by James’s strategy, taste,
+              and hands-on work in the code.
+            </p>
+          )}
         </header>
         <div className="relative aspect-[16/10] overflow-hidden border border-cream/20">
           <Image
