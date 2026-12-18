@@ -48,6 +48,8 @@ const details: Record<
     ],
   },
 };
+/** Projects where AI was a tool, not the story: skip the "Made with AI" line. */
+const QUIET_AI = new Set(["georgia-dental-foundation", "gaia"]);
 export const dynamicParams = false;
 export function generateStaticParams() {
   return websites.map((site) => ({ slug: site.slug }));
@@ -91,10 +93,12 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             Designed, coded, and built by James Highsmith, founder of The Flower
             Club.
           </p>
-          <p className="text-cream/85 text-lg mt-2 max-w-3xl">
-            Made with AI from start to finish, led by James’s strategy, taste,
-            and hands-on work in the code.
-          </p>
+          {!QUIET_AI.has(project.slug) && (
+            <p className="text-cream/85 text-lg mt-2 max-w-3xl">
+              Made with AI from start to finish, led by James’s strategy, taste,
+              and hands-on work in the code.
+            </p>
+          )}
         </header>
         <div className="relative aspect-[16/10] overflow-hidden border border-cream/20">
           <Image
