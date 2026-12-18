@@ -23,6 +23,22 @@ const fallback: Record<string, { challenge: string; outcomes: string[] }> = {
       "A five-step survey gives the team the event details before the first conversation.",
     ],
   },
+  "georgia-dental-foundation": {
+    challenge:
+      "Donors, volunteers, sponsors, and families each come to the site for something different. The website gives each of them a clear next step.",
+    outcomes: [
+      "Three program pages show where support goes.",
+      "Preset forms send volunteers, sponsors, and donors to the right conversation.",
+    ],
+  },
+  gaia: {
+    challenge:
+      "Gaia’s buyers range from business districts to city agencies, and most have never seen a product like it. The website explains what it is, who it’s for, and what the old way costs.",
+    outcomes: [
+      "Each type of buyer has a page written for their situation.",
+      "A site calculator and site survey turn interest into a conversation about a real location.",
+    ],
+  },
 };
 
 export default function CaseStudiesPage() {

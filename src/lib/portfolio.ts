@@ -363,6 +363,34 @@ export const websites: WebsiteProject[] = [
     alt: "RSK Automotive website home page showing a car at dusk with the headline The right car for every drive and a rental date form",
   },
   {
+    slug: "georgia-dental-foundation",
+    kind: "Nonprofit website",
+    client: "Georgia Dental Foundation",
+    searchDescription:
+      "A nonprofit website for the Georgia Dental Foundation, with its three programs, stories, volunteer and sponsor forms, and a clear path to give.",
+    title: "A clear path to give for a Georgia nonprofit",
+    description:
+      "A website for an independent nonprofit expanding access to dental and orthodontic care in Georgia. Visitors can explore its three programs, read stories, volunteer, sponsor an event, or give. Designed, coded, and built with display options for accessibility and no ad trackers.",
+    tags: ["Website design & development", "Nonprofit", "Accessibility"],
+    url: "https://www.georgiadentalfoundation.org",
+    image: "/assets/images/georgia-dental-foundation.jpg",
+    alt: "Georgia Dental Foundation website home page showing an illustrated Atlanta skyline with the headline Giving Georgia reasons to smile",
+  },
+  {
+    slug: "gaia",
+    kind: "Website & site calculator",
+    client: "Gaia",
+    searchDescription:
+      "A website for Gaia, maker of The Gaia Box, with product pages, pages for each type of buyer, a site calculator that compares the cost of trenching, and a site survey.",
+    title: "Explaining new technology to the people who buy it",
+    description:
+      "A website for Gaia, maker of The Gaia Box, a planter that brings solar power and lighting to places without trenching. Product pages explain how it works, buyer pages speak to districts, properties, campuses, and cities, and a site calculator compares it with the cost of trenching. Designed, coded, and built.",
+    tags: ["Website design & development", "Product storytelling", "Site calculator"],
+    url: "https://thegaiabox.com",
+    image: "/assets/images/gaia-website.jpg",
+    alt: "Gaia website home page showing lit planters along a city sidewalk at night with the headline The grid can’t be everywhere. Gaia can.",
+  },
+  {
     slug: "flower-club-email-platform",
     kind: "Email platform",
     discipline: "Strategy, design, platform & systems",
